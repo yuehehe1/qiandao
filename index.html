@@ -200,7 +200,7 @@
 
     /* Crisp floating tooltip on hover (desktop/trackpad only) */
     @media (hover: hover) {
-      .rail-btn::after, .rail-foot-btn::after {
+      .rail-btn::after, .rail-foot-btn::after, .rail-version-btn::after {
         content: attr(data-tip);
         position: absolute;
         left: calc(100% + 12px);
@@ -220,7 +220,7 @@
         transition: opacity 0.14s var(--ease-out), transform 0.14s var(--ease-out);
         z-index: 80;
       }
-      .rail-btn:hover::after, .rail-foot-btn:hover::after {
+      .rail-btn:hover::after, .rail-foot-btn:hover::after, .rail-version-btn:hover::after {
         opacity: 1;
         transform: translateY(-50%) translateX(0);
       }
@@ -272,6 +272,28 @@
     .rail-foot-btn svg { width: 17px; height: 17px; stroke-width: 1.8; }
     .rail-foot-btn:hover { background: rgba(255,255,255,0.07); color: #FFF; }
     .rail-foot-btn:active { transform: scale(0.91); }
+    .rail-version-btn {
+      position: relative;
+      width: 44px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 4px;
+      border: 1px solid var(--rail-border);
+      background: rgba(255,255,255,0.03);
+      color: var(--rail-icon);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), border-color 0.14s var(--ease-out), transform 0.1s var(--ease-out);
+    }
+    .rail-version-btn:hover { background: rgba(212,175,106,0.14); color: var(--rail-active-fg); border-color: rgba(212,175,106,0.35); }
+    .rail-version-btn:active { transform: scale(0.92); }
+
 
     .status-dot {
       position: absolute;
@@ -901,6 +923,7 @@
         <button class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
           <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
+        <button class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="v3.2 · 双击版本号强制拉新（保留本地数据）" aria-label="双击版本号强制拉新">v3.2</button>
       </div>
     </aside>
 
@@ -1137,7 +1160,7 @@
           <div class="topbar-right">
             <span class="tag" id="offlineStatusTag">在线</span>
             <button class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-            <button class="btn btn-sm" id="checkAppUpdateBtn">检查新版本</button>
+            <button class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="双击版本号清空静态缓存并强制拉取最新版（100%保留本地考勤数据）">v3.2 · 双击拉新</button>
           </div>
         </header>
 
@@ -1330,6 +1353,7 @@
   (function() {
     'use strict';
 
+    const APP_VERSION = 'v3.2';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -2913,32 +2937,102 @@
         toast('已清空流水');
       });
 
-      $('#checkAppUpdateBtn').addEventListener('click', async () => {
-        if (!('serviceWorker' in navigator)) { location.reload(); return; }
-        toast('正在检查并刷新至最新版本...');
-        try {
-          const reg = await navigator.serviceWorker.getRegistration();
-          if (reg) {
-            await reg.update();
-            if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      // Unified double-click / double-tap handler for version fallback button (works seamlessly on iOS & Mac)
+      let lastVerTapAt = 0;
+      $$('.version-force-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const now = Date.now();
+          if (now - lastVerTapAt <= 420) {
+            lastVerTapAt = 0;
+            forceRefreshStaticCaches();
+          } else {
+            lastVerTapAt = now;
+            toast(`当前版本 ${APP_VERSION} · 双击版本号可强制清空静态缓存拉新（不删数据）`);
           }
-          if ('caches' in window) {
-            const keys = await caches.keys();
-            await Promise.all(keys.map((k) => caches.delete(k)));
-          }
-          setTimeout(() => location.reload(), 400);
-        } catch (err) { location.reload(); }
+        });
       });
 
       window.addEventListener('online', updateSyncStatusUI);
       window.addEventListener('offline', updateSyncStatusUI);
     }
 
-    function registerSW() {
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    // ---------- PWA Cache-First + Background Auto Hot-Update ----------
+    let swRegistration = null;
+    let swReloading = false;
+
+    async function forceRefreshStaticCaches() {
+      if (swReloading) return;
+      swReloading = true;
+      toast('正在清空静态缓存并拉取最新版（本地考勤数据 100% 保留）...');
+      try {
+        // ONLY clear Cache Storage — strictly preserve localStorage & IndexedDB
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const reg = swRegistration || (await navigator.serviceWorker.getRegistration());
+          if (reg) {
+            await reg.update().catch(() => {});
+          }
+        }
+      } catch (err) {}
+      setTimeout(() => {
+        window.location.reload();
+      }, 300);
+    }
+
+    function triggerSwUpdateCheck() {
+      if (!('serviceWorker' in navigator)) return;
+      if (swRegistration) {
+        swRegistration.update().catch(() => {});
+      } else {
+        navigator.serviceWorker.getRegistration()
+          .then((reg) => {
+            if (reg) {
+              swRegistration = reg;
+              reg.update().catch(() => {});
+            }
+          })
+          .catch(() => {});
       }
     }
+
+    function registerSW() {
+      if (!('serviceWorker' in navigator)) return;
+      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+
+      // Track whether a controller was already active before update (prevents extra reload on first install)
+      let hadController = Boolean(navigator.serviceWorker.controller);
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController) {
+          hadController = true;
+          return;
+        }
+        if (swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          swRegistration = reg;
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
+
+      // Check for updates every time app returns to foreground (crucial for iOS Home Screen PWA)
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          triggerSwUpdateCheck();
+        }
+      });
+    }
+
+    // Sync displayed version text with APP_VERSION
+    if ($('#railVersionBtn')) $('#railVersionBtn').textContent = APP_VERSION;
+    if ($('#versionForceBtn')) $('#versionForceBtn').textContent = `${APP_VERSION} · 双击拉新`;
 
     applyTheme(localStorage.getItem(THEME_KEY) || 'light');
     bindEvents();
