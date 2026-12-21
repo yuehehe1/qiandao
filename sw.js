@@ -1,4 +1,4 @@
-const CACHE_NAME = 'canteen-ledger-v3.2';
+const CACHE_NAME = 'canteen-ledger-v3.3';
 
 const CORE_ASSETS = [
   './',
@@ -17,7 +17,6 @@ const OPTIONAL_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Force bypass old browser cache with { cache: 'reload' } for all precached assets
       await Promise.all(
         CORE_ASSETS.map(async (url) => {
           const res = await fetch(new Request(url, { cache: 'reload' }));
@@ -35,7 +34,7 @@ self.addEventListener('install', (event) => {
               await cache.put(url, res.clone());
             }
           } catch (err) {
-            // Optional icons may be omitted; do not block core SW install
+            // Optional icon asset — skip silently if absent
           }
         })
       );
@@ -63,11 +62,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Only intercept same-origin GET static requests; skip cross-origin & /api/ requests
+  // Only intercept same-origin GET static requests; skip cross-origin & /api/
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.includes('/api/')) return;
 
-  // Cache-First strategy for 0ms instant open; fallback to network & cache
+  // Cache-First for 0ms instant open; fallback to network & cache
   event.respondWith(
     caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then((cached) => {
       if (cached) return cached;

@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>食堂考勤监理与对账台账</title>
   <meta name="description" content="食堂员工休假日常巡查、不可篡改链式流水、大厨对账稽核与老板经营看板" />
   <meta name="theme-color" content="#F6F5F1" id="metaThemeColor" />
@@ -90,42 +90,56 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html {
+
+    /* Native App Locked Viewport — eliminates loose dragging & rubber-band canvas drift */
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
       height: 100%;
-      background: var(--bg);
-      -webkit-text-size-adjust: 100%;
-      overscroll-behavior-y: none;
-    }
-    body {
-      min-height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      -webkit-overflow-scrolling: touch;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
     }
+
     button, a, input, select, label, [data-card-emp], [data-open-drawer] {
       touch-action: manipulation;
     }
-    button { user-select: none; -webkit-user-select: none; }
+    button, .icon-rail, .topbar, .mobile-nav, .emp-card {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+    img, svg { -webkit-user-drag: none; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Layout Shell */
-    .app-shell { display: flex; min-height: 100vh; }
+    /* Locked App Shell */
+    .app-shell {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
 
-    /* Ultra-Slim 62px Architectural Icon Rail */
+    /* Ultra-Slim 62px Architectural Icon Rail (Fixed inside locked shell) */
     .icon-rail {
       width: var(--rail-w);
+      height: 100%;
+      flex-shrink: 0;
       background: var(--rail-bg);
       border-right: 1px solid var(--rail-border);
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: fixed;
-      inset: 0 auto 0 0;
       z-index: 45;
       padding: max(14px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
     }
@@ -198,7 +212,6 @@
       background: var(--rail-active-fg);
     }
 
-    /* Crisp floating tooltip on hover (desktop/trackpad only) */
     @media (hover: hover) {
       .rail-btn::after, .rail-foot-btn::after, .rail-version-btn::after {
         content: attr(data-tip);
@@ -272,6 +285,7 @@
     .rail-foot-btn svg { width: 17px; height: 17px; stroke-width: 1.8; }
     .rail-foot-btn:hover { background: rgba(255,255,255,0.07); color: #FFF; }
     .rail-foot-btn:active { transform: scale(0.91); }
+
     .rail-version-btn {
       position: relative;
       width: 44px;
@@ -294,7 +308,6 @@
     .rail-version-btn:hover { background: rgba(212,175,106,0.14); color: var(--rail-active-fg); border-color: rgba(212,175,106,0.35); }
     .rail-version-btn:active { transform: scale(0.92); }
 
-
     .status-dot {
       position: absolute;
       top: 6px;
@@ -309,47 +322,50 @@
     .status-dot.dirty { background: #E29B44; }
     .status-dot.err { background: #E66252; }
 
-    /* Main Workspace */
+    /* Main Workspace — ONLY vertical scrolling inside this container */
     .main {
       flex: 1;
-      margin-left: var(--rail-w);
+      height: 100%;
       min-width: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
       display: flex;
       flex-direction: column;
-      padding-bottom: 96px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(246, 245, 241, 0.92);
+      background: rgba(246, 245, 241, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 12px 24px;
+      padding: max(12px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 12px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-    [data-theme="dark"] .topbar { background: rgba(17, 19, 23, 0.90); }
+    [data-theme="dark"] .topbar { background: rgba(17, 19, 23, 0.92); }
     .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .page-title { font-size: 17.5px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
     .page-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
     .topbar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-    .content { padding: 18px 24px; max-width: 1480px; width: 100%; }
+    .content { padding: 18px 22px 110px; max-width: 1480px; width: 100%; }
 
-    /* Silky View Animation */
     .view { display: none; }
     .view.active {
       display: block;
-      animation: viewEnter 0.17s var(--ease-out);
+      animation: viewEnter 0.16s var(--ease-out);
     }
     @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -525,13 +541,15 @@
     .emp-name { font-size: 15px; font-weight: 600; color: var(--text); }
     .emp-role { font-size: 11.5px; color: var(--text-3); margin-top: 1px; }
 
+    /* 2-Day Quota Meter (2 paired day blocks, each divided into AM/PM halves) */
     .quota-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-3); }
-    .quota-bars { display: flex; gap: 3px; flex: 1; max-width: 108px; }
-    .q-seg { height: 5px; flex: 1; border-radius: 1.5px; background: var(--border); transition: background-color 0.15s; }
+    .quota-bars { display: flex; gap: 6px; flex: 1; max-width: 106px; }
+    .q-day { display: flex; gap: 2px; flex: 1; }
+    .q-seg { height: 6px; flex: 1; border-radius: 1.5px; background: var(--border); transition: background-color 0.15s; }
     .q-seg.used { background: var(--text-2); }
     .q-seg.over { background: var(--danger); }
 
-    /* Inline Segmented Patrol Controls (ZERO Popups · Instant In-Place Patch) */
+    /* Inline Segmented Patrol Controls */
     .inline-ctrl {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -578,9 +596,9 @@
     .commit-bar {
       position: fixed;
       bottom: 16px;
-      left: calc(var(--rail-w) + 24px);
-      right: 24px;
-      max-width: 1432px;
+      left: calc(var(--rail-w) + 22px);
+      right: 22px;
+      max-width: 1436px;
       background: var(--rail-bg);
       color: #F4F1EA;
       border: 1px solid rgba(212, 175, 106, 0.45);
@@ -599,11 +617,7 @@
       will-change: transform, opacity;
       transition: transform 0.22s var(--ease-out), opacity 0.18s var(--ease-out);
     }
-    .commit-bar.show {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .commit-bar.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
     .commit-summary { display: flex; flex-direction: column; gap: 2px; min-width: 180px; flex: 1; }
     .commit-summary strong { font-size: 13.5px; color: #E5C17B; }
     .commit-summary span { font-size: 12px; color: #B4B8C2; }
@@ -658,8 +672,15 @@
     .kpi-value { font-size: 25px; font-weight: 650; margin-top: 5px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .kpi-sub { font-size: 11.5px; color: var(--text-3); margin-top: 4px; }
 
-    /* Tables (Native Momentum Scroll, No Nested Vertical Traps) */
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+    /* Tables (Horizontal scroll strictly contained inside table-wrap only) */
+    .table-wrap {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+      width: 100%;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th {
@@ -681,7 +702,7 @@
       background: var(--surface);
       text-align: left;
       padding: 7px 12px;
-      min-width: 142px;
+      min-width: 146px;
       border-right: 1px solid var(--border-strong);
     }
     .matrix-table th:first-child { background: var(--surface-2); z-index: 6; }
@@ -701,7 +722,7 @@
     .charts-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 16px; }
     .watch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
-    /* Slide-over Employee Drawer (GPU accelerated) */
+    /* Slide-over Employee Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -733,7 +754,62 @@
     }
     .drawer.open { transform: translate3d(0, 0, 0); }
     .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-    .drawer-body { padding: 16px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .drawer-body { padding: 16px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+    /* HD Image Export Preview Overlay */
+    .img-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(12, 14, 18, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    }
+    .img-modal.open { display: flex; }
+    .img-modal-bar {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-lg);
+    }
+    .img-modal-stage {
+      flex: 1;
+      min-height: 0;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: #1C1F26;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .img-modal-stage img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+      user-select: auto;
+      -webkit-user-select: auto;
+      -webkit-touch-callout: default;
+    }
 
     /* Settings 2-Col */
     .settings-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; }
@@ -789,7 +865,7 @@
       flex-wrap: wrap;
     }
 
-    /* Mobile Bottom Icon Bar (only for narrow portrait phone <= 600px) */
+    /* Mobile Bottom Icon Bar (<=600px portrait phone only) */
     .mobile-nav {
       display: none;
       position: fixed;
@@ -822,8 +898,15 @@
     /* Print Sign-Off Report */
     #printSheet { display: none; }
     @media print {
-      body { background: #FFF !important; color: #111 !important; }
-      .app-shell, .mobile-nav, .drawer, .drawer-backdrop, .commit-bar, .toast-stack { display: none !important; }
+      html, body, .app-shell, .main {
+        position: static !important;
+        height: auto !important;
+        width: auto !important;
+        overflow: visible !important;
+        background: #FFF !important;
+        color: #111 !important;
+      }
+      .app-shell, .mobile-nav, .drawer, .drawer-backdrop, .commit-bar, .toast-stack, .img-modal { display: none !important; }
       #printSheet {
         display: block !important;
         padding: 10mm 8mm;
@@ -847,9 +930,8 @@
     @media (max-width: 600px) {
       .icon-rail { display: none; }
       .mobile-nav { display: block; }
-      .main { margin-left: 0; padding-bottom: 150px; }
       .topbar { padding: max(12px, env(safe-area-inset-top)) 14px 12px 14px; }
-      .content { padding: 14px; }
+      .content { padding: 14px 14px 150px; }
       .staff-grid { grid-template-columns: 1fr; }
       .commit-bar { left: 10px; right: 10px; bottom: calc(64px + env(safe-area-inset-bottom)); padding: 11px 12px; }
       .commit-input { width: 100%; }
@@ -859,10 +941,9 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Ultra-Slim 62px Left Icon Rail (Zero Bloated Text) -->
+    <!-- Ultra-Slim 62px Left Icon Rail -->
     <aside class="icon-rail" aria-label="主导航">
       <div class="rail-brand" id="railBrandBtn" title="食堂考勤监理台账">
-        <!-- Inline Vector SVG Emblem: NEVER breaks offline or locally -->
         <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="rbBg" cx="50%" cy="38%" r="75%">
@@ -923,12 +1004,12 @@
         <button class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
           <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="v3.2 · 双击版本号强制拉新（保留本地数据）" aria-label="双击版本号强制拉新">v3.2</button>
+        <button class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="v3.3 · 双击版本号强制拉新（保留本地数据）" aria-label="双击版本号强制拉新">v3.3</button>
       </div>
     </aside>
 
-    <!-- Main Workspace -->
-    <main class="main">
+    <!-- Locked Vertical-Only Main Workspace -->
+    <main class="main" id="mainScroll">
       <!-- VIEW 1: DAILY PATROL -->
       <section class="view active" id="view-patrol">
         <header class="topbar">
@@ -969,10 +1050,10 @@
               <input type="search" class="input input-sm" id="patrolSearch" placeholder="按姓名快速定位..." style="width:168px;" />
             </div>
             <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-3);flex-wrap:wrap;">
-              <span>配额：每月 <strong style="color:var(--text);">4 半天</strong></span>
-              <span class="tag tag-am">上午 1</span>
-              <span class="tag tag-pm">下午 1</span>
-              <span class="tag tag-full">全天 2</span>
+              <span>全员月休：<strong style="color:var(--text);">两天整（2天）</strong></span>
+              <span class="tag tag-am">上午 0.5天</span>
+              <span class="tag tag-pm">下午 0.5天</span>
+              <span class="tag tag-full">全天 1天</span>
             </div>
           </div>
 
@@ -986,19 +1067,20 @@
           <div class="topbar-left">
             <div>
               <div class="page-title">月度全景矩阵</div>
-              <div class="page-sub">31天几何半格分布 · 一目了然排查连休与扎堆</div>
+              <div class="page-sub">全员月休两天整 · 31天几何上下午分布 · 一目了然排查连休</div>
             </div>
           </div>
           <div class="topbar-right">
             <input type="month" class="input input-sm mono" id="matrixMonthInput" />
-            <button class="btn btn-sm" id="matrixExportCsvBtn">导出 Excel (.csv)</button>
+            <button class="btn btn-sm btn-accent" id="matrixExportImgBtn">导出高清图</button>
+            <button class="btn btn-sm" id="matrixExportCsvBtn">导出 Excel</button>
           </div>
         </header>
         <div class="content">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2);">
-            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="matrix-cell c-AM" style="display:inline-block;width:14px;height:14px;"></span> 上午休</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="matrix-cell c-PM" style="display:inline-block;width:14px;height:14px;"></span> 下午休</span>
-            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="matrix-cell c-FULL" style="display:inline-block;width:14px;height:14px;"></span> 全天休</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="matrix-cell c-AM" style="display:inline-block;width:14px;height:14px;"></span> 上午休 (0.5天)</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="matrix-cell c-PM" style="display:inline-block;width:14px;height:14px;"></span> 下午休 (0.5天)</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="matrix-cell c-FULL" style="display:inline-block;width:14px;height:14px;"></span> 全天休 (1天)</span>
             <span style="color:var(--text-3);">点击任意员工姓名可查看个人档案与完整流水</span>
           </div>
           <div class="card">
@@ -1059,14 +1141,15 @@
           <div class="topbar-left">
             <div>
               <div class="page-title">大厨对账与三方对签</div>
-              <div class="page-sub">录入大厨月底上报数 · 自动揪出少报 / 漏报差异 · 一键出对签单</div>
+              <div class="page-sub">全员月休两天整 · 录入大厨月底上报天数 · 自动揪出少报差异</div>
             </div>
           </div>
           <div class="topbar-right">
             <input type="month" class="input input-sm mono" id="reconcileMonthInput" />
+            <button class="btn btn-sm btn-accent" id="exportReconImgBtn">导出高清图</button>
             <button class="btn btn-sm" id="copyWechatBtn">复制微信汇报</button>
             <button class="btn btn-sm" id="exportReconCsvBtn">导出 Excel</button>
-            <button class="btn btn-primary btn-sm" id="printSignOffBtn">打印三方对签单</button>
+            <button class="btn btn-primary btn-sm" id="printSignOffBtn">打印对签单</button>
           </div>
         </header>
         <div class="content">
@@ -1075,7 +1158,7 @@
             <div class="card-head">
               <div>
                 <div class="card-title">月度双轨核验明细表</div>
-                <div class="card-desc">在「大厨上报(半天)」列直接输入数字即可自动保存并实时比对；少报将以朱砂红强制预警。</div>
+                <div class="card-desc">在「大厨上报(天)」列输入天数（支持 0.5 递增，如 0.5、1、1.5、2），自动保存并实时比对；少报将以朱砂红强制预警。</div>
               </div>
               <button class="btn btn-sm btn-ghost" id="fillZeroChefBtn">未填项一键补 0</button>
             </div>
@@ -1084,12 +1167,12 @@
                 <thead>
                   <tr>
                     <th>姓名</th>
-                    <th>月配额</th>
+                    <th>月休标准</th>
                     <th>遗留假</th>
-                    <th>巡查实录(半天)</th>
-                    <th style="width:130px;">大厨上报(半天)</th>
+                    <th>巡查实录(天)</th>
+                    <th style="width:130px;">大厨上报(天)</th>
                     <th>稽核判定</th>
-                    <th>本月休假实录明细</th>
+                    <th>本月休假实录明细（分上下午）</th>
                   </tr>
                 </thead>
                 <tbody id="reconcileTbody"></tbody>
@@ -1110,6 +1193,7 @@
           </div>
           <div class="topbar-right">
             <input type="month" class="input input-sm mono" id="dashMonthInput" />
+            <button class="btn btn-sm btn-accent" id="dashExportImgBtn">导出高清图</button>
             <button class="btn btn-sm btn-primary" id="dashPrintBtn">打印汇报单</button>
           </div>
         </header>
@@ -1119,7 +1203,7 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <div class="card-title">本月每日休假趋势（半天数）</div>
+                  <div class="card-title">本月每日休假趋势（天数）</div>
                   <div class="card-desc">识别单日人手紧缺高峰，辅助排班与备菜调度</div>
                 </div>
               </div>
@@ -1160,13 +1244,12 @@
           <div class="topbar-right">
             <span class="tag" id="offlineStatusTag">在线</span>
             <button class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-            <button class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="双击版本号清空静态缓存并强制拉取最新版（100%保留本地考勤数据）">v3.2 · 双击拉新</button>
+            <button class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="双击版本号清空静态缓存并强制拉取最新版（100%保留本地考勤数据）">v3.3 · 双击拉新</button>
           </div>
         </header>
 
         <div class="content">
           <div class="settings-grid">
-            <!-- Left Column: GitHub Cloud Sync Center -->
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="card">
                 <div class="card-head">
@@ -1232,7 +1315,6 @@
                 </div>
               </div>
 
-              <!-- Local Backup & Demo Tools -->
               <div class="card">
                 <div class="card-head">
                   <div>
@@ -1257,19 +1339,18 @@
               </div>
             </div>
 
-            <!-- Right Column: Staff Directory (NO nested vertical scroll trap!) -->
             <div class="card">
               <div class="card-head">
                 <div>
                   <div class="card-title">食堂员工名册（在职 <span id="activeStaffCnt">27</span> 人）</div>
-                  <div class="card-desc">新增、改名、调岗、登记遗留假或离职归档（保留历史流水）</div>
+                  <div class="card-desc">全员月休两天整 · 可登记历史遗留假（天）、改名、调岗或离职归档</div>
                 </div>
               </div>
               <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <input type="text" class="input input-sm" id="newEmpName" placeholder="新员工姓名" style="flex:1;min-width:110px;" />
                   <input type="text" class="input input-sm" id="newEmpRole" placeholder="岗位备注" style="width:110px;" />
-                  <input type="number" class="input input-sm mono" id="newEmpCarry" placeholder="遗留" min="0" max="40" value="0" style="width:74px;" />
+                  <input type="number" class="input input-sm mono" id="newEmpCarry" placeholder="遗留(天)" min="0" max="30" step="0.5" value="0" style="width:80px;" />
                   <button class="btn btn-sm btn-primary" id="addEmpBtn">添加员工</button>
                 </div>
                 <div class="table-wrap">
@@ -1278,7 +1359,7 @@
                       <tr>
                         <th>姓名</th>
                         <th>岗位备注</th>
-                        <th style="width:80px;">遗留(半天)</th>
+                        <th style="width:82px;">遗留(天)</th>
                         <th style="text-align:right;">状态</th>
                       </tr>
                     </thead>
@@ -1319,6 +1400,24 @@
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
+  <!-- HD PNG Export Preview & Save Modal -->
+  <div class="img-modal" id="imgModal">
+    <div class="img-modal-bar">
+      <div>
+        <div style="font-size:14.5px;font-weight:650;" id="imgModalTitle">高清图片已生成</div>
+        <div style="font-size:11.5px;color:var(--text-3);" id="imgModalMeta">支持直接下载或长按图片存入手机相册 / 发微信</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-ok" id="imgShareBtn" style="display:none;">分享 / 存相册</button>
+        <button class="btn btn-sm btn-accent" id="imgDownloadBtn">下载高清原图 (.png)</button>
+        <button class="btn btn-sm" id="imgCloseBtn">关闭</button>
+      </div>
+    </div>
+    <div class="img-modal-stage">
+      <img id="imgPreviewEl" alt="高清报表预览" />
+    </div>
+  </div>
+
   <!-- Narrow Phone Bottom Icon Bar (<=600px only) -->
   <nav class="mobile-nav" aria-label="移动端导航">
     <div class="mobile-nav-grid">
@@ -1353,12 +1452,12 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.2';
+    const APP_VERSION = 'v3.3';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
     const THEME_KEY = 'canteen_theme_v3';
-    const MONTHLY_QUOTA = 4;
+    const MONTHLY_QUOTA = 2; // 全员每月标准休假：两天整（2天）
 
     const INITIAL_STAFF_NAMES = [
       '小杨', '刘翠锋', '贺荣荣', '旭锋', '老杨', '郭星',
@@ -1368,8 +1467,8 @@
     ];
 
     const PERIOD_LABEL = { NONE: '在岗', AM: '上午休', PM: '下午休', FULL: '全天休' };
-    const PERIOD_SHORT = { NONE: '在岗', AM: '上', PM: '下', FULL: '全' };
-    const PERIOD_HALF = { NONE: 0, AM: 1, PM: 1, FULL: 2 };
+    const PERIOD_SHORT = { NONE: '在岗', AM: '上午', PM: '下午', FULL: '全天' };
+    const PERIOD_DAYS = { NONE: 0, AM: 0.5, PM: 0.5, FULL: 1 };
 
     const $ = (sel) => document.querySelector(sel);
     const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -1381,6 +1480,31 @@
     }
 
     function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function roundHalf(n) {
+      return Math.round((Number(n) || 0) * 10) / 10;
+    }
+
+    function fmtDays(n) {
+      const v = roundHalf(n);
+      return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(/\.0$/, '');
+    }
+
+    function fmtSignedDays(n) {
+      const v = roundHalf(n);
+      return (v > 0 ? '+' : '') + fmtDays(v);
+    }
+
+    // Backwards-compatible day extraction without mutating legacy v3 ledger hashes
+    function getEntryDays(e) {
+      if (e.type === 'LEAVE') return PERIOD_DAYS[e.period] || 0;
+      if (e.type === 'REVERSAL') return -(PERIOD_DAYS[e.period] || 0);
+      if (e.type === 'CARRYOVER') {
+        if (e.unit === 'DAY') return roundHalf(e.delta);
+        return roundHalf((Number(e.delta) || 0) / 2);
+      }
+      return 0;
+    }
 
     function todayStr() {
       const d = new Date();
@@ -1456,10 +1580,10 @@
       setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.22s'; setTimeout(() => el.remove(), 240); }, 2600);
     }
 
-    // ---------- Store ----------
+    // ---------- Store & Auto Migration (v3 -> v4 days unit) ----------
     function createDefaultData() {
       return {
-        version: 3,
+        version: 4,
         updatedAt: nowFmt(),
         staff: INITIAL_STAFF_NAMES.map((name, idx) => ({
           id: 'emp_' + String(idx + 1).padStart(2, '0'),
@@ -1471,6 +1595,42 @@
         ledger: [],
         chefReports: {}
       };
+    }
+
+    function normalizeDB(parsed) {
+      parsed.chefReports = parsed.chefReports || {};
+      if ((parsed.version || 3) < 4) {
+        // Migrate legacy v3 units to days without touching ledger hashes
+        for (const s of parsed.staff) {
+          s.carryOver = roundHalf((Number(s.carryOver) || 0) / 2);
+        }
+        for (const ym of Object.keys(parsed.chefReports)) {
+          const map = parsed.chefReports[ym] || {};
+          for (const empId of Object.keys(map)) {
+            if (map[empId] !== '' && map[empId] !== undefined) {
+              map[empId] = roundHalf((Number(map[empId]) || 0) / 2);
+            }
+          }
+        }
+        parsed.version = 4;
+      }
+      return parsed;
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.staff) && Array.isArray(parsed.ledger)) {
+            const wasOld = (parsed.version || 3) < 4;
+            const norm = normalizeDB(parsed);
+            if (wasOld) localStorage.setItem(STORAGE_KEY, JSON.stringify(norm));
+            return norm;
+          }
+        }
+      } catch (e) {}
+      return createDefaultData();
     }
 
     let db = loadDB();
@@ -1486,21 +1646,8 @@
     let autoPushTimer = null;
     let chefSaveTimer = null;
 
-    function loadDB() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.staff) && Array.isArray(parsed.ledger)) {
-            parsed.chefReports = parsed.chefReports || {};
-            return parsed;
-          }
-        }
-      } catch (e) {}
-      return createDefaultData();
-    }
-
     function saveDB(markDirty = true) {
+      db.version = 4;
       db.updatedAt = nowFmt();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       if (markDirty) {
@@ -1535,11 +1682,12 @@
         id: 'L' + String(seq).padStart(4, '0'),
         ts: nowFmt(),
         type,
+        unit: 'DAY',
         date: date || patrolDate,
         empId: empId || '',
         empName: empName || '',
         period: period || '',
-        delta: delta || 0,
+        delta: roundHalf(delta || 0),
         refSeq: refSeq || 0,
         note: (note || '').trim(),
         prevHash,
@@ -1587,13 +1735,13 @@
         if (!e.date || !e.date.startsWith(ym)) continue;
         if (e.type === 'PATROL' || (e.type === 'LEAVE' && !reversed.has(e.seq))) patrolledDays.add(e.date);
         if (e.type === 'LEAVE' && !reversed.has(e.seq)) {
-          const half = PERIOD_HALF[e.period] || 0;
-          if (!byEmp[e.empId]) byEmp[e.empId] = { halfDays: 0, items: [] };
-          byEmp[e.empId].halfDays += half;
+          const daysVal = PERIOD_DAYS[e.period] || 0;
+          if (!byEmp[e.empId]) byEmp[e.empId] = { days: 0, items: [] };
+          byEmp[e.empId].days = roundHalf(byEmp[e.empId].days + daysVal);
           byEmp[e.empId].items.push({ date: e.date, period: e.period, seq: e.seq, note: e.note, ts: e.ts });
           const dNum = parseInt(e.date.slice(8, 10), 10);
-          byDay[dNum] = (byDay[dNum] || 0) + half;
-          byWeekday[getWeekday(e.date)] += half;
+          byDay[dNum] = roundHalf((byDay[dNum] || 0) + daysVal);
+          byWeekday[getWeekday(e.date)] = roundHalf(byWeekday[getWeekday(e.date)] + daysVal);
         }
       }
       return { byEmp, byDay, byWeekday, patrolledDays };
@@ -1612,9 +1760,9 @@
       const reports = db.chefReports[ym] || {};
       let warnCount = 0;
       for (const s of getActiveStaff()) {
-        const actual = (stats.byEmp[s.id]?.halfDays) || 0;
+        const actual = (stats.byEmp[s.id]?.days) || 0;
         const reported = reports[s.id];
-        if (reported !== undefined && reported !== '' && Number(reported) !== actual) warnCount++;
+        if (reported !== undefined && reported !== '' && roundHalf(reported) !== actual) warnCount++;
       }
       return warnCount;
     }
@@ -1624,7 +1772,6 @@
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem(THEME_KEY, theme);
       $('#metaThemeColor').setAttribute('content', theme === 'dark' ? '#111317' : '#F6F5F1');
-      // Swap Sun / Moon icon on slim rail
       const svg = $('#themeIconSvg');
       if (theme === 'dark') {
         svg.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
@@ -1642,21 +1789,20 @@
       currentView = view;
       $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
       $$('.rail-btn, .m-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const ms = $('#mainScroll');
+      if (ms) ms.scrollTop = 0;
       renderAll();
     }
 
-    // ---------- Render: Patrol View (with Surgical Zero-Lag In-Place Patching) ----------
+    // ---------- Render: Patrol View (Zero-Lag Surgical Patching) ----------
     let cachedPatrolMonthStats = null;
     let cachedActiveDayMap = null;
 
-    function buildQuotaBarsHtml(previewMonth, isOver) {
-      let bars = '';
-      for (let i = 1; i <= MONTHLY_QUOTA; i++) {
-        const cls = i <= previewMonth ? (isOver ? 'q-seg over' : 'q-seg used') : 'q-seg';
-        bars += `<span class="${cls}"></span>`;
-      }
-      return bars;
+    // Visually grouped into 2 full days, each split into AM/PM 0.5-day segments
+    function buildQuotaBarsHtml(previewDays, isOver) {
+      const slots = Math.round(previewDays * 2);
+      const seg = (idx) => `<span class="q-seg ${idx <= slots ? (isOver ? 'over' : 'used') : ''}"></span>`;
+      return `<span class="q-day">${seg(1)}${seg(2)}</span><span class="q-day">${seg(3)}${seg(4)}</span>`;
     }
 
     function updatePatrolCounters() {
@@ -1665,17 +1811,16 @@
       for (const emp of activeStaff) {
         const committed = cachedActiveDayMap[emp.id] ? cachedActiveDayMap[emp.id].period : 'NONE';
         const effective = stagedChanges[emp.id] !== undefined ? stagedChanges[emp.id] : committed;
-        const usedMonth = (cachedPatrolMonthStats.byEmp[emp.id]?.halfDays) || 0;
-        const previewMonth = Math.max(0, usedMonth + (PERIOD_HALF[effective] - PERIOD_HALF[committed]));
+        const usedMonth = (cachedPatrolMonthStats.byEmp[emp.id]?.days) || 0;
+        const previewDays = Math.max(0, roundHalf(usedMonth + (PERIOD_DAYS[effective] - PERIOD_DAYS[committed])));
         if (effective !== 'NONE') cntAbsent++;
-        if (previewMonth > MONTHLY_QUOTA) cntOver++;
+        if (previewDays > MONTHLY_QUOTA) cntOver++;
       }
       $('#cntAll').textContent = activeStaff.length;
       $('#cntAbsent').textContent = cntAbsent;
       $('#cntOver').textContent = cntOver;
     }
 
-    // Surgical in-place DOM patch for a single card (0ms, zero flicker, zero scroll jump!)
     function patchSingleEmpCard(empId) {
       const card = document.querySelector(`[data-card-emp="${empId}"]`);
       if (!card) return;
@@ -1685,9 +1830,9 @@
       const committed = cachedActiveDayMap[empId] ? cachedActiveDayMap[empId].period : 'NONE';
       const effective = stagedChanges[empId] !== undefined ? stagedChanges[empId] : committed;
       const isStaged = stagedChanges[empId] !== undefined && stagedChanges[empId] !== committed;
-      const usedMonth = (cachedPatrolMonthStats.byEmp[empId]?.halfDays) || 0;
-      const previewMonth = Math.max(0, usedMonth + (PERIOD_HALF[effective] - PERIOD_HALF[committed]));
-      const isOver = previewMonth > MONTHLY_QUOTA;
+      const usedMonth = (cachedPatrolMonthStats.byEmp[empId]?.days) || 0;
+      const previewDays = Math.max(0, roundHalf(usedMonth + (PERIOD_DAYS[effective] - PERIOD_DAYS[committed])));
+      const isOver = previewDays > MONTHLY_QUOTA;
 
       card.classList.toggle('has-am', effective === 'AM');
       card.classList.toggle('has-pm', effective === 'PM');
@@ -1706,7 +1851,7 @@
 
       const tagsWrap = card.querySelector('.emp-tags-wrap');
       if (tagsWrap) {
-        const overTag = isOver ? `<span class="tag tag-danger">超额 +${previewMonth - MONTHLY_QUOTA}</span>` : '';
+        const overTag = isOver ? `<span class="tag tag-danger">超额 +${fmtDays(previewDays - MONTHLY_QUOTA)}天</span>` : '';
         const statusTag = effective === 'NONE'
           ? `<span class="tag">在岗</span>`
           : `<span class="tag tag-${effective.toLowerCase()}">${PERIOD_LABEL[effective]}</span>`;
@@ -1715,11 +1860,12 @@
 
       const qText = card.querySelector('.quota-text');
       if (qText) {
-        const carryStr = (Number(emp.carryOver) || 0) > 0 ? ` · 遗留${emp.carryOver}` : '';
-        qText.textContent = `本月 ${previewMonth}/${MONTHLY_QUOTA} 半天${carryStr}`;
+        const carryVal = roundHalf(emp.carryOver || 0);
+        const carryStr = carryVal > 0 ? ` · 遗留${fmtDays(carryVal)}天` : '';
+        qText.textContent = `本月 ${fmtDays(previewDays)}/${MONTHLY_QUOTA} 天${carryStr}`;
       }
       const qBars = card.querySelector('.quota-bars');
-      if (qBars) qBars.innerHTML = buildQuotaBarsHtml(previewMonth, isOver);
+      if (qBars) qBars.innerHTML = buildQuotaBarsHtml(previewDays, isOver);
 
       card.querySelectorAll('.ic-btn').forEach((btn) => {
         const p = btn.dataset.period;
@@ -1737,7 +1883,7 @@
       cachedActiveDayMap = getActiveLeavesForDate(patrolDate);
       const activeStaff = getActiveStaff();
       const wkNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-      $('#patrolSubtitle').textContent = `${patrolDate}（${wkNames[getWeekday(patrolDate)]}） · 巡查实录与防误触落账`;
+      $('#patrolSubtitle').textContent = `${patrolDate}（${wkNames[getWeekday(patrolDate)]}） · 全员月休两天整 · 防误触巡查`;
 
       const strip = $('#patrolStrip');
       strip.classList.toggle('unlocked', patrolUnlocked);
@@ -1764,13 +1910,13 @@
         const committed = cachedActiveDayMap[emp.id] ? cachedActiveDayMap[emp.id].period : 'NONE';
         const effective = stagedChanges[emp.id] !== undefined ? stagedChanges[emp.id] : committed;
         const isStaged = stagedChanges[emp.id] !== undefined && stagedChanges[emp.id] !== committed;
-        const usedMonth = (cachedPatrolMonthStats.byEmp[emp.id]?.halfDays) || 0;
-        const previewMonth = Math.max(0, usedMonth + (PERIOD_HALF[effective] - PERIOD_HALF[committed]));
-        const isOver = previewMonth > MONTHLY_QUOTA;
+        const usedMonth = (cachedPatrolMonthStats.byEmp[emp.id]?.days) || 0;
+        const previewDays = Math.max(0, roundHalf(usedMonth + (PERIOD_DAYS[effective] - PERIOD_DAYS[committed])));
+        const isOver = previewDays > MONTHLY_QUOTA;
         if (q && !emp.name.toLowerCase().includes(q) && !(emp.role || '').toLowerCase().includes(q)) continue;
         if (patrolFilter === 'absent' && effective === 'NONE') continue;
         if (patrolFilter === 'over' && !isOver) continue;
-        cardsData.push({ emp, idx, effective, isStaged, previewMonth, isOver });
+        cardsData.push({ emp, idx, effective, isStaged, previewDays, isOver });
       }
 
       const grid = $('#patrolGrid');
@@ -1782,8 +1928,9 @@
           const statusTag = d.effective === 'NONE'
             ? `<span class="tag">在岗</span>`
             : `<span class="tag tag-${d.effective.toLowerCase()}">${PERIOD_LABEL[d.effective]}</span>`;
-          const carryStr = (Number(d.emp.carryOver) || 0) > 0 ? ` · 遗留${d.emp.carryOver}` : '';
-          const overTag = d.isOver ? `<span class="tag tag-danger">超额 +${d.previewMonth - MONTHLY_QUOTA}</span>` : '';
+          const carryVal = roundHalf(d.emp.carryOver || 0);
+          const carryStr = carryVal > 0 ? ` · 遗留${fmtDays(carryVal)}天` : '';
+          const overTag = d.isOver ? `<span class="tag tag-danger">超额 +${fmtDays(d.previewDays - MONTHLY_QUOTA)}天</span>` : '';
 
           const ctrlHtml = patrolUnlocked ? `
             <div class="inline-ctrl">
@@ -1807,8 +1954,8 @@
                 <div class="emp-tags-wrap" style="display:flex;gap:4px;align-items:center;">${overTag}${statusTag}</div>
               </div>
               <div class="quota-row">
-                <span class="num quota-text">本月 ${d.previewMonth}/${MONTHLY_QUOTA} 半天${carryStr}</span>
-                <div class="quota-bars">${buildQuotaBarsHtml(d.previewMonth, d.isOver)}</div>
+                <span class="num quota-text">本月 ${fmtDays(d.previewDays)}/${MONTHLY_QUOTA} 天${carryStr}</span>
+                <div class="quota-bars">${buildQuotaBarsHtml(d.previewDays, d.isOver)}</div>
               </div>
               ${ctrlHtml}
             </div>`;
@@ -1821,10 +1968,7 @@
     function renderCommitBar() {
       const keys = Object.keys(stagedChanges);
       const bar = $('#commitBar');
-      if (!keys.length) {
-        bar.classList.remove('show');
-        return;
-      }
+      if (!keys.length) { bar.classList.remove('show'); return; }
       bar.classList.add('show');
       const items = keys.map((empId) => {
         const emp = getStaffById(empId);
@@ -1851,14 +1995,14 @@
         if (prevEntry) {
           appendLedgerEntry({
             type: 'REVERSAL', date: patrolDate, empId, empName,
-            period: prevEntry.period, delta: -PERIOD_HALF[prevEntry.period],
+            period: prevEntry.period, delta: -PERIOD_DAYS[prevEntry.period],
             refSeq: prevEntry.seq, note: note || `巡查修正为「${PERIOD_LABEL[nextPeriod]}」`
           });
         }
         if (nextPeriod !== 'NONE') {
           appendLedgerEntry({
             type: 'LEAVE', date: patrolDate, empId, empName,
-            period: nextPeriod, delta: PERIOD_HALF[nextPeriod],
+            period: nextPeriod, delta: PERIOD_DAYS[nextPeriod],
             note: note || '现场巡查缺勤登记'
           });
         }
@@ -1879,7 +2023,7 @@
       const stats = getMonthLeaveStats(activeMonth);
       const staff = getActiveStaff();
 
-      let thead = `<thead><tr><th>员工（已休 / 配额）</th>`;
+      let thead = `<thead><tr><th>员工（已休 / 两天整）</th>`;
       for (let d = 1; d <= days; d++) {
         const wk = getWeekday(`${activeMonth}-${pad2(d)}`);
         thead += `<th style="${(wk === 0 || wk === 6) ? 'color:var(--accent);' : ''}">${d}</th>`;
@@ -1888,15 +2032,15 @@
 
       let tbody = '<tbody>';
       for (const emp of staff) {
-        const info = stats.byEmp[emp.id] || { halfDays: 0, items: [] };
+        const info = stats.byEmp[emp.id] || { days: 0, items: [] };
         const dayMap = {};
         for (const it of info.items) dayMap[parseInt(it.date.slice(8, 10), 10)] = it;
-        const isOver = info.halfDays > MONTHLY_QUOTA;
+        const isOver = info.days > MONTHLY_QUOTA;
         tbody += `<tr>
           <td>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;" data-open-drawer="${emp.id}">
               <span style="font-weight:600;">${esc(emp.name)}</span>
-              <span class="mono" style="font-size:11.5px;color:${isOver ? 'var(--danger)' : 'var(--text-3)'};font-weight:${isOver ? '700' : '400'};">${info.halfDays}/${MONTHLY_QUOTA}</span>
+              <span class="mono" style="font-size:11.5px;color:${isOver ? 'var(--danger)' : 'var(--text-3)'};font-weight:${isOver ? '700' : '400'};">${fmtDays(info.days)}/${MONTHLY_QUOTA}天</span>
             </div>
           </td>`;
         for (let d = 1; d <= days; d++) {
@@ -1945,19 +2089,20 @@
 
       tbody.innerHTML = rows.map((e) => {
         const isReversed = reversedSet.has(e.seq);
+        const dVal = getEntryDays(e);
         let typeTag = '', detail = '';
         if (e.type === 'LEAVE') {
           typeTag = isReversed ? `<span class="tag">已冲销</span>` : `<span class="tag tag-accent">正常录入</span>`;
-          detail = `<span class="tag tag-${(e.period || '').toLowerCase()}">${PERIOD_LABEL[e.period] || e.period} (+${e.delta}半天)</span>`;
+          detail = `<span class="tag tag-${(e.period || '').toLowerCase()}">${PERIOD_LABEL[e.period] || e.period} (+${fmtDays(dVal)}天)</span>`;
         } else if (e.type === 'REVERSAL') {
           typeTag = `<span class="tag tag-danger">红字冲销</span>`;
-          detail = `<span style="color:var(--danger);font-weight:500;">冲销 #${String(e.refSeq).padStart(4,'0')} (${e.delta}半天)</span>`;
+          detail = `<span style="color:var(--danger);font-weight:500;">冲销 #${String(e.refSeq).padStart(4,'0')} (${fmtSignedDays(dVal)}天)</span>`;
         } else if (e.type === 'PATROL') {
           typeTag = `<span class="tag tag-ok">巡查签章</span>`;
           detail = `<span style="color:var(--ok);">全员在岗确认</span>`;
         } else if (e.type === 'CARRYOVER') {
           typeTag = `<span class="tag tag-warn">遗留假调整</span>`;
-          detail = `<span class="mono">${e.delta >= 0 ? '+' : ''}${e.delta} 半天</span>`;
+          detail = `<span class="mono">${fmtSignedDays(dVal)} 天</span>`;
         }
 
         const canReverse = e.type === 'LEAVE' && !isReversed;
@@ -1992,7 +2137,7 @@
       }).join('');
     }
 
-    // ---------- Render: Reconciliation (with zero-focus-loss live KPI & badge patch) ----------
+    // ---------- Render: Reconciliation ----------
     function renderReconKpisOnly() {
       const stats = getMonthLeaveStats(activeMonth);
       const reports = db.chefReports[activeMonth] || {};
@@ -2000,14 +2145,14 @@
       let totalActual = 0, totalChef = 0, underCount = 0, overCount = 0, matchedCount = 0, filledCount = 0;
 
       for (const emp of staff) {
-        const actual = (stats.byEmp[emp.id]?.halfDays) || 0;
-        totalActual += actual;
+        const actual = (stats.byEmp[emp.id]?.days) || 0;
+        totalActual = roundHalf(totalActual + actual);
         const repRaw = reports[emp.id];
         if (repRaw !== undefined && repRaw !== '') {
-          const rep = Number(repRaw);
+          const rep = roundHalf(repRaw);
           filledCount++;
-          totalChef += rep;
-          const diff = rep - actual;
+          totalChef = roundHalf(totalChef + rep);
+          const diff = roundHalf(rep - actual);
           if (diff < 0) underCount++;
           else if (diff > 0) overCount++;
           else matchedCount++;
@@ -2017,12 +2162,12 @@
       $('#reconKpiGrid').innerHTML = `
         <div class="kpi-card">
           <div class="kpi-label">巡查实录总计</div>
-          <div class="kpi-value">${totalActual} <span style="font-size:13px;font-weight:400;color:var(--text-3);">半天</span></div>
-          <div class="kpi-sub">折合 ${(totalActual / 2).toFixed(1)} 天</div>
+          <div class="kpi-value">${fmtDays(totalActual)} <span style="font-size:13px;font-weight:400;color:var(--text-3);">天</span></div>
+          <div class="kpi-sub">全员月休标准：两天整（2天/人）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">大厨上报总计</div>
-          <div class="kpi-value">${totalChef} <span style="font-size:13px;font-weight:400;color:var(--text-3);">半天</span></div>
+          <div class="kpi-value">${fmtDays(totalChef)} <span style="font-size:13px;font-weight:400;color:var(--text-3);">天</span></div>
           <div class="kpi-sub">已录入 ${filledCount} / ${staff.length} 人</div>
         </div>
         <div class="kpi-card" style="${underCount ? 'border-color:var(--danger);' : ''}">
@@ -2049,18 +2194,18 @@
       const staff = getActiveStaff();
 
       $('#reconcileTbody').innerHTML = staff.map((emp) => {
-        const info = stats.byEmp[emp.id] || { halfDays: 0, items: [] };
-        const actual = info.halfDays;
+        const info = stats.byEmp[emp.id] || { days: 0, items: [] };
+        const actual = info.days;
         const repRaw = reports[emp.id];
         const hasRep = repRaw !== undefined && repRaw !== '';
-        const rep = hasRep ? Number(repRaw) : null;
+        const rep = hasRep ? roundHalf(repRaw) : null;
 
         let statusHtml = `<span class="tag">待录大厨数</span>`;
         let rowBg = '';
         if (hasRep) {
-          const diff = rep - actual;
-          if (diff < 0) { statusHtml = `<span class="tag tag-danger">⚠ 少报预警 (${diff}半天)</span>`; rowBg = 'background:var(--danger-soft);'; }
-          else if (diff > 0) statusHtml = `<span class="tag tag-warn">多报差异 (+${diff}半天)</span>`;
+          const diff = roundHalf(rep - actual);
+          if (diff < 0) { statusHtml = `<span class="tag tag-danger">⚠ 少报预警 (${fmtDays(diff)}天)</span>`; rowBg = 'background:var(--danger-soft);'; }
+          else if (diff > 0) statusHtml = `<span class="tag tag-warn">多报差异 (+${fmtDays(diff)}天)</span>`;
           else statusHtml = `<span class="tag tag-ok">✓ 核对一致</span>`;
         }
 
@@ -2071,12 +2216,12 @@
         return `
           <tr data-recon-row="${emp.id}" data-actual="${actual}" style="${rowBg}">
             <td style="font-weight:600;cursor:pointer;" data-open-drawer="${emp.id}">${esc(emp.name)}</td>
-            <td class="mono">${MONTHLY_QUOTA} 半天</td>
-            <td class="mono">${Number(emp.carryOver) || 0} 半天</td>
-            <td class="mono" style="font-weight:700;color:${actual > MONTHLY_QUOTA ? 'var(--danger)' : 'var(--text)'};">${actual} 半天</td>
+            <td class="mono">两天整</td>
+            <td class="mono">${fmtDays(emp.carryOver || 0)} 天</td>
+            <td class="mono" style="font-weight:700;color:${actual > MONTHLY_QUOTA ? 'var(--danger)' : 'var(--text)'};">${fmtDays(actual)} 天</td>
             <td>
-              <input type="number" min="0" max="62" step="1" class="input input-sm mono chef-input"
-                data-chef-emp="${emp.id}" value="${hasRep ? rep : ''}" placeholder="输入半天数" style="width:96px;" />
+              <input type="number" min="0" max="31" step="0.5" class="input input-sm mono chef-input"
+                data-chef-emp="${emp.id}" value="${hasRep ? fmtDays(rep) : ''}" placeholder="输入天数" style="width:96px;" />
             </td>
             <td class="recon-verdict">${statusHtml}</td>
             <td style="font-size:12px;color:var(--text-2);">${detailDates}</td>
@@ -2094,15 +2239,15 @@
       const days = daysInMonth(activeMonth);
       const reports = db.chefReports[activeMonth] || {};
 
-      let totalHalf = 0, overList = [], diffList = [], fullAttend = 0;
+      let totalDays = 0, overList = [], diffList = [], fullAttend = 0;
       for (const s of staff) {
-        const h = (stats.byEmp[s.id]?.halfDays) || 0;
-        totalHalf += h;
-        if (h === 0) fullAttend++;
-        if (h > MONTHLY_QUOTA) overList.push({ emp: s, half: h, over: h - MONTHLY_QUOTA });
+        const d = (stats.byEmp[s.id]?.days) || 0;
+        totalDays = roundHalf(totalDays + d);
+        if (d === 0) fullAttend++;
+        if (d > MONTHLY_QUOTA) overList.push({ emp: s, days: d, over: roundHalf(d - MONTHLY_QUOTA) });
         const rep = reports[s.id];
-        if (rep !== undefined && rep !== '' && Number(rep) !== h) {
-          diffList.push({ emp: s, actual: h, chef: Number(rep), diff: Number(rep) - h });
+        if (rep !== undefined && rep !== '' && roundHalf(rep) !== d) {
+          diffList.push({ emp: s, actual: d, chef: roundHalf(rep), diff: roundHalf(Number(rep) - d) });
         }
       }
 
@@ -2113,8 +2258,8 @@
       $('#dashKpiGrid').innerHTML = `
         <div class="kpi-card">
           <div class="kpi-label">本月休假总计</div>
-          <div class="kpi-value">${totalHalf} <span style="font-size:13px;font-weight:400;color:var(--text-3);">半天</span></div>
-          <div class="kpi-sub">人均 ${(staff.length ? totalHalf / staff.length : 0).toFixed(1)} 半天 · 满勤 ${fullAttend} 人</div>
+          <div class="kpi-value">${fmtDays(totalDays)} <span style="font-size:13px;font-weight:400;color:var(--text-3);">天</span></div>
+          <div class="kpi-sub">人均 ${(staff.length ? totalDays / staff.length : 0).toFixed(2)} 天 · 满勤 ${fullAttend} 人</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">本月巡查覆盖率</div>
@@ -2124,7 +2269,7 @@
         <div class="kpi-card">
           <div class="kpi-label">超额休假预警</div>
           <div class="kpi-value" style="color:${overList.length ? 'var(--danger)' : 'var(--text)'};">${overList.length} <span style="font-size:13px;font-weight:400;color:var(--text-3);">人</span></div>
-          <div class="kpi-sub">超过月度标准 4 半天</div>
+          <div class="kpi-sub">超过月休标准（两天整）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">大厨对账异常项</div>
@@ -2132,8 +2277,8 @@
           <div class="kpi-sub">${diffList.length ? '建议月底重点复核' : '暂无对账差异'}</div>
         </div>`;
 
-      const maxDayVal = Math.max(4, ...Array.from({ length: days }, (_, i) => stats.byDay[i + 1] || 0));
-      const W = 680, H = 205, padL = 28, padR = 12, padT = 18, padB = 26;
+      const maxDayVal = Math.max(2, ...Array.from({ length: days }, (_, i) => stats.byDay[i + 1] || 0));
+      const W = 680, H = 205, padL = 32, padR = 12, padT = 18, padB = 26;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const step = plotW / days;
       const barW = Math.max(8, step - 5);
@@ -2141,7 +2286,7 @@
       let svgBars = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
       for (let g = 0; g <= 4; g++) {
         const y = padT + plotH - (plotH * g) / 4;
-        const val = Math.round((maxDayVal * g) / 4);
+        const val = fmtDays((maxDayVal * g) / 4);
         svgBars += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="${g === 0 ? 'none' : '3 3'}" />`;
         svgBars += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--text-3)" class="mono">${val}</text>`;
       }
@@ -2155,9 +2300,9 @@
         if (wk === 0 || wk === 6) {
           svgBars += `<rect x="${padL + (d - 1) * step}" y="${padT}" width="${step}" height="${plotH}" fill="var(--accent-soft)" opacity="0.45" />`;
         }
-        const fill = val >= 4 ? 'var(--full)' : val > 0 ? 'var(--accent)' : 'var(--border)';
-        svgBars += `<rect x="${x}" y="${val ? y : padT + plotH - 2}" width="${barW}" height="${val ? bh : 2}" rx="2" fill="${fill}"><title>${ds}：休假 ${val} 半天</title></rect>`;
-        if (val > 0) svgBars += `<text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text-2)" class="mono">${val}</text>`;
+        const fill = val >= 2 ? 'var(--full)' : val > 0 ? 'var(--accent)' : 'var(--border)';
+        svgBars += `<rect x="${x}" y="${val ? y : padT + plotH - 2}" width="${barW}" height="${val ? bh : 2}" rx="2" fill="${fill}"><title>${ds}：休假 ${fmtDays(val)} 天</title></rect>`;
+        if (val > 0) svgBars += `<text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-2)" class="mono">${fmtDays(val)}</text>`;
         if (d === 1 || d % 5 === 0 || d === days) svgBars += `<text x="${x + barW / 2}" y="${H - 7}" text-anchor="middle" font-size="10" fill="var(--text-3)" class="mono">${d}日</text>`;
       }
       svgBars += `</svg>`;
@@ -2165,7 +2310,7 @@
 
       const wkOrder = [1, 2, 3, 4, 5, 6, 0];
       const wkLabels = { 1: '周一', 2: '周二', 3: '周三', 4: '周四', 5: '周五', 6: '周六', 0: '周日' };
-      const maxWk = Math.max(1, ...wkOrder.map((k) => stats.byWeekday[k]));
+      const maxWk = Math.max(0.5, ...wkOrder.map((k) => stats.byWeekday[k]));
       const totalWk = wkOrder.reduce((a, k) => a + stats.byWeekday[k], 0) || 1;
       $('#weekdayChartBox').innerHTML = `<div style="display:flex;flex-direction:column;gap:11px;">` + wkOrder.map((k) => {
         const v = stats.byWeekday[k];
@@ -2173,28 +2318,28 @@
         const wPct = Math.round((v / maxWk) * 100);
         const isWknd = k === 0 || k === 6;
         return `
-          <div style="display:grid;grid-template-columns:42px 1fr 74px;align-items:center;gap:10px;font-size:12.5px;">
+          <div style="display:grid;grid-template-columns:42px 1fr 76px;align-items:center;gap:10px;font-size:12.5px;">
             <span style="color:${isWknd ? 'var(--accent)' : 'var(--text-2)'};font-weight:500;">${wkLabels[k]}</span>
             <div style="height:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:2px;overflow:hidden;">
               <div style="height:100%;width:${wPct}%;background:${isWknd ? 'var(--accent)' : 'var(--pm)'};"></div>
             </div>
-            <span class="mono" style="text-align:right;font-size:12px;color:var(--text-2);">${v}半天 (${pct}%)</span>
+            <span class="mono" style="text-align:right;font-size:12px;color:var(--text-2);">${fmtDays(v)}天 (${pct}%)</span>
           </div>`;
       }).join('') + `</div>`;
 
       $('#watchQuotaBox').innerHTML = overList.length
         ? overList.sort((a, b) => b.over - a.over).map((x) => `
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
-              <div><strong>${esc(x.emp.name)}</strong> <span style="font-size:12px;color:var(--text-3);">遗留假 ${x.emp.carryOver || 0} 半天</span></div>
-              <span class="tag tag-danger">已休 ${x.half} 半天（超 +${x.over}）</span>
+              <div><strong>${esc(x.emp.name)}</strong> <span style="font-size:12px;color:var(--text-3);">遗留假 ${fmtDays(x.emp.carryOver || 0)} 天</span></div>
+              <span class="tag tag-danger">已休 ${fmtDays(x.days)} 天（超 +${fmtDays(x.over)}天）</span>
             </div>`).join('')
-        : `<div style="color:var(--text-3);font-size:13px;">本月所有员工均在标准配额（4 半天）以内。</div>`;
+        : `<div style="color:var(--text-3);font-size:13px;">本月所有员工均在标准月休（两天整）以内。</div>`;
 
       $('#watchDiffBox').innerHTML = diffList.length
         ? diffList.map((x) => `
             <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
-              <div><strong>${esc(x.emp.name)}</strong> <span style="font-size:12px;color:var(--text-3);">巡查 ${x.actual} vs 大厨 ${x.chef}</span></div>
-              <span class="tag ${x.diff < 0 ? 'tag-danger' : 'tag-warn'}">${x.diff < 0 ? `少报 ${x.diff}` : `多报 +${x.diff}`} 半天</span>
+              <div><strong>${esc(x.emp.name)}</strong> <span style="font-size:12px;color:var(--text-3);">巡查 ${fmtDays(x.actual)}天 vs 大厨 ${fmtDays(x.chef)}天</span></div>
+              <span class="tag ${x.diff < 0 ? 'tag-danger' : 'tag-warn'}">${x.diff < 0 ? `少报 ${fmtDays(x.diff)}` : `多报 +${fmtDays(x.diff)}`} 天</span>
             </div>`).join('')
         : `<div style="color:var(--text-3);font-size:13px;">当前无大厨上报差异记录。</div>`;
     }
@@ -2214,7 +2359,7 @@
         <tr style="${emp.active === false ? 'opacity:0.5;' : ''}">
           <td><input type="text" class="input input-sm emp-edit-name" data-id="${emp.id}" value="${esc(emp.name)}" style="width:94px;" /></td>
           <td><input type="text" class="input input-sm emp-edit-role" data-id="${emp.id}" value="${esc(emp.role || '')}" placeholder="岗位" style="width:92px;" /></td>
-          <td><input type="number" min="0" max="60" class="input input-sm mono emp-edit-carry" data-id="${emp.id}" value="${Number(emp.carryOver) || 0}" style="width:66px;" /></td>
+          <td><input type="number" min="0" max="30" step="0.5" class="input input-sm mono emp-edit-carry" data-id="${emp.id}" value="${fmtDays(emp.carryOver || 0)}" style="width:68px;" /></td>
           <td style="text-align:right;white-space:nowrap;">
             <button class="btn btn-sm ${emp.active === false ? 'btn-ok' : 'btn-ghost'}" data-toggle-active="${emp.id}">
               ${emp.active === false ? '恢复在职' : '离职归档'}
@@ -2228,48 +2373,51 @@
       const emp = getStaffById(empId);
       if (!emp) return;
       const stats = getMonthLeaveStats(activeMonth);
-      const info = stats.byEmp[empId] || { halfDays: 0, items: [] };
+      const info = stats.byEmp[empId] || { days: 0, items: [] };
       const rep = (db.chefReports[activeMonth] || {})[empId];
       const empLedger = db.ledger.filter((e) => e.empId === empId).reverse();
 
       $('#drawerEmpName').textContent = emp.name;
-      $('#drawerEmpMeta').textContent = `${emp.role || '食堂员工'} · ${activeMonth} 档案 · 遗留假 ${emp.carryOver || 0} 半天`;
+      $('#drawerEmpMeta').textContent = `${emp.role || '食堂员工'} · ${activeMonth} 档案 · 遗留假 ${fmtDays(emp.carryOver || 0)} 天`;
 
-      const leftQuota = Math.max(0, MONTHLY_QUOTA - info.halfDays);
+      const leftQuota = Math.max(0, roundHalf(MONTHLY_QUOTA - info.days));
       $('#drawerBody').innerHTML = `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div class="kpi-card" style="padding:12px;">
             <div class="kpi-label">${activeMonth} 已休</div>
-            <div class="kpi-value" style="font-size:22px;color:${info.halfDays > MONTHLY_QUOTA ? 'var(--danger)' : 'var(--text)'};">${info.halfDays} <span style="font-size:12px;font-weight:400;">/ ${MONTHLY_QUOTA} 半天</span></div>
+            <div class="kpi-value" style="font-size:22px;color:${info.days > MONTHLY_QUOTA ? 'var(--danger)' : 'var(--text)'};">${fmtDays(info.days)} <span style="font-size:12px;font-weight:400;">/ 2 天整</span></div>
           </div>
           <div class="kpi-card" style="padding:12px;">
             <div class="kpi-label">当月剩余 / 大厨报数</div>
-            <div class="kpi-value" style="font-size:22px;">${leftQuota} <span style="font-size:12px;font-weight:400;color:var(--text-3);">/ ${rep !== undefined && rep !== '' ? rep : '未填'}</span></div>
+            <div class="kpi-value" style="font-size:22px;">${fmtDays(leftQuota)} <span style="font-size:12px;font-weight:400;color:var(--text-3);">/ ${rep !== undefined && rep !== '' ? fmtDays(rep) + '天' : '未填'}</span></div>
           </div>
         </div>
         <div>
-          <div style="font-size:13px;font-weight:600;margin-bottom:8px;">${activeMonth} 休假明细</div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px;">${activeMonth} 休假明细（分上下午）</div>
           ${info.items.length ? info.items.map((it) => `
             <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-xs);margin-bottom:6px;background:var(--surface-2);">
               <span class="mono">${it.date}</span>
-              <span class="tag tag-${it.period.toLowerCase()}">${PERIOD_LABEL[it.period]}</span>
+              <span class="tag tag-${it.period.toLowerCase()}">${PERIOD_LABEL[it.period]} (${fmtDays(PERIOD_DAYS[it.period])}天)</span>
               <span class="mono" style="font-size:11px;color:var(--text-3);">#${String(it.seq).padStart(4,'0')}</span>
             </div>`).join('') : `<div class="notice-box">本月暂无缺勤记录（满勤）。</div>`}
         </div>
         <div>
           <div style="font-size:13px;font-weight:600;margin-bottom:8px;">全部历史流水（共 ${empLedger.length} 笔）</div>
-          ${empLedger.length ? empLedger.slice(0, 25).map((e) => `
+          ${empLedger.length ? empLedger.slice(0, 25).map((e) => {
+            const dVal = getEntryDays(e);
+            return `
             <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;">
               <div style="display:flex;justify-content:space-between;">
                 <strong class="mono">#${String(e.seq).padStart(4,'0')} · ${e.date}</strong>
                 <span class="mono" style="color:var(--text-3);">${e.hash}</span>
               </div>
               <div style="margin-top:3px;color:var(--text-2);">
-                ${e.type === 'REVERSAL' ? `<span style="color:var(--danger);">红字冲销 #${String(e.refSeq).padStart(4,'0')}</span>` : e.type === 'CARRYOVER' ? `遗留假调整 ${e.delta >= 0 ? '+' : ''}${e.delta}半天` : `${PERIOD_LABEL[e.period] || e.period}`}
+                ${e.type === 'REVERSAL' ? `<span style="color:var(--danger);">红字冲销 #${String(e.refSeq).padStart(4,'0')} (${fmtSignedDays(dVal)}天)</span>` : e.type === 'CARRYOVER' ? `遗留假调整 ${fmtSignedDays(dVal)}天` : `${PERIOD_LABEL[e.period] || e.period} (${fmtDays(dVal)}天)`}
                 ${e.note ? ` · ${esc(e.note)}` : ''}
               </div>
               <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${e.ts}</div>
-            </div>`).join('') : `<div style="color:var(--text-3);font-size:12.5px;">暂无历史流水</div>`}
+            </div>`;
+          }).join('') : `<div style="color:var(--text-3);font-size:12.5px;">暂无历史流水</div>`}
         </div>`;
 
       $('#drawerBackdrop').classList.add('open');
@@ -2281,7 +2429,692 @@
       $('#empDrawer').classList.remove('open');
     }
 
-    // ---------- Export & Print ----------
+    // ---------- High-Resolution PNG Export Engine (Zero External Deps · Retina Crisp) ----------
+    let currentExportBlob = null;
+    let currentExportFilename = '';
+    let currentExportUrl = '';
+
+    function closeImgModal() {
+      $('#imgModal').classList.remove('open');
+      if (currentExportUrl) { URL.revokeObjectURL(currentExportUrl); currentExportUrl = ''; }
+      currentExportBlob = null;
+    }
+
+    function openImgPreview(canvas, filename, titleText) {
+      canvas.toBlob((blob) => {
+        if (!blob) { toast('图片生成失败，请重试'); return; }
+        if (currentExportUrl) URL.revokeObjectURL(currentExportUrl);
+        currentExportBlob = blob;
+        currentExportFilename = filename;
+        currentExportUrl = URL.createObjectURL(blob);
+
+        $('#imgPreviewEl').src = currentExportUrl;
+        $('#imgModalTitle').textContent = titleText;
+        const kb = Math.round(blob.size / 1024);
+        $('#imgModalMeta').textContent = `${canvas.width} × ${canvas.height} px · 高清 PNG (${kb} KB) · 手机端可直接长按图片存相册或发微信`;
+
+        const canShareFile = typeof navigator.canShare === 'function' && navigator.canShare({
+          files: [new File([blob], filename, { type: 'image/png' })]
+        });
+        $('#imgShareBtn').style.display = canShareFile ? 'inline-flex' : 'none';
+        $('#imgModal').classList.add('open');
+        toast('高清图片已生成 ✓');
+      }, 'image/png');
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, maxW) {
+      if (!text) return ['—'];
+      const lines = [];
+      let cur = '';
+      for (const ch of String(text)) {
+        if (ctx.measureText(cur + ch).width > maxW && cur) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    const CANVAS_FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+
+    // 1. HD PNG: Reconciliation & Sign-Off Sheet (2200px wide)
+    function exportReconcileHDImage(ym) {
+      const stats = getMonthLeaveStats(ym);
+      const reports = db.chefReports[ym] || {};
+      const staff = getActiveStaff();
+      const chain = verifyLedgerChain();
+
+      const W = 2200;
+      const pad = 76;
+      const innerW = W - pad * 2;
+      const cols = [
+        { label: '序', w: 72, align: 'center' },
+        { label: '员工姓名', w: 185, align: 'left' },
+        { label: '月休标准', w: 145, align: 'center' },
+        { label: '遗留假', w: 130, align: 'center' },
+        { label: '巡查实录', w: 155, align: 'center' },
+        { label: '大厨上报', w: 155, align: 'center' },
+        { label: '稽核判定', w: 220, align: 'center' },
+        { label: '本月休假实录明细（区分上下午）', w: innerW - (72+185+145+130+155+155+220), align: 'left' }
+      ];
+
+      // Measure dynamic row heights first
+      const mCanvas = document.createElement('canvas');
+      const mCtx = mCanvas.getContext('2d');
+      mCtx.font = `400 24px ${CANVAS_FONT}`;
+
+      let totalActual = 0, totalChef = 0, underCount = 0, matchedCount = 0, overCount = 0;
+      const rowModels = staff.map((s, idx) => {
+        const info = stats.byEmp[s.id] || { days: 0, items: [] };
+        const actual = info.days;
+        totalActual = roundHalf(totalActual + actual);
+        const repRaw = reports[s.id];
+        const hasRep = repRaw !== undefined && repRaw !== '';
+        const rep = hasRep ? roundHalf(repRaw) : null;
+        if (hasRep) totalChef = roundHalf(totalChef + rep);
+
+        let verdict = '待录大厨数', vType = 'none';
+        if (hasRep) {
+          const diff = roundHalf(rep - actual);
+          if (diff < 0) { underCount++; verdict = `⚠ 少报 ${fmtDays(diff)}天`; vType = 'danger'; }
+          else if (diff > 0) { overCount++; verdict = `多报 +${fmtDays(diff)}天`; vType = 'warn'; }
+          else { matchedCount++; verdict = '✓ 核对一致'; vType = 'ok'; }
+        }
+        const detailStr = info.items.length
+          ? info.items.map((it) => `${it.date.slice(5)}(${PERIOD_SHORT[it.period]})`).join('、')
+          : '全月满勤';
+        const wrapped = wrapCanvasText(mCtx, detailStr, cols[7].w - 32);
+        const rowH = Math.max(62, wrapped.length * 32 + 24);
+        return { idx: idx + 1, emp: s, actual, hasRep, rep, verdict, vType, wrapped, rowH };
+      });
+
+      const tableRowsH = rowModels.reduce((a, r) => a + r.rowH, 0);
+      const headerH = 210;
+      const kpiH = 148;
+      const tblHeadH = 62;
+      const footerH = 215;
+      const H = pad + headerH + 34 + kpiH + 34 + tblHeadH + tableRowsH + footerH + pad;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Warm ivory paper backdrop
+      ctx.fillStyle = '#F6F5F1';
+      ctx.fillRect(0, 0, W, H);
+
+      // Obsidian executive header banner
+      drawRoundRect(ctx, pad, pad, innerW, headerH, 16);
+      ctx.fillStyle = '#14171C';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(212, 175, 106, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Gold accent top hairline inside banner
+      ctx.fillStyle = '#D4AF6A';
+      ctx.fillRect(pad + 44, pad + 38, 72, 6);
+
+      ctx.fillStyle = '#F6F3EC';
+      ctx.font = `700 46px ${CANVAS_FONT}`;
+      ctx.fillText('食堂员工月度休假核对与对签单', pad + 44, pad + 108);
+
+      ctx.fillStyle = '#B8B4AA';
+      ctx.font = `400 24px ${CANVAS_FONT}`;
+      ctx.fillText(`统计月份：${ym}   ｜   全员月休标准：两天整（2天/人，上下午各0.5天）   ｜   链式校验：${chain.ok ? '✓ 通过' : '⚠ 异常'}`, pad + 44, pad + 162);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#D4AF6A';
+      ctx.font = `600 24px ${CANVAS_FONT}`;
+      ctx.fillText(`在职 ${staff.length} 人`, W - pad - 44, pad + 92);
+      ctx.fillStyle = '#8E95A3';
+      ctx.font = `400 21px ${CANVAS_FONT}`;
+      ctx.fillText(`生成：${nowFmt()}`, W - pad - 44, pad + 162);
+      ctx.textAlign = 'left';
+
+      // 4 KPI Cards
+      let y = pad + headerH + 34;
+      const kpiGap = 24;
+      const kpiW = (innerW - kpiGap * 3) / 4;
+      const kpis = [
+        { label: '巡查实录总计', val: `${fmtDays(totalActual)} 天`, sub: `人均 ${(staff.length ? totalActual / staff.length : 0).toFixed(2)} 天`, color: '#17191E', border: '#E5E1D8' },
+        { label: '大厨上报总计', val: `${fmtDays(totalChef)} 天`, sub: '核对大厨月底上报口径', color: '#17191E', border: '#E5E1D8' },
+        { label: '大厨少报预警', val: `${underCount} 人`, sub: underCount ? '巡查记休但大厨少报/未报' : '当前无少报异常', color: underCount ? '#B83527' : '#1D6E52', border: underCount ? '#B83527' : '#E5E1D8' },
+        { label: '核对一致 / 多报', val: `${matchedCount} / ${overCount}`, sub: '双方一致人数 / 多报差异人数', color: '#17191E', border: '#E5E1D8' }
+      ];
+      kpis.forEach((k, i) => {
+        const kx = pad + i * (kpiW + kpiGap);
+        drawRoundRect(ctx, kx, y, kpiW, kpiH, 12);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = k.border;
+        ctx.lineWidth = k.border === '#B83527' ? 2.5 : 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#7E8591';
+        ctx.font = `500 22px ${CANVAS_FONT}`;
+        ctx.fillText(k.label, kx + 28, y + 42);
+
+        ctx.fillStyle = k.color;
+        ctx.font = `700 44px ${CANVAS_FONT}`;
+        ctx.fillText(k.val, kx + 28, y + 98);
+
+        ctx.fillStyle = '#8C929E';
+        ctx.font = `400 20px ${CANVAS_FONT}`;
+        ctx.fillText(k.sub, kx + 28, y + 130);
+      });
+
+      // Main Table Container
+      y += kpiH + 34;
+      const totalTblH = tblHeadH + tableRowsH;
+      drawRoundRect(ctx, pad, y, innerW, totalTblH, 12);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#D8D3C8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Table Header
+      ctx.save();
+      drawRoundRect(ctx, pad, y, innerW, totalTblH, 12);
+      ctx.clip();
+
+      ctx.fillStyle = '#EFECE4';
+      ctx.fillRect(pad, y, innerW, tblHeadH);
+      ctx.fillStyle = '#3E434E';
+      ctx.font = `600 23px ${CANVAS_FONT}`;
+      let cx = pad;
+      cols.forEach((c) => {
+        if (c.align === 'center') {
+          ctx.textAlign = 'center';
+          ctx.fillText(c.label, cx + c.w / 2, y + 40);
+        } else {
+          ctx.textAlign = 'left';
+          ctx.fillText(c.label, cx + 18, y + 40);
+        }
+        cx += c.w;
+      });
+      ctx.textAlign = 'left';
+
+      // Table Rows
+      let ry = y + tblHeadH;
+      rowModels.forEach((r, idx) => {
+        if (r.vType === 'danger') {
+          ctx.fillStyle = '#FCECE9';
+          ctx.fillRect(pad, ry, innerW, r.rowH);
+        } else if (idx % 2 === 1) {
+          ctx.fillStyle = '#FAF9F5';
+          ctx.fillRect(pad, ry, innerW, r.rowH);
+        }
+        ctx.strokeStyle = '#E6E2D9';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad, ry);
+        ctx.lineTo(pad + innerW, ry);
+        ctx.stroke();
+
+        const midY = ry + r.rowH / 2 + 8;
+        let x = pad;
+
+        // 0: Index
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#848A96';
+        ctx.font = `500 22px ${CANVAS_FONT}`;
+        ctx.fillText(String(r.idx), x + cols[0].w / 2, midY);
+        x += cols[0].w;
+
+        // 1: Name
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#17191E';
+        ctx.font = `600 26px ${CANVAS_FONT}`;
+        ctx.fillText(r.emp.name, x + 18, midY);
+        x += cols[1].w;
+
+        // 2: Quota
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#525763';
+        ctx.font = `400 23px ${CANVAS_FONT}`;
+        ctx.fillText('两天整', x + cols[2].w / 2, midY);
+        x += cols[2].w;
+
+        // 3: Carryover
+        ctx.fillStyle = '#525763';
+        ctx.fillText(`${fmtDays(r.emp.carryOver || 0)} 天`, x + cols[3].w / 2, midY);
+        x += cols[3].w;
+
+        // 4: Patrol actual
+        ctx.fillStyle = r.actual > MONTHLY_QUOTA ? '#B83527' : '#17191E';
+        ctx.font = `700 25px ${CANVAS_FONT}`;
+        ctx.fillText(`${fmtDays(r.actual)} 天`, x + cols[4].w / 2, midY);
+        x += cols[4].w;
+
+        // 5: Chef report
+        ctx.fillStyle = r.hasRep ? '#17191E' : '#9AA0AB';
+        ctx.font = `${r.hasRep ? 600 : 400} 24px ${CANVAS_FONT}`;
+        ctx.fillText(r.hasRep ? `${fmtDays(r.rep)} 天` : '—', x + cols[5].w / 2, midY);
+        x += cols[5].w;
+
+        // 6: Verdict Pill
+        const vColors = {
+          danger: { bg: '#F8D7D2', fg: '#B83527' },
+          warn: { bg: '#FAECD8', fg: '#B86B1A' },
+          ok: { bg: '#DDF1E9', fg: '#1D6E52' },
+          none: { bg: '#F1EFE9', fg: '#787E8B' }
+        }[r.vType];
+        const pillW = 186, pillH = 38;
+        drawRoundRect(ctx, x + (cols[6].w - pillW) / 2, ry + (r.rowH - pillH) / 2, pillW, pillH, 6);
+        ctx.fillStyle = vColors.bg;
+        ctx.fill();
+        ctx.fillStyle = vColors.fg;
+        ctx.font = `600 21px ${CANVAS_FONT}`;
+        ctx.fillText(r.verdict, x + cols[6].w / 2, ry + (r.rowH - pillH) / 2 + 27);
+        x += cols[6].w;
+
+        // 7: Detail lines
+        ctx.textAlign = 'left';
+        ctx.fillStyle = r.actual > 0 ? '#2E333D' : '#949AA6';
+        ctx.font = `400 23px ${CANVAS_FONT}`;
+        const blockH = r.wrapped.length * 32;
+        let ty = ry + (r.rowH - blockH) / 2 + 24;
+        r.wrapped.forEach((ln) => {
+          ctx.fillText(ln, x + 18, ty);
+          ty += 32;
+        });
+
+        ry += r.rowH;
+      });
+      ctx.restore();
+
+      // Three-party signature footer
+      const fy = y + totalTblH + 56;
+      const sigGap = 64;
+      const sigW = (innerW - sigGap * 2) / 3;
+      const sigTitles = ['巡查监理人签字', '厨师长核对签字', '老板 / 财务审批签字'];
+      sigTitles.forEach((st, i) => {
+        const sx = pad + i * (sigW + sigGap);
+        ctx.strokeStyle = '#3A3F4A';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx, fy);
+        ctx.lineTo(sx + sigW, fy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#17191E';
+        ctx.font = `600 25px ${CANVAS_FONT}`;
+        ctx.fillText(st + '：', sx, fy + 44);
+        ctx.fillStyle = '#7E8591';
+        ctx.font = `400 21px ${CANVAS_FONT}`;
+        ctx.fillText('日期：20____年____月____日', sx, fy + 92);
+      });
+
+      openImgPreview(canvas, `食堂考勤对账单_${ym}.png`, `月度考勤对账单高清图 (${ym})`);
+    }
+
+    // 2. HD PNG: Monthly 31-Day Matrix (2600px landscape)
+    function exportMatrixHDImage(ym) {
+      const days = daysInMonth(ym);
+      const stats = getMonthLeaveStats(ym);
+      const staff = getActiveStaff();
+
+      const W = 2600;
+      const pad = 70;
+      const innerW = W - pad * 2;
+      const nameColW = 240;
+      const totalColW = 148;
+      const cellColW = (innerW - nameColW - totalColW) / days;
+      const rowH = 56;
+      const headerH = 175;
+      const tblHeadH = 58;
+      const H = pad + headerH + 30 + tblHeadH + staff.length * rowH + 64 + pad;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#F6F5F1';
+      ctx.fillRect(0, 0, W, H);
+
+      // Header Banner
+      drawRoundRect(ctx, pad, pad, innerW, headerH, 16);
+      ctx.fillStyle = '#14171C';
+      ctx.fill();
+      ctx.fillStyle = '#D4AF6A';
+      ctx.fillRect(pad + 42, pad + 34, 68, 5);
+
+      ctx.fillStyle = '#F6F3EC';
+      ctx.font = `700 44px ${CANVAS_FONT}`;
+      ctx.fillText(`食堂员工月度全景休假矩阵（${ym}）`, pad + 42, pad + 98);
+
+      ctx.fillStyle = '#B4B0A6';
+      ctx.font = `400 23px ${CANVAS_FONT}`;
+      ctx.fillText(`全员月休标准：两天整（2天/人）  ｜  在职 ${staff.length} 人  ｜  生成：${nowFmt()}`, pad + 42, pad + 146);
+
+      // Color Legend on right of header
+      const lx0 = W - pad - 670;
+      const ly = pad + 88;
+      const drawLegend = (x, label, mode) => {
+        const s = 26;
+        if (mode === 'AM') {
+          ctx.fillStyle = '#C88A2E'; ctx.fillRect(x, ly - 20, s / 2, s);
+          ctx.fillStyle = '#E5E1D8'; ctx.fillRect(x + s / 2, ly - 20, s / 2, s);
+        } else if (mode === 'PM') {
+          ctx.fillStyle = '#E5E1D8'; ctx.fillRect(x, ly - 20, s / 2, s);
+          ctx.fillStyle = '#2C4E78'; ctx.fillRect(x + s / 2, ly - 20, s / 2, s);
+        } else {
+          ctx.fillStyle = '#BC4332'; ctx.fillRect(x, ly - 20, s, s);
+        }
+        ctx.fillStyle = '#E9E6DE';
+        ctx.font = `500 22px ${CANVAS_FONT}`;
+        ctx.fillText(label, x + 36, ly);
+      };
+      drawLegend(lx0, '上午休 (0.5天)', 'AM');
+      drawLegend(lx0 + 225, '下午休 (0.5天)', 'PM');
+      drawLegend(lx0 + 450, '全天休 (1天)', 'FULL');
+
+      // Matrix Table
+      const ty = pad + headerH + 30;
+      const totalTblH = tblHeadH + staff.length * rowH;
+      drawRoundRect(ctx, pad, ty, innerW, totalTblH, 12);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = '#D5D0C5';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.save();
+      drawRoundRect(ctx, pad, ty, innerW, totalTblH, 12);
+      ctx.clip();
+
+      ctx.fillStyle = '#EFECE4';
+      ctx.fillRect(pad, ty, innerW, tblHeadH);
+
+      ctx.fillStyle = '#3B404A';
+      ctx.font = `600 22px ${CANVAS_FONT}`;
+      ctx.fillText('员工姓名', pad + 24, ty + 37);
+
+      ctx.textAlign = 'center';
+      for (let d = 1; d <= days; d++) {
+        const wk = getWeekday(`${ym}-${pad2(d)}`);
+        const cx = pad + nameColW + (d - 1) * cellColW + cellColW / 2;
+        ctx.fillStyle = (wk === 0 || wk === 6) ? '#9E7834' : '#4E535F';
+        ctx.font = `600 20px ${CANVAS_FONT}`;
+        ctx.fillText(String(d), cx, ty + 36);
+      }
+      ctx.fillStyle = '#3B404A';
+      ctx.font = `600 21px ${CANVAS_FONT}`;
+      ctx.fillText('已休 / 2天', pad + nameColW + days * cellColW + totalColW / 2, ty + 36);
+
+      // Staff Rows
+      staff.forEach((emp, idx) => {
+        const ry = ty + tblHeadH + idx * rowH;
+        const info = stats.byEmp[emp.id] || { days: 0, items: [] };
+        const dayMap = {};
+        for (const it of info.items) dayMap[parseInt(it.date.slice(8, 10), 10)] = it.period;
+
+        if (idx % 2 === 1) {
+          ctx.fillStyle = '#FAF9F5';
+          ctx.fillRect(pad, ry, innerW, rowH);
+        }
+        ctx.strokeStyle = '#E8E4DC';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad, ry);
+        ctx.lineTo(pad + innerW, ry);
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#17191E';
+        ctx.font = `600 23px ${CANVAS_FONT}`;
+        ctx.fillText(`${String(idx + 1).padStart(2, '0')}  ${emp.name}`, pad + 20, ry + 36);
+
+        for (let d = 1; d <= days; d++) {
+          const wk = getWeekday(`${ym}-${pad2(d)}`);
+          const cellX = pad + nameColW + (d - 1) * cellColW;
+          if (wk === 0 || wk === 6) {
+            ctx.fillStyle = 'rgba(158, 120, 52, 0.06)';
+            ctx.fillRect(cellX, ry, cellColW, rowH);
+          }
+          const period = dayMap[d];
+          const boxW = Math.min(38, cellColW - 14);
+          const boxH = 34;
+          const bx = cellX + (cellColW - boxW) / 2;
+          const by = ry + (rowH - boxH) / 2;
+
+          drawRoundRect(ctx, bx, by, boxW, boxH, 5);
+          ctx.fillStyle = '#EFECE6';
+          ctx.fill();
+
+          if (period === 'AM') {
+            ctx.fillStyle = '#C88A2E';
+            ctx.fillRect(bx, by, boxW / 2, boxH);
+            ctx.strokeStyle = '#C88A2E';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(bx, by, boxW, boxH);
+          } else if (period === 'PM') {
+            ctx.fillStyle = '#2C4E78';
+            ctx.fillRect(bx + boxW / 2, by, boxW / 2, boxH);
+            ctx.strokeStyle = '#2C4E78';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(bx, by, boxW, boxH);
+          } else if (period === 'FULL') {
+            drawRoundRect(ctx, bx, by, boxW, boxH, 5);
+            ctx.fillStyle = '#BC4332';
+            ctx.fill();
+          }
+        }
+
+        const isOver = info.days > MONTHLY_QUOTA;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isOver ? '#B83527' : '#2C313B';
+        ctx.font = `${isOver ? 700 : 600} 23px ${CANVAS_FONT}`;
+        ctx.fillText(`${fmtDays(info.days)} / 2天`, pad + nameColW + days * cellColW + totalColW / 2, ry + 36);
+      });
+      ctx.restore();
+
+      openImgPreview(canvas, `食堂月度考勤矩阵_${ym}.png`, `月度全景休假矩阵高清图 (${ym})`);
+    }
+
+    // 3. HD PNG: Boss Executive Dashboard Brief (2200px wide)
+    function exportDashboardHDImage(ym) {
+      const stats = getMonthLeaveStats(ym);
+      const staff = getActiveStaff();
+      const days = daysInMonth(ym);
+      const reports = db.chefReports[ym] || {};
+
+      let totalDays = 0, overList = [], diffList = [], fullAttend = 0;
+      for (const s of staff) {
+        const d = (stats.byEmp[s.id]?.days) || 0;
+        totalDays = roundHalf(totalDays + d);
+        if (d === 0) fullAttend++;
+        if (d > MONTHLY_QUOTA) overList.push({ emp: s, days: d, over: roundHalf(d - MONTHLY_QUOTA) });
+        const rep = reports[s.id];
+        if (rep !== undefined && rep !== '' && roundHalf(rep) !== d) {
+          diffList.push({ emp: s, actual: d, chef: roundHalf(rep), diff: roundHalf(Number(rep) - d) });
+        }
+      }
+      const tStr = todayStr();
+      const elapsedDays = ym === tStr.slice(0, 7) ? parseInt(tStr.slice(8, 10), 10) : days;
+      const coveragePct = elapsedDays ? Math.min(100, Math.round((stats.patrolledDays.size / elapsedDays) * 100)) : 0;
+
+      const W = 2200;
+      const pad = 76;
+      const innerW = W - pad * 2;
+      const maxWatch = Math.max(3, overList.length, diffList.length);
+      const watchH = 92 + maxWatch * 52 + 24;
+      const H = pad + 185 + 32 + 150 + 32 + 440 + 32 + watchH + pad;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#F6F5F1';
+      ctx.fillRect(0, 0, W, H);
+
+      // Header
+      drawRoundRect(ctx, pad, pad, innerW, 185, 16);
+      ctx.fillStyle = '#14171C';
+      ctx.fill();
+      ctx.fillStyle = '#D4AF6A';
+      ctx.fillRect(pad + 44, pad + 36, 72, 5);
+      ctx.fillStyle = '#F6F3EC';
+      ctx.font = `700 46px ${CANVAS_FONT}`;
+      ctx.fillText(`食堂考勤经营月度简报（${ym}）`, pad + 44, pad + 104);
+      ctx.fillStyle = '#B4B0A6';
+      ctx.font = `400 23px ${CANVAS_FONT}`;
+      ctx.fillText(`全员月休标准：两天整（2天/人）  ｜  在职 ${staff.length} 人  ｜  生成时间：${nowFmt()}`, pad + 44, pad + 152);
+
+      // KPIs
+      let y = pad + 185 + 32;
+      const kpiGap = 24, kpiW = (innerW - kpiGap * 3) / 4;
+      [
+        { label: '本月休假总计', val: `${fmtDays(totalDays)} 天`, sub: `人均 ${(staff.length ? totalDays / staff.length : 0).toFixed(2)} 天 · 满勤 ${fullAttend} 人`, color: '#17191E' },
+        { label: '本月巡查覆盖率', val: `${coveragePct}%`, sub: `已巡查留痕 ${stats.patrolledDays.size} / ${elapsedDays} 天`, color: '#1D6E52' },
+        { label: '超额休假预警', val: `${overList.length} 人`, sub: '超过月休标准（两天整）', color: overList.length ? '#B83527' : '#17191E' },
+        { label: '大厨对账异常', val: `${diffList.length} 人`, sub: diffList.length ? '建议月底重点复核' : '暂无对账差异', color: diffList.length ? '#B83527' : '#1D6E52' }
+      ].forEach((k, i) => {
+        const kx = pad + i * (kpiW + kpiGap);
+        drawRoundRect(ctx, kx, y, kpiW, 150, 12);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = '#E2DDD3'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#7E8591'; ctx.font = `500 22px ${CANVAS_FONT}`; ctx.fillText(k.label, kx + 26, y + 42);
+        ctx.fillStyle = k.color; ctx.font = `700 44px ${CANVAS_FONT}`; ctx.fillText(k.val, kx + 26, y + 98);
+        ctx.fillStyle = '#8C929E'; ctx.font = `400 20px ${CANVAS_FONT}`; ctx.fillText(k.sub, kx + 26, y + 132);
+      });
+
+      // Charts Row
+      y += 150 + 32;
+      const chartGap = 28;
+      const leftW = Math.round(innerW * 0.60);
+      const rightW = innerW - leftW - chartGap;
+      const chartH = 440;
+
+      // Left: Daily Bar Chart
+      drawRoundRect(ctx, pad, y, leftW, chartH, 12);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.strokeStyle = '#E2DDD3'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#17191E'; ctx.font = `600 26px ${CANVAS_FONT}`; ctx.fillText('本月每日休假趋势（天数）', pad + 30, y + 48);
+
+      const pL = pad + 64, pR = pad + leftW - 30, pT = y + 84, pB = y + chartH - 54;
+      const plotW = pR - pL, plotH = pB - pT;
+      const maxVal = Math.max(2, ...Array.from({ length: days }, (_, i) => stats.byDay[i + 1] || 0));
+      for (let g = 0; g <= 4; g++) {
+        const gy = pB - (plotH * g) / 4;
+        ctx.strokeStyle = '#EAE6DE'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pL, gy); ctx.lineTo(pR, gy); ctx.stroke();
+        ctx.textAlign = 'right'; ctx.fillStyle = '#848A96'; ctx.font = `400 18px ${CANVAS_FONT}`;
+        ctx.fillText(fmtDays((maxVal * g) / 4), pL - 10, gy + 6);
+      }
+      const step = plotW / days;
+      const barW = Math.max(14, step - 10);
+      for (let d = 1; d <= days; d++) {
+        const val = stats.byDay[d] || 0;
+        const wk = getWeekday(`${ym}-${pad2(d)}`);
+        if (wk === 0 || wk === 6) {
+          ctx.fillStyle = 'rgba(158,120,52,0.06)';
+          ctx.fillRect(pL + (d - 1) * step, pT, step, plotH);
+        }
+        const bh = (val / maxVal) * plotH;
+        const bx = pL + (d - 1) * step + (step - barW) / 2;
+        const by = pB - bh;
+        ctx.fillStyle = val >= 2 ? '#BC4332' : val > 0 ? '#9E7834' : '#E5E1D8';
+        drawRoundRect(ctx, bx, val ? by : pB - 4, barW, val ? bh : 4, 3);
+        ctx.fill();
+        ctx.textAlign = 'center';
+        if (val > 0) {
+          ctx.fillStyle = '#3E434E'; ctx.font = `600 17px ${CANVAS_FONT}`;
+          ctx.fillText(fmtDays(val), bx + barW / 2, by - 7);
+        }
+        if (d === 1 || d % 5 === 0 || d === days) {
+          ctx.fillStyle = '#848A96'; ctx.font = `400 18px ${CANVAS_FONT}`;
+          ctx.fillText(`${d}日`, bx + barW / 2, pB + 28);
+        }
+      }
+      ctx.textAlign = 'left';
+
+      // Right: Weekday Distribution
+      const rx = pad + leftW + chartGap;
+      drawRoundRect(ctx, rx, y, rightW, chartH, 12);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.strokeStyle = '#E2DDD3'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#17191E'; ctx.font = `600 26px ${CANVAS_FONT}`; ctx.fillText('星期分布扎堆监测', rx + 30, y + 48);
+
+      const wkOrder = [1, 2, 3, 4, 5, 6, 0];
+      const wkLabels = { 1: '周一', 2: '周二', 3: '周三', 4: '周四', 5: '周五', 6: '周六', 0: '周日' };
+      const maxWk = Math.max(0.5, ...wkOrder.map((k) => stats.byWeekday[k]));
+      const totalWk = wkOrder.reduce((a, k) => a + stats.byWeekday[k], 0) || 1;
+      wkOrder.forEach((k, idx) => {
+        const wy = y + 96 + idx * 46;
+        const v = stats.byWeekday[k];
+        const pct = Math.round((v / totalWk) * 100);
+        const isWknd = k === 0 || k === 6;
+        ctx.fillStyle = isWknd ? '#9E7834' : '#3E434E';
+        ctx.font = `500 22px ${CANVAS_FONT}`;
+        ctx.fillText(wkLabels[k], rx + 30, wy + 16);
+
+        const trackX = rx + 104, trackW = rightW - 285;
+        drawRoundRect(ctx, trackX, wy, trackW, 20, 4);
+        ctx.fillStyle = '#F2EFE9'; ctx.fill();
+        if (v > 0) {
+          drawRoundRect(ctx, trackX, wy, Math.max(10, (v / maxWk) * trackW), 20, 4);
+          ctx.fillStyle = isWknd ? '#9E7834' : '#2C4E78'; ctx.fill();
+        }
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#525763'; ctx.font = `500 21px ${CANVAS_FONT}`;
+        ctx.fillText(`${fmtDays(v)}天 (${pct}%)`, rx + rightW - 28, wy + 17);
+        ctx.textAlign = 'left';
+      });
+
+      // Watchlists Row
+      y += chartH + 32;
+      const halfW = (innerW - chartGap) / 2;
+      const drawWatchCard = (wx, title, items, emptyText, renderRow) => {
+        drawRoundRect(ctx, wx, y, halfW, watchH, 12);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = '#E2DDD3'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#17191E'; ctx.font = `600 26px ${CANVAS_FONT}`; ctx.fillText(title, wx + 30, y + 48);
+        if (!items.length) {
+          ctx.fillStyle = '#848A96'; ctx.font = `400 23px ${CANVAS_FONT}`; ctx.fillText(emptyText, wx + 30, y + 108);
+        } else {
+          items.forEach((it, idx) => renderRow(wx, y + 92 + idx * 52, halfW, it));
+        }
+      };
+
+      drawWatchCard(pad, '超额休假重点关注（超过两天整）', overList, '本月所有员工均在两天整标准以内。', (wx, ry, cw, x) => {
+        ctx.fillStyle = '#17191E'; ctx.font = `600 24px ${CANVAS_FONT}`; ctx.fillText(x.emp.name, wx + 30, ry + 26);
+        ctx.fillStyle = '#848A96'; ctx.font = `400 21px ${CANVAS_FONT}`; ctx.fillText(`遗留假 ${fmtDays(x.emp.carryOver || 0)}天`, wx + 180, ry + 26);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#B83527'; ctx.font = `600 23px ${CANVAS_FONT}`;
+        ctx.fillText(`已休 ${fmtDays(x.days)}天（超 +${fmtDays(x.over)}天）`, wx + cw - 30, ry + 26);
+        ctx.textAlign = 'left';
+      });
+
+      drawWatchCard(pad + halfW + chartGap, '大厨对账差异预警清单', diffList, '当前无大厨上报差异记录。', (wx, ry, cw, x) => {
+        ctx.fillStyle = '#17191E'; ctx.font = `600 24px ${CANVAS_FONT}`; ctx.fillText(x.emp.name, wx + 30, ry + 26);
+        ctx.fillStyle = '#7E8591'; ctx.font = `400 21px ${CANVAS_FONT}`; ctx.fillText(`巡查 ${fmtDays(x.actual)}天 vs 大厨 ${fmtDays(x.chef)}天`, wx + 180, ry + 26);
+        ctx.textAlign = 'right'; ctx.fillStyle = x.diff < 0 ? '#B83527' : '#B86B1A'; ctx.font = `600 23px ${CANVAS_FONT}`;
+        ctx.fillText(x.diff < 0 ? `少报 ${fmtDays(x.diff)}天` : `多报 +${fmtDays(x.diff)}天`, wx + cw - 30, ry + 26);
+        ctx.textAlign = 'left';
+      });
+
+      openImgPreview(canvas, `食堂考勤经营简报_${ym}.png`, `老板经营看板高清图 (${ym})`);
+    }
+
+    // ---------- Export CSV / WeChat / Print ----------
     function downloadTextFile(filename, content, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
@@ -2298,17 +3131,17 @@
       const stats = getMonthLeaveStats(ym);
       const reports = db.chefReports[ym] || {};
       const staff = getActiveStaff();
-      const lines = [['姓名', '岗位', '月度标准(半天)', '遗留假(半天)', '巡查实录(半天)', '大厨上报(半天)', '差异(大厨-巡查)', '稽核结论', '本月休假日期明细']];
+      const lines = [['姓名', '岗位', '月休标准(天)', '遗留假(天)', '巡查实录(天)', '大厨上报(天)', '差异(大厨-巡查)', '稽核结论', '本月休假日期明细(分上下午)']];
 
       for (const s of staff) {
-        const info = stats.byEmp[s.id] || { halfDays: 0, items: [] };
-        const actual = info.halfDays;
+        const info = stats.byEmp[s.id] || { days: 0, items: [] };
+        const actual = info.days;
         const rep = reports[s.id];
         const hasRep = rep !== undefined && rep !== '';
-        const diff = hasRep ? Number(rep) - actual : '';
+        const diff = hasRep ? roundHalf(Number(rep) - actual) : '';
         const verdict = !hasRep ? '待填大厨数' : diff < 0 ? '少报预警' : diff > 0 ? '多报差异' : '核对一致';
         const dates = info.items.map((it) => `${it.date}(${PERIOD_LABEL[it.period]})`).join(' / ');
-        lines.push([s.name, s.role || '', MONTHLY_QUOTA, s.carryOver || 0, actual, hasRep ? rep : '', diff, verdict, dates]);
+        lines.push([s.name, s.role || '', '2', fmtDays(s.carryOver || 0), fmtDays(actual), hasRep ? fmtDays(rep) : '', diff === '' ? '' : fmtDays(diff), verdict, dates]);
       }
 
       const csv = '\uFEFF' + lines.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
@@ -2320,23 +3153,23 @@
       const stats = getMonthLeaveStats(ym);
       const reports = db.chefReports[ym] || {};
       const staff = getActiveStaff();
-      let totalHalf = 0, absentLines = [], warnLines = [], overLines = [];
+      let totalDays = 0, absentLines = [], warnLines = [], overLines = [];
 
       for (const s of staff) {
-        const info = stats.byEmp[s.id] || { halfDays: 0, items: [] };
-        totalHalf += info.halfDays;
-        if (info.halfDays > 0) absentLines.push(`· ${s.name}：${info.halfDays}半天（${info.items.map((it) => `${it.date.slice(5)}${PERIOD_SHORT[it.period]}`).join('、')}）`);
-        if (info.halfDays > MONTHLY_QUOTA) overLines.push(`· ${s.name}：已休${info.halfDays}半天（超标+${info.halfDays - MONTHLY_QUOTA}）`);
+        const info = stats.byEmp[s.id] || { days: 0, items: [] };
+        totalDays = roundHalf(totalDays + info.days);
+        if (info.days > 0) absentLines.push(`· ${s.name}：${fmtDays(info.days)}天（${info.items.map((it) => `${it.date.slice(5)}${PERIOD_SHORT[it.period]}`).join('、')}）`);
+        if (info.days > MONTHLY_QUOTA) overLines.push(`· ${s.name}：已休${fmtDays(info.days)}天（超两天整 +${fmtDays(info.days - MONTHLY_QUOTA)}天）`);
         const rep = reports[s.id];
-        if (rep !== undefined && rep !== '' && Number(rep) !== info.halfDays) {
-          const diff = Number(rep) - info.halfDays;
-          warnLines.push(`· ${s.name}：巡查${info.halfDays}半天 vs 大厨报${rep}半天（${diff < 0 ? '少报' + Math.abs(diff) : '多报' + diff}半天）`);
+        if (rep !== undefined && rep !== '' && roundHalf(rep) !== info.days) {
+          const diff = roundHalf(Number(rep) - info.days);
+          warnLines.push(`· ${s.name}：巡查${fmtDays(info.days)}天 vs 大厨报${fmtDays(rep)}天（${diff < 0 ? '少报' + fmtDays(Math.abs(diff)) : '多报' + fmtDays(diff)}天）`);
         }
       }
 
       const text = [
         `【食堂考勤巡查月度汇报 · ${ym}】`,
-        `在职人数：${staff.length}人｜累计休假：${totalHalf}半天｜巡查留痕：${stats.patrolledDays.size}天`,
+        `在职人数：${staff.length}人｜月休标准：两天整｜累计休假：${fmtDays(totalDays)}天｜巡查留痕：${stats.patrolledDays.size}天`,
         '',
         overLines.length ? `【超额预警】\n${overLines.join('\n')}` : '【超额预警】无超标人员',
         '',
@@ -2356,22 +3189,22 @@
 
       let totalActual = 0, totalChef = 0, diffCnt = 0;
       const rows = staff.map((s, idx) => {
-        const info = stats.byEmp[s.id] || { halfDays: 0, items: [] };
-        totalActual += info.halfDays;
+        const info = stats.byEmp[s.id] || { days: 0, items: [] };
+        totalActual = roundHalf(totalActual + info.days);
         const rep = reports[s.id];
         const hasRep = rep !== undefined && rep !== '';
-        if (hasRep) totalChef += Number(rep);
-        const diff = hasRep ? Number(rep) - info.halfDays : null;
+        if (hasRep) totalChef = roundHalf(totalChef + Number(rep));
+        const diff = hasRep ? roundHalf(Number(rep) - info.days) : null;
         if (diff !== null && diff !== 0) diffCnt++;
-        const vText = diff === null ? '待填' : diff < 0 ? `少报 ${diff}` : diff > 0 ? `多报 +${diff}` : '一致';
+        const vText = diff === null ? '待填' : diff < 0 ? `少报 ${fmtDays(diff)}天` : diff > 0 ? `多报 +${fmtDays(diff)}天` : '一致';
         const dStr = info.items.map((it) => `${it.date.slice(5)}(${PERIOD_SHORT[it.period]})`).join('、') || '全月满勤';
         return `
           <tr>
             <td style="text-align:center;">${idx + 1}</td>
             <td><strong>${esc(s.name)}</strong></td>
-            <td style="text-align:center;">${MONTHLY_QUOTA} / ${s.carryOver || 0}</td>
-            <td style="text-align:center;font-weight:700;">${info.halfDays}</td>
-            <td style="text-align:center;">${hasRep ? rep : ''}</td>
+            <td style="text-align:center;">两天整 / ${fmtDays(s.carryOver || 0)}天</td>
+            <td style="text-align:center;font-weight:700;">${fmtDays(info.days)}天</td>
+            <td style="text-align:center;">${hasRep ? fmtDays(rep) + '天' : ''}</td>
             <td style="text-align:center;" class="${diff !== null && diff < 0 ? 'p-warn' : ''}">${vText}</td>
             <td>${esc(dStr)}</td>
           </tr>`;
@@ -2380,8 +3213,8 @@
       $('#printSheet').innerHTML = `
         <h1>食堂员工月度休假核对与三方对签单</h1>
         <div class="p-meta">
-          <span>统计周期：<strong>${ym}</strong>（标准配额：4 半天 / 月）</span>
-          <span>巡查合计：${totalActual} 半天 ｜ 大厨合计：${totalChef} 半天 ｜ 差异项：${diffCnt} 人</span>
+          <span>统计周期：<strong>${ym}</strong>（全员月休标准：两天整）</span>
+          <span>巡查合计：${fmtDays(totalActual)} 天 ｜ 大厨合计：${fmtDays(totalChef)} 天 ｜ 差异项：${diffCnt} 人</span>
           <span>生成时间：${nowFmt()} ｜ 链校验：${chain.ok ? '通过' : '异常'}</span>
         </div>
         <table>
@@ -2389,11 +3222,11 @@
             <tr>
               <th style="width:34px;text-align:center;">序</th>
               <th style="width:74px;">姓名</th>
-              <th style="width:74px;text-align:center;">标准/遗留</th>
+              <th style="width:86px;text-align:center;">标准/遗留</th>
               <th style="width:66px;text-align:center;">巡查实录</th>
               <th style="width:66px;text-align:center;">大厨上报</th>
-              <th style="width:70px;text-align:center;">核对结论</th>
-              <th>本月休假明细日期（上=上午休 / 下=下午休 / 全=全天休）</th>
+              <th style="width:78px;text-align:center;">核对结论</th>
+              <th>本月休假明细日期（上午=0.5天 / 下午=0.5天 / 全天=1天）</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -2547,7 +3380,7 @@
         const parsed = JSON.parse(base64ToUtf8(meta.content || ''));
         if (!parsed || !Array.isArray(parsed.staff) || !Array.isArray(parsed.ledger)) throw new Error('云端文件结构无效');
         const verify = verifyLedgerChain(parsed.ledger);
-        pendingRemoteData = parsed;
+        pendingRemoteData = normalizeDB(parsed);
 
         if (currentView !== 'settings') switchView('settings');
         showGhBox('accent', `
@@ -2569,8 +3402,7 @@
     function applyRemotePull() {
       if (!pendingRemoteData) return;
       localStorage.setItem(ROLLBACK_KEY, JSON.stringify(db));
-      db = pendingRemoteData;
-      db.chefReports = db.chefReports || {};
+      db = normalizeDB(pendingRemoteData);
       pendingRemoteData = null;
       saveDB(false);
       ghCfg.dirty = false;
@@ -2593,7 +3425,7 @@
         { idx: 5, day: 5, period: 'PM', note: '下午休' },
         { idx: 8, day: 6, period: 'FULL', note: '全天休假' },
         { idx: 8, day: 12, period: 'FULL', note: '本月第二次全天休' },
-        { idx: 8, day: 15, period: 'AM', note: '超额半天预警演示' },
+        { idx: 8, day: 15, period: 'AM', note: '超额 0.5 天预警演示' },
         { idx: 11, day: 8, period: 'AM', note: '上午休' },
         { idx: 14, day: 10, period: 'PM', note: '下午休' },
         { idx: 19, day: 11, period: 'FULL', note: '全天休' },
@@ -2603,16 +3435,16 @@
       for (const s of samples) {
         const emp = staff[s.idx];
         if (!emp) continue;
-        appendLedgerEntry({ type: 'LEAVE', date: `${ym}-${pad2(s.day)}`, empId: emp.id, empName: emp.name, period: s.period, delta: PERIOD_HALF[s.period], note: s.note });
+        appendLedgerEntry({ type: 'LEAVE', date: `${ym}-${pad2(s.day)}`, empId: emp.id, empName: emp.name, period: s.period, delta: PERIOD_DAYS[s.period], note: s.note });
       }
       appendLedgerEntry({ type: 'PATROL', date: `${ym}-01`, empName: '全体员工', note: '早巡全员在岗' });
       appendLedgerEntry({ type: 'PATROL', date: `${ym}-04`, empName: '全体员工', note: '早巡全员在岗' });
 
       db.chefReports[ym] = db.chefReports[ym] || {};
-      if (staff[0]) db.chefReports[ym][staff[0].id] = 1;
+      if (staff[0]) db.chefReports[ym][staff[0].id] = 0.5;
       if (staff[2]) db.chefReports[ym][staff[2].id] = 0;
-      if (staff[8]) db.chefReports[ym][staff[8].id] = 4;
-      if (staff[19]) db.chefReports[ym][staff[19].id] = 2;
+      if (staff[8]) db.chefReports[ym][staff[8].id] = 2;
+      if (staff[19]) db.chefReports[ym][staff[19].id] = 1;
 
       saveDB(true);
       renderAll();
@@ -2691,7 +3523,6 @@
       });
       $('#patrolSearch').addEventListener('input', (e) => { patrolSearch = e.target.value; renderPatrol(); });
 
-      // Patrol Grid: ZERO-LAG surgical in-place patch!
       $('#patrolGrid').addEventListener('click', (e) => {
         const seg = e.target.closest('.ic-btn');
         if (seg && patrolUnlocked) {
@@ -2700,12 +3531,8 @@
           const committed = cachedActiveDayMap[empId] ? cachedActiveDayMap[empId].period : 'NONE';
           if (period === committed) delete stagedChanges[empId];
           else stagedChanges[empId] = period;
-
-          if (patrolFilter === 'all') {
-            patchSingleEmpCard(empId);
-          } else {
-            renderPatrol();
-          }
+          if (patrolFilter === 'all') patchSingleEmpCard(empId);
+          else renderPatrol();
           return;
         }
         if (!patrolUnlocked) {
@@ -2729,6 +3556,31 @@
         if (trigger) openEmpDrawer(trigger.dataset.openDrawer);
       });
 
+      // HD Image Export Modal events
+      $('#imgCloseBtn').addEventListener('click', closeImgModal);
+      $('#imgModal').addEventListener('click', (e) => { if (e.target === $('#imgModal')) closeImgModal(); });
+      $('#imgDownloadBtn').addEventListener('click', () => {
+        if (!currentExportUrl) return;
+        const a = document.createElement('a');
+        a.href = currentExportUrl;
+        a.download = currentExportFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast('已开始下载高清原图 ✓');
+      });
+      $('#imgShareBtn').addEventListener('click', async () => {
+        if (!currentExportBlob || !navigator.share) return;
+        try {
+          const file = new File([currentExportBlob], currentExportFilename, { type: 'image/png' });
+          await navigator.share({ files: [file], title: currentExportFilename });
+        } catch (err) {}
+      });
+
+      $('#matrixExportImgBtn').addEventListener('click', () => exportMatrixHDImage(activeMonth));
+      $('#exportReconImgBtn').addEventListener('click', () => exportReconcileHDImage(activeMonth));
+      $('#dashExportImgBtn').addEventListener('click', () => exportDashboardHDImage(activeMonth));
+
       const syncMonth = (val) => { if (val) { activeMonth = val; renderAll(); } };
       $('#matrixMonthInput').addEventListener('change', (e) => syncMonth(e.target.value));
       $('#reconcileMonthInput').addEventListener('change', (e) => syncMonth(e.target.value));
@@ -2748,7 +3600,7 @@
           const reason = ($('#revReasonInput')?.value || '').trim();
           if (!reason) { toast('请填写红字冲销原因。'); return; }
           if (orig) {
-            appendLedgerEntry({ type: 'REVERSAL', date: orig.date, empId: orig.empId, empName: orig.empName, period: orig.period, delta: -PERIOD_HALF[orig.period], refSeq: orig.seq, note: reason });
+            appendLedgerEntry({ type: 'REVERSAL', date: orig.date, empId: orig.empId, empName: orig.empName, period: orig.period, delta: -PERIOD_DAYS[orig.period], refSeq: orig.seq, note: reason });
             openRevSeq = null;
             saveDB(true);
             renderAll();
@@ -2757,14 +3609,13 @@
         }
       });
 
-      // Chef reconciliation: live in-place verdict update + debounced save (silky typing!)
       $('#reconcileTbody').addEventListener('input', (e) => {
         const inp = e.target.closest('.chef-input');
         if (!inp) return;
         const empId = inp.dataset.chefEmp;
         db.chefReports[activeMonth] = db.chefReports[activeMonth] || {};
         const row = inp.closest('tr');
-        const actual = Number(row.dataset.actual || 0);
+        const actual = roundHalf(row.dataset.actual || 0);
         const verdictCell = row.querySelector('.recon-verdict');
 
         if (inp.value === '') {
@@ -2772,15 +3623,15 @@
           row.style.background = '';
           verdictCell.innerHTML = `<span class="tag">待录大厨数</span>`;
         } else {
-          const rep = Math.max(0, parseInt(inp.value, 10) || 0);
+          const rep = Math.max(0, roundHalf(parseFloat(inp.value) || 0));
           db.chefReports[activeMonth][empId] = rep;
-          const diff = rep - actual;
+          const diff = roundHalf(rep - actual);
           if (diff < 0) {
             row.style.background = 'var(--danger-soft)';
-            verdictCell.innerHTML = `<span class="tag tag-danger">⚠ 少报预警 (${diff}半天)</span>`;
+            verdictCell.innerHTML = `<span class="tag tag-danger">⚠ 少报预警 (${fmtDays(diff)}天)</span>`;
           } else if (diff > 0) {
             row.style.background = '';
-            verdictCell.innerHTML = `<span class="tag tag-warn">多报差异 (+${diff}半天)</span>`;
+            verdictCell.innerHTML = `<span class="tag tag-warn">多报差异 (+${fmtDays(diff)}天)</span>`;
           } else {
             row.style.background = '';
             verdictCell.innerHTML = `<span class="tag tag-ok">✓ 核对一致</span>`;
@@ -2810,7 +3661,7 @@
       $('#addEmpBtn').addEventListener('click', () => {
         const name = $('#newEmpName').value.trim();
         const role = $('#newEmpRole').value.trim();
-        const carry = Math.max(0, parseInt($('#newEmpCarry').value, 10) || 0);
+        const carry = Math.max(0, roundHalf(parseFloat($('#newEmpCarry').value) || 0));
         if (!name) { toast('请输入新员工姓名'); return; }
         const id = 'emp_' + Date.now().toString(36);
         db.staff.push({ id, name, role, carryOver: carry, active: true });
@@ -2830,11 +3681,11 @@
         if (el.classList.contains('emp-edit-name')) { const nv = el.value.trim(); if (nv) emp.name = nv; }
         else if (el.classList.contains('emp-edit-role')) emp.role = el.value.trim();
         else if (el.classList.contains('emp-edit-carry')) {
-          const prev = Number(emp.carryOver) || 0;
-          const next = Math.max(0, parseInt(el.value, 10) || 0);
+          const prev = roundHalf(emp.carryOver || 0);
+          const next = Math.max(0, roundHalf(parseFloat(el.value) || 0));
           if (next !== prev) {
             emp.carryOver = next;
-            appendLedgerEntry({ type: 'CARRYOVER', date: todayStr(), empId: emp.id, empName: emp.name, delta: next - prev, note: `遗留假调整：${prev} → ${next} 半天` });
+            appendLedgerEntry({ type: 'CARRYOVER', date: todayStr(), empId: emp.id, empName: emp.name, delta: roundHalf(next - prev), note: `遗留假调整：${fmtDays(prev)} → ${fmtDays(next)} 天` });
           }
         }
         saveDB(true);
@@ -2906,8 +3757,7 @@
             const parsed = JSON.parse(reader.result);
             if (!parsed || !Array.isArray(parsed.staff) || !Array.isArray(parsed.ledger)) throw new Error('结构无效');
             localStorage.setItem(ROLLBACK_KEY, JSON.stringify(db));
-            db = parsed;
-            db.chefReports = db.chefReports || {};
+            db = normalizeDB(parsed);
             saveDB(true);
             renderAll();
             toast(`已恢复备份（共 ${db.ledger.length} 笔流水）`);
@@ -2920,7 +3770,7 @@
       $('#restorePrePullBtn').addEventListener('click', () => {
         const snap = localStorage.getItem(ROLLBACK_KEY);
         if (!snap || !confirm('确定回滚到上次拉取前的本地快照？')) return;
-        db = JSON.parse(snap);
+        db = normalizeDB(JSON.parse(snap));
         saveDB(true);
         renderAll();
         toast('已回滚本地快照');
@@ -2937,7 +3787,7 @@
         toast('已清空流水');
       });
 
-      // Unified double-click / double-tap handler for version fallback button (works seamlessly on iOS & Mac)
+      // Double-click / double-tap version fallback button
       let lastVerTapAt = 0;
       $$('.version-force-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2965,21 +3815,16 @@
       swReloading = true;
       toast('正在清空静态缓存并拉取最新版（本地考勤数据 100% 保留）...');
       try {
-        // ONLY clear Cache Storage — strictly preserve localStorage & IndexedDB
         if ('caches' in window) {
           const keys = await caches.keys();
           await Promise.all(keys.map((k) => caches.delete(k)));
         }
         if ('serviceWorker' in navigator) {
           const reg = swRegistration || (await navigator.serviceWorker.getRegistration());
-          if (reg) {
-            await reg.update().catch(() => {});
-          }
+          if (reg) await reg.update().catch(() => {});
         }
       } catch (err) {}
-      setTimeout(() => {
-        window.location.reload();
-      }, 300);
+      setTimeout(() => { window.location.reload(); }, 300);
     }
 
     function triggerSwUpdateCheck() {
@@ -3002,7 +3847,6 @@
       if (!('serviceWorker' in navigator)) return;
       if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
 
-      // Track whether a controller was already active before update (prevents extra reload on first install)
       let hadController = Boolean(navigator.serviceWorker.controller);
 
       navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -3022,7 +3866,6 @@
         })
         .catch(() => {});
 
-      // Check for updates every time app returns to foreground (crucial for iOS Home Screen PWA)
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           triggerSwUpdateCheck();
@@ -3030,7 +3873,6 @@
       });
     }
 
-    // Sync displayed version text with APP_VERSION
     if ($('#railVersionBtn')) $('#railVersionBtn').textContent = APP_VERSION;
     if ($('#versionForceBtn')) $('#versionForceBtn').textContent = `${APP_VERSION} · 双击拉新`;
 
