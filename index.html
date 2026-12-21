@@ -165,7 +165,7 @@
       overscroll-behavior: none;
     }
 
-    /* Ultra-Slim 56px Left Icon Rail (Inner Screen Landscape 951pt & Portrait 669pt) */
+    /* Ultra-Slim 56px Left Icon Rail — Grounded & Proportionally Balanced (Zero Mid-Air Float) */
     .icon-rail {
       width: var(--rail-w);
       height: 100%;
@@ -176,7 +176,7 @@
       flex-direction: column;
       align-items: center;
       z-index: 45;
-      padding: 12px 0 calc(12px + var(--safe-bottom)) 0;
+      padding: 14px 0 14px 0;
     }
 
     .rail-brand {
@@ -189,7 +189,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
       cursor: pointer;
       transition: transform 0.12s var(--ease-out);
       background: transparent;
@@ -197,7 +197,7 @@
     .rail-brand:active { transform: scale(0.92); }
     .rail-brand svg { width: 100%; height: 100%; display: block; }
 
-    .rail-divider { width: 22px; height: 1px; background: var(--rail-border); margin: 5px 0; flex-shrink: 0; }
+    .rail-divider { width: 22px; height: 1px; background: var(--rail-border); margin: 6px 0; flex-shrink: 0; }
 
     .rail-nav {
       flex: 1;
@@ -205,7 +205,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 11px;
       padding: 4px 0;
     }
 
@@ -274,8 +274,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      padding-top: 8px;
+      gap: 7px;
+      padding-top: 10px;
       border-top: 1px solid var(--rail-border);
     }
 
@@ -724,15 +724,24 @@
     }
     .commit-input::placeholder { color: #8A919E; font-size: 13px; }
 
-    /* Cards & KPIs (Anti-Stretch enforced) */
+    /* Cards & KPIs (Anti-Stretch + Full Width 100%) */
     .card {
       align-self: start;
+      width: 100%;
+      min-width: 0;
       height: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
+    }
+    .settings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
     }
     .card-head {
       padding: 12px 15px;
@@ -758,6 +767,8 @@
     }
     .kpi-card {
       align-self: start;
+      width: 100%;
+      min-width: 0;
       height: auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -782,6 +793,70 @@
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th { background: var(--surface-2); color: var(--text-2); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
     tbody tr:hover td { background: var(--surface-hover); }
+    .nw { white-space: nowrap; }
+
+    /* Responsive Audit Ledger: Desktop Table vs Narrow Screen Clean Card List */
+    .ledger-desktop { display: block; }
+    .ledger-mobile { display: none; flex-direction: column; gap: 8px; }
+    .l-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .l-card.rev-done { opacity: 0.56; }
+    .l-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .l-card-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .l-card-note { font-size: 12.5px; color: var(--text-2); line-height: 1.45; word-break: break-word; }
+    .l-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Zero-Overflow Staff Directory Grid Rows (ALL 4 columns always visible!) */
+    .staff-list-head, .staff-row {
+      display: grid;
+      grid-template-columns: minmax(66px, 1.15fr) minmax(56px, 0.9fr) auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .staff-list-head {
+      padding: 6px 4px 7px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .staff-row {
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .staff-row:last-child { border-bottom: none; }
+    .staff-row.archived { opacity: 0.5; }
+    .staff-row .input-sm { width: 100%; min-width: 0; padding: 3px 7px; height: 30px; }
+
+    @media (max-width: 720px) {
+      .ledger-desktop { display: none; }
+      .ledger-mobile { display: flex; }
+    }
 
     /* Stepper */
     .day-stepper {
@@ -793,12 +868,12 @@
       background: var(--surface);
     }
     .step-btn {
-      width: 28px;
-      height: 28px;
+      width: 25px;
+      height: 27px;
       border: none;
       background: var(--surface-2);
       color: var(--text);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
@@ -806,7 +881,7 @@
       justify-content: center;
     }
     .step-btn:active { background: var(--border); }
-    .step-val { min-width: 52px; text-align: center; font-size: 12px; font-weight: 600; padding: 0 5px; color: var(--text); }
+    .step-val { min-width: 42px; text-align: center; font-size: 11.5px; font-weight: 600; padding: 0 4px; color: var(--text); white-space: nowrap; }
     .step-val.empty { color: var(--text-3); font-weight: 400; }
 
     /* Matrix */
@@ -988,7 +1063,7 @@
 
     .rev-panel { background: var(--danger-soft); padding: 9px 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Sleek Edge-to-Edge Light/Dark Adaptive Bottom Bar for Outer Screen & Split Screen (NO Giant Black Bar!) */
+    /* Proportional Native-Feel Bottom Tab Bar for Outer Screen & Split Screen */
     .mobile-nav {
       display: none;
       flex-shrink: 0;
@@ -996,15 +1071,17 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       z-index: 45;
-      padding: 4px 10px calc(4px + var(--safe-bottom));
+      padding: 6px 8px calc(6px + min(var(--safe-bottom), 14px));
     }
     .mobile-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .m-nav-btn {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 36px;
+      gap: 2px;
+      height: 42px;
       border: none;
       background: transparent;
       color: var(--text-3);
@@ -1014,16 +1091,9 @@
     }
     .m-nav-btn:active { transform: scale(0.92); }
     .m-nav-btn.active { color: var(--accent); }
-    .m-nav-btn.active::after {
-      content: '';
-      position: absolute;
-      bottom: 2px;
-      width: 18px;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-    .m-nav-btn svg { width: 20px; height: 20px; }
+    .m-nav-btn svg { width: 19px; height: 19px; }
+    .m-nav-btn span { font-size: 10px; font-weight: 500; line-height: 1.1; letter-spacing: 0.02em; }
+    .m-nav-btn.active span { font-weight: 650; }
 
     /* Print */
     #printSheet { display: none; }
@@ -1075,7 +1145,7 @@
       .commit-bar {
         left: 10px;
         right: 10px;
-        bottom: calc(48px + var(--safe-bottom));
+        bottom: calc(58px + min(var(--safe-bottom), 14px));
         padding: 9px 11px;
       }
       .commit-input { width: 100%; }
@@ -1148,7 +1218,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.7</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.8</button>
         </div>
       </aside>
 
@@ -1159,7 +1229,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.7</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.8</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -1276,7 +1346,7 @@
               <span class="tag tag-ok" id="chainVerifyTag">✓ 校验通过</span>
             </div>
             <div class="topbar-right">
-              <input type="month" class="input input-sm mono" id="ledgerMonthFilter" style="width:136px;" />
+              <select class="select input-sm" id="ledgerMonthFilter"><option value="">全部月份</option></select>
               <select class="select input-sm" id="ledgerEmpFilter"><option value="">全部员工</option></select>
               <select class="select input-sm" id="ledgerTypeFilter">
                 <option value="">全部类型</option>
@@ -1287,8 +1357,8 @@
               </select>
             </div>
           </header>
-          <div class="content">
-            <div class="card">
+          <div class="content" id="ledgerContent">
+            <div class="card ledger-desktop">
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -1308,6 +1378,7 @@
                 </table>
               </div>
             </div>
+            <div class="ledger-mobile" id="ledgerCards"></div>
           </div>
         </section>
 
@@ -1320,13 +1391,13 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.7 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.8 · 归位/拉新</button>
             </div>
           </header>
 
           <div class="content">
             <div class="settings-grid">
-              <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="settings-col">
                 <div class="card">
                   <div class="card-head">
                     <div>
@@ -1416,18 +1487,14 @@
                     <input type="text" class="input input-sm" id="newEmpRole" placeholder="岗位备注" style="width:100px;" />
                     <button type="button" class="btn btn-sm btn-primary" id="addEmpBtn">添加员工</button>
                   </div>
-                  <div class="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>姓名</th>
-                          <th>岗位</th>
-                          <th style="width:116px;">遗留假</th>
-                          <th style="text-align:right;">状态</th>
-                        </tr>
-                      </thead>
-                      <tbody id="staffManageTbody"></tbody>
-                    </table>
+                  <div>
+                    <div class="staff-list-head">
+                      <span>姓名</span>
+                      <span>岗位</span>
+                      <span style="text-align:center;">遗留假</span>
+                      <span style="text-align:right;">状态</span>
+                    </div>
+                    <div id="staffManageList"></div>
                   </div>
                 </div>
               </div>
@@ -1485,20 +1552,24 @@
       </main>
     </div>
 
-    <!-- Bottom Nav for Outer Screen (466pt) & Split Screen (<=540px) — flex child inside #app so NEVER clipped! -->
+    <!-- Proportional Bottom Tab Bar for Outer Screen & Split Screen -->
     <nav class="mobile-nav" aria-label="底部导航">
       <div class="mobile-nav-grid">
         <button type="button" class="m-nav-btn active" data-view="patrol" aria-label="每日签到">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+          <span>签到</span>
         </button>
         <button type="button" class="m-nav-btn" data-view="report" aria-label="月度报表">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          <span>报表</span>
         </button>
         <button type="button" class="m-nav-btn" data-view="ledger" aria-label="审计流水">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>流水</span>
         </button>
         <button type="button" class="m-nav-btn" data-view="settings" aria-label="名册与同步">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>同步</span>
         </button>
       </div>
     </nav>
@@ -1558,7 +1629,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.7';
+    const APP_VERSION = 'v3.8';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -2450,19 +2521,28 @@
         : `<div style="color:var(--text-3);font-size:12.5px;">本月暂无满两天或超额人员。</div>`;
     }
 
-    // ---------- Render: Ledger ----------
+    // ---------- Render: Ledger (Responsive Desktop Table + Narrow Card List) ----------
     function renderLedger() {
       const check = verifyLedgerChain();
       const vTag = $('#chainVerifyTag');
       vTag.className = check.ok ? 'tag tag-ok' : 'tag tag-danger';
-      vTag.textContent = check.ok ? `✓ 链式校验通过 · 共 ${check.count} 笔` : `⚠ 校验异常 · 断点 #${check.brokenSeq}`;
+      vTag.textContent = check.ok ? `✓ 校验通过 · ${check.count}笔` : `⚠ 校验异常 · #${check.brokenSeq}`;
+
+      // Populate Month Filter cleanly (no blank iOS input[type=month] box!)
+      const mSel = $('#ledgerMonthFilter');
+      const curMVal = mSel.value;
+      const monthSet = new Set([todayStr().slice(0, 7)]);
+      for (const e of db.ledger) if (e.date && e.date.length >= 7) monthSet.add(e.date.slice(0, 7));
+      const months = Array.from(monthSet).sort().reverse();
+      mSel.innerHTML = `<option value="">全部月份</option>` + months.map((m) => `<option value="${m}">${m}</option>`).join('');
+      mSel.value = curMVal;
 
       const empSel = $('#ledgerEmpFilter');
       const curEmpVal = empSel.value;
       empSel.innerHTML = `<option value="">全部员工</option>` + db.staff.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
       empSel.value = curEmpVal;
 
-      const mFilter = $('#ledgerMonthFilter').value;
+      const mFilter = mSel.value;
       const eFilter = empSel.value;
       const tFilter = $('#ledgerTypeFilter').value;
       const reversedSet = getReversedSet();
@@ -2475,12 +2555,18 @@
       });
 
       const tbody = $('#ledgerTbody');
+      const cardsBox = $('#ledgerCards');
+
       if (!rows.length) {
         tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text-3);">暂无审计流水记录。</td></tr>`;
+        cardsBox.innerHTML = `<div class="notice-box" style="text-align:center;padding:24px;">暂无审计流水记录。</div>`;
         return;
       }
 
-      tbody.innerHTML = rows.map((e) => {
+      const tableHtml = [];
+      const mobileHtml = [];
+
+      rows.forEach((e) => {
         const isReversed = reversedSet.has(e.seq);
         const dVal = getEntryDays(e);
         let typeTag = '', detail = '';
@@ -2492,7 +2578,7 @@
           detail = `<span style="color:var(--danger);font-weight:500;">冲销 #${String(e.refSeq).padStart(4,'0')} (${fmtSignedCnDays(dVal)})</span>`;
         } else if (e.type === 'PATROL') {
           typeTag = `<span class="tag tag-ok">在岗签章</span>`;
-          detail = `<span style="color:var(--ok);">全员在岗确认</span>`;
+          detail = `<span style="color:var(--ok);font-weight:500;">全员在岗确认</span>`;
         } else if (e.type === 'CARRYOVER') {
           typeTag = `<span class="tag tag-warn">遗留假调整</span>`;
           detail = `<span>${fmtSignedCnDays(dVal)}</span>`;
@@ -2503,31 +2589,51 @@
           ? `<button type="button" class="btn btn-sm btn-danger" data-open-rev="${e.seq}">冲销</button>`
           : `<span style="font-size:11px;color:var(--text-3);">${isReversed ? '已冲销' : '—'}</span>`;
 
-        const revRow = openRevSeq === e.seq ? `
-          <tr>
-            <td colspan="9" style="padding:0;">
-              <div class="rev-panel">
-                <strong style="color:var(--danger);font-size:12px;">红字冲销 #${String(e.seq).padStart(4,'0')}（${esc(e.empName)} ${e.date} ${PERIOD_LABEL[e.period]}）：</strong>
-                <input type="text" class="input input-sm" id="revReasonInput" placeholder="必填冲销原因（例如：误判，实际在后厨）" style="flex:1;min-width:190px;" />
-                <button type="button" class="btn btn-sm btn-danger" data-confirm-rev="${e.seq}">确认冲销</button>
-                <button type="button" class="btn btn-sm" data-cancel-rev>取消</button>
-              </div>
-            </td>
-          </tr>` : '';
+        const revInlineForm = openRevSeq === e.seq ? `
+          <div class="rev-panel" style="border-radius:var(--radius-xs);margin-top:4px;">
+            <strong style="color:var(--danger);font-size:12px;">冲销 #${String(e.seq).padStart(4,'0')}（${esc(e.empName)} ${PERIOD_LABEL[e.period]}）：</strong>
+            <input type="text" class="input input-sm rev-reason-input" placeholder="必填冲销原因（如误判）" style="flex:1;min-width:160px;" />
+            <button type="button" class="btn btn-sm btn-danger" data-confirm-rev="${e.seq}">确认</button>
+            <button type="button" class="btn btn-sm" data-cancel-rev>取消</button>
+          </div>` : '';
 
-        return `
+        // Desktop table row (nowrap on key columns so names never break vertically!)
+        tableHtml.push(`
           <tr style="${isReversed ? 'opacity:0.55;text-decoration:line-through;' : ''}">
-            <td class="mono" style="font-weight:600;">#${String(e.seq).padStart(4, '0')}</td>
-            <td class="mono" style="font-size:11.5px;color:var(--text-2);">${esc(e.ts)}</td>
-            <td class="mono">${esc(e.date)}</td>
-            <td style="font-weight:600;">${esc(e.empName || '全体员工')}</td>
-            <td>${typeTag}</td>
-            <td>${detail}</td>
-            <td style="max-width:200px;color:var(--text-2);">${esc(e.note || '—')}</td>
-            <td class="mono" style="font-size:11px;color:var(--text-3);" title="前置指纹: ${esc(e.prevHash)}">${esc(e.hash)}</td>
-            <td style="text-align:right;">${actionHtml}</td>
-          </tr>${revRow}`;
-      }).join('');
+            <td class="mono nw" style="font-weight:600;">#${String(e.seq).padStart(4, '0')}</td>
+            <td class="mono nw" style="font-size:11.5px;color:var(--text-2);">${esc(e.ts)}</td>
+            <td class="mono nw">${esc(e.date)}</td>
+            <td class="nw" style="font-weight:600;">${esc(e.empName || '全体员工')}</td>
+            <td class="nw">${typeTag}</td>
+            <td class="nw">${detail}</td>
+            <td style="min-width:120px;color:var(--text-2);">${esc(e.note || '—')}</td>
+            <td class="mono nw" style="font-size:11px;color:var(--text-3);" title="前置指纹: ${esc(e.prevHash)}">${esc(e.hash)}</td>
+            <td class="nw" style="text-align:right;">${actionHtml}</td>
+          </tr>${openRevSeq === e.seq ? `<tr><td colspan="9" style="padding:0;">${revInlineForm}</td></tr>` : ''}`);
+
+        // Narrow screen horizontal card (clean, scannable, ZERO vertical text crushing!)
+        mobileHtml.push(`
+          <div class="l-card ${isReversed ? 'rev-done' : ''}">
+            <div class="l-card-top">
+              <div class="l-card-left">
+                <span class="mono" style="font-size:12px;font-weight:700;color:var(--text-3);">#${String(e.seq).padStart(4, '0')}</span>
+                <strong style="font-size:14px;">${esc(e.empName || '全体员工')}</strong>
+                ${detail}
+                ${typeTag}
+              </div>
+              <div>${actionHtml}</div>
+            </div>
+            ${e.note ? `<div class="l-card-note">${esc(e.note)}</div>` : ''}
+            <div class="l-card-meta">
+              <span>考勤 ${esc(e.date)} · 落账 ${esc((e.ts || '').slice(11, 19))}</span>
+              <span>#${esc(e.hash)}</span>
+            </div>
+            ${revInlineForm}
+          </div>`);
+      });
+
+      tbody.innerHTML = tableHtml.join('');
+      cardsBox.innerHTML = mobileHtml.join('');
     }
 
     // ---------- Render: Settings & Staff ----------
@@ -2541,25 +2647,21 @@
       $('#restorePrePullBtn').style.display = localStorage.getItem(ROLLBACK_KEY) ? 'inline-flex' : 'none';
       $('#activeStaffCnt').textContent = getActiveStaff().length;
 
-      $('#staffManageTbody').innerHTML = db.staff.map((emp) => {
+      $('#staffManageList').innerHTML = db.staff.map((emp) => {
         const cv = roundHalf(emp.carryOver || 0);
         return `
-        <tr style="${emp.active === false ? 'opacity:0.5;' : ''}">
-          <td><input type="text" class="input input-sm emp-edit-name" data-id="${emp.id}" value="${esc(emp.name)}" style="width:94px;" /></td>
-          <td><input type="text" class="input input-sm emp-edit-role" data-id="${emp.id}" value="${esc(emp.role || '')}" placeholder="岗位" style="width:86px;" /></td>
-          <td>
-            <div class="day-stepper">
-              <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="-0.5">−</button>
-              <span class="step-val ${cv === 0 ? 'empty' : ''}">${cv === 0 ? '无' : fmtCnDays(cv)}</span>
-              <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="0.5">+</button>
-            </div>
-          </td>
-          <td style="text-align:right;white-space:nowrap;">
-            <button type="button" class="btn btn-sm ${emp.active === false ? 'btn-ok' : 'btn-ghost'}" data-toggle-active="${emp.id}">
-              ${emp.active === false ? '恢复' : '归档'}
-            </button>
-          </td>
-        </tr>`;
+        <div class="staff-row ${emp.active === false ? 'archived' : ''}">
+          <input type="text" class="input input-sm emp-edit-name" data-id="${emp.id}" value="${esc(emp.name)}" />
+          <input type="text" class="input input-sm emp-edit-role" data-id="${emp.id}" value="${esc(emp.role || '')}" placeholder="岗位" />
+          <div class="day-stepper">
+            <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="-0.5">−</button>
+            <span class="step-val ${cv === 0 ? 'empty' : ''}">${cv === 0 ? '无' : fmtCnDays(cv)}</span>
+            <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="0.5">+</button>
+          </div>
+          <button type="button" class="btn btn-sm ${emp.active === false ? 'btn-ok' : 'btn-ghost'}" data-toggle-active="${emp.id}" style="padding:4px 7px;">
+            ${emp.active === false ? '恢复' : '归档'}
+          </button>
+        </div>`;
       }).join('');
     }
 
@@ -3366,14 +3468,15 @@
       $('#ledgerMonthFilter').addEventListener('change', renderLedger);
       $('#ledgerEmpFilter').addEventListener('change', renderLedger);
       $('#ledgerTypeFilter').addEventListener('change', renderLedger);
-      $('#ledgerTbody').addEventListener('click', (e) => {
+      $('#ledgerContent').addEventListener('click', (e) => {
         const openBtn = e.target.closest('[data-open-rev]');
         if (openBtn) { openRevSeq = Number(openBtn.dataset.openRev); renderLedger(); return; }
         if (e.target.closest('[data-cancel-rev]')) { openRevSeq = null; renderLedger(); return; }
         const confBtn = e.target.closest('[data-confirm-rev]');
         if (confBtn) {
           const seq = Number(confBtn.dataset.confirmRev), orig = db.ledger.find((x) => x.seq === seq);
-          const reason = ($('#revReasonInput')?.value || '').trim();
+          const panel = confBtn.closest('.rev-panel');
+          const reason = (panel?.querySelector('.rev-reason-input')?.value || '').trim();
           if (!reason) { toast('请填写红字冲销原因'); return; }
           if (orig) {
             appendLedgerEntry({ type: 'REVERSAL', date: orig.date, empId: orig.empId, empName: orig.empName, period: orig.period, delta: -PERIOD_DAYS[orig.period], refSeq: orig.seq, note: reason });
@@ -3390,7 +3493,7 @@
         saveDB(true); renderSettings(); toast(`已添加「${name}」`);
       });
 
-      $('#staffManageTbody').addEventListener('change', (e) => {
+      $('#staffManageList').addEventListener('change', (e) => {
         const el = e.target, emp = getStaffById(el.dataset.id);
         if (!emp) return;
         if (el.classList.contains('emp-edit-name') && el.value.trim()) emp.name = el.value.trim();
@@ -3398,7 +3501,7 @@
         saveDB(true); toast(`已保存「${emp.name}」`);
       });
 
-      $('#staffManageTbody').addEventListener('click', (e) => {
+      $('#staffManageList').addEventListener('click', (e) => {
         const cBtn = e.target.closest('[data-carry-step]');
         if (cBtn) {
           const emp = getStaffById(cBtn.dataset.carryStep);
