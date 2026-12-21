@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#252932"/>
+      <stop offset="100%" stop-color="#111318"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <rect x="11" y="11" width="106" height="106" rx="18" fill="none" stroke="#CEAD70" stroke-opacity="0.38" stroke-width="1.5"/>
+  <rect x="28" y="27" width="72" height="14" rx="4" fill="#D4AF6A"/>
+  <circle cx="40" cy="34" r="2" fill="#16191E" fill-opacity="0.85"/>
+  <circle cx="48" cy="34" r="2" fill="#16191E" fill-opacity="0.85"/>
+  <rect x="74" y="32.5" width="16" height="3" rx="1.5" fill="#16191E" fill-opacity="0.8"/>
+  <rect x="28" y="43" width="72" height="58" rx="4" fill="#F6F3EC"/>
+  <rect x="36" y="51" width="16" height="18" rx="2.5" fill="#E4E0D7"/>
+  <rect x="56" y="51" width="16" height="18" rx="2.5" fill="#E4E0D7"/>
+  <path d="M58.5 51H64V69H58.5A2.5 2.5 0 0 1 56 66.5V53.5A2.5 2.5 0 0 1 58.5 51Z" fill="#D0983E"/>
+  <rect x="76" y="51" width="16" height="18" rx="2.5" fill="#E4E0D7"/>
+  <rect x="36" y="73" width="16" height="18" rx="2.5" fill="#E4E0D7"/>
+  <path d="M44 73H49.5A2.5 2.5 0 0 1 52 75.5V88.5A2.5 2.5 0 0 1 49.5 91H44V73Z" fill="#2E4C72"/>
+  <rect x="56" y="73" width="16" height="18" rx="2.5" fill="#C44836"/>
+  <rect x="76" y="73" width="16" height="18" rx="2.5" fill="#1B1F27"/>
+  <path d="M80 82.5L83 85.5L88.5 78.5" fill="none" stroke="#E0BD78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
