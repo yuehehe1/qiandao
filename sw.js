@@ -1,4 +1,4 @@
-const CACHE_NAME = 'canteen-ledger-v3.4';
+const CACHE_NAME = 'canteen-ledger-v3.5';
 
 const CORE_ASSETS = [
   './',
@@ -66,7 +66,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/') || url.pathname.includes('/api/')) return;
 
-  // Cache-First for 0ms instant open; fallback to network & cache
+  // Cache-First for 0ms instant open; fallback to network & write to cache
   event.respondWith(
     caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then((cached) => {
       if (cached) return cached;
