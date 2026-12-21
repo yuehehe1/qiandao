@@ -556,13 +556,47 @@
     .seg-btn:hover { background: var(--surface-hover); color: var(--text); }
     .seg-btn.active { background: var(--text); color: var(--surface); }
     [data-theme="dark"] .seg-btn.active { background: var(--accent); color: #121418; }
-    /* Compact Magnifying Glass Button & Collapsible Letter Search Bar (ZERO Capsules) */
-    .search-icon-btn {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      border-radius: var(--radius-sm);
+    /* Directly Visible Letter Index Bar + Small Trailing Magnifying Glass (ZERO Capsules) */
+    .letter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 9px;
+    }
+    .lkey {
+      min-width: 24px;
+      height: 25px;
+      padding: 0 5px;
+      border-radius: var(--radius-xs);
       border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.1s, color 0.1s, border-color 0.1s, transform 0.08s;
+    }
+    .lkey:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+    .lkey:active { transform: scale(0.92); }
+    .lkey.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    [data-theme="dark"] .lkey.active { background: var(--accent); color: #121418; border-color: var(--accent); }
+    .lkey.lkey-all { font-family: var(--font-sans); font-size: 11px; font-weight: 500; padding: 0 6px; }
+
+    .search-icon-btn {
+      width: 26px;
+      height: 25px;
+      flex-shrink: 0;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text-2);
       display: inline-flex;
@@ -570,10 +604,11 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
+      margin-left: 2px;
       transition: border-color 0.12s, background-color 0.12s, color 0.12s, transform 0.09s;
     }
-    .search-icon-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
-    .search-icon-btn:active { transform: scale(0.93); }
+    .search-icon-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--text-3); }
+    .search-icon-btn:active { transform: scale(0.92); }
     .search-icon-btn.open,
     .search-icon-btn.has-query {
       border-color: var(--accent);
@@ -582,44 +617,35 @@
     }
     .search-icon-btn.has-query {
       width: auto;
-      padding: 0 7px;
+      padding: 0 6px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
     }
-    .search-icon-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .search-icon-btn svg { width: 13.5px; height: 13.5px; flex-shrink: 0; }
 
     .letter-search-panel {
       display: none;
-      flex-direction: column;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-      margin-bottom: 9px;
-      box-shadow: var(--shadow-sm);
-    }
-    .letter-search-panel.open { display: flex; }
-    .ls-input-row {
-      display: flex;
       align-items: center;
       gap: 6px;
+      margin-bottom: 9px;
     }
+    .letter-search-panel.open { display: flex; }
     .ls-input-wrap {
       flex: 1;
+      max-width: 340px;
       min-width: 0;
       display: flex;
       align-items: center;
       gap: 6px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      background: var(--surface-2);
+      background: var(--surface);
       padding: 0 8px;
-      height: 32px;
+      height: 31px;
       transition: border-color 0.12s;
     }
-    .ls-input-wrap:focus-within { border-color: var(--accent); background: var(--surface); }
+    .ls-input-wrap:focus-within { border-color: var(--accent); }
     .ls-input-wrap svg { width: 14px; height: 14px; color: var(--text-3); flex-shrink: 0; }
     .ls-input {
       flex: 1;
@@ -644,40 +670,6 @@
     }
     .ls-clear-btn.show { display: inline-flex; }
     .ls-clear-btn:hover { color: var(--text); }
-
-    .letter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      align-items: center;
-    }
-    .lkey {
-      min-width: 26px;
-      height: 26px;
-      padding: 0 5px;
-      border-radius: var(--radius-xs);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-2);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.1s, color 0.1s, border-color 0.1s, transform 0.08s;
-    }
-    .lkey:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
-    .lkey:active { transform: scale(0.92); }
-    .lkey.active {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
-    [data-theme="dark"] .lkey.active { background: var(--accent); color: #121418; border-color: var(--accent); }
-    .lkey.lkey-all { font-family: var(--font-sans); font-size: 11px; font-weight: 500; padding: 0 7px; }
-
 
     /* ===== Anti-Stretch CSS Grid (iPhone Duo Spec Section IV) ===== */
     .staff-grid {
@@ -1341,7 +1333,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.9</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.10</button>
         </div>
       </aside>
 
@@ -1352,7 +1344,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.9</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.10</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -1374,35 +1366,35 @@
               </div>
             </div>
 
-            <!-- Filter & Compact Magnifying Glass -->
+            <!-- Filter Toolbar -->
             <div class="toolbar">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <div class="seg-group" id="patrolFilterGroup">
-                  <button type="button" class="seg-btn active" data-filter="all">全部 <span id="cntAll">27</span></button>
-                  <button type="button" class="seg-btn" data-filter="absent">今日休 <span id="cntAbsent">0</span></button>
-                  <button type="button" class="seg-btn" data-filter="used">本月已休 <span id="cntUsed">0</span></button>
-                  <button type="button" class="seg-btn" data-filter="fullquota">满两天 <span id="cntFullQuota">0</span></button>
-                  <button type="button" class="seg-btn" data-filter="over">超额 <span id="cntOver">0</span></button>
-                </div>
-                <button type="button" class="search-icon-btn" id="searchToggleBtn" title="字母搜索姓名" aria-label="字母搜索">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-                  <span id="searchToggleLabel" style="display:none;"></span>
-                </button>
+              <div class="seg-group" id="patrolFilterGroup">
+                <button type="button" class="seg-btn active" data-filter="all">全部 <span id="cntAll">27</span></button>
+                <button type="button" class="seg-btn" data-filter="absent">今日休 <span id="cntAbsent">0</span></button>
+                <button type="button" class="seg-btn" data-filter="used">本月已休 <span id="cntUsed">0</span></button>
+                <button type="button" class="seg-btn" data-filter="fullquota">满两天 <span id="cntFullQuota">0</span></button>
+                <button type="button" class="seg-btn" data-filter="over">超额 <span id="cntOver">0</span></button>
               </div>
               <span id="lockModeTip" style="font-size:11.5px;color:var(--text-3);">🔒 防误触锁定中（点人名看档案）</span>
             </div>
 
-            <!-- Collapsible Letter / Pinyin Search Panel -->
+            <!-- Directly Visible Letter Index + Small Trailing Magnifying Glass -->
+            <div class="letter-strip" id="letterStrip">
+              <div id="letterIndexBar" style="display:contents;"></div>
+              <button type="button" class="search-icon-btn" id="searchToggleBtn" title="展开输入搜索" aria-label="展开输入搜索">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+                <span id="searchToggleLabel" style="display:none;"></span>
+              </button>
+            </div>
+
+            <!-- Optional Inline Search Input (toggled by the small magnifying glass) -->
             <div class="letter-search-panel" id="letterSearchPanel">
-              <div class="ls-input-row">
-                <div class="ls-input-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-                  <input type="text" class="ls-input" id="patrolSearch" placeholder="输入拼音首字母（如 chw / xy）或点下方字母..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin" />
-                  <button type="button" class="ls-clear-btn" id="clearSearchBtn" aria-label="清空搜索">✕</button>
-                </div>
-                <button type="button" class="btn btn-sm btn-ghost" id="closeSearchBtn">收起</button>
+              <div class="ls-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+                <input type="text" class="ls-input" id="patrolSearch" placeholder="输首字母（如 chw / xy）或姓名..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin" />
+                <button type="button" class="ls-clear-btn" id="clearSearchBtn" aria-label="清空搜索">✕</button>
               </div>
-              <div class="letter-bar" id="letterIndexBar"></div>
+              <button type="button" class="btn btn-sm btn-ghost" id="closeSearchBtn">收起</button>
             </div>
 
             <!-- High-Density Roster Grid with At-a-Glance Leave Date/Time Marks -->
@@ -1530,7 +1522,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.9 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.10 · 归位/拉新</button>
             </div>
           </header>
 
@@ -1768,7 +1760,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.9';
+    const APP_VERSION = 'v3.10';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -2484,34 +2476,32 @@
       const toggleLbl = $('#searchToggleLabel');
       const clearBtn = $('#clearSearchBtn');
       const q = patrolSearch.trim();
-      const hasQuery = Boolean(q || patrolLetter);
 
-      panel.classList.toggle('open', searchPanelOpen);
-      toggleBtn.classList.toggle('open', searchPanelOpen);
-      toggleBtn.classList.toggle('has-query', hasQuery);
-
-      if (hasQuery) {
-        toggleLbl.style.display = 'inline';
-        toggleLbl.textContent = patrolLetter || q.toUpperCase().slice(0, 4);
-      } else {
-        toggleLbl.style.display = 'none';
-        toggleLbl.textContent = '';
-      }
-
-      clearBtn.classList.toggle('show', hasQuery);
-
-      if (!searchPanelOpen) return;
-
-      // Build active first-letter index dynamically from current roster
+      // Always render the directly visible letter keys on the outside
       const letterSet = new Set();
       for (const emp of activeStaff) {
         const fl = getPinyinInfo(emp.name).first;
         if (fl && fl !== '#') letterSet.add(fl);
       }
       const letters = Array.from(letterSet).sort();
-      const allBtn = `<button type="button" class="lkey lkey-all ${!patrolLetter && !q ? 'active' : ''}" data-pick-letter="">全部</button>`;
+      const allBtn = `<button type="button" class="lkey lkey-all ${!patrolLetter && !q ? 'active' : ''}" data-pick-letter="">全</button>`;
       $('#letterIndexBar').innerHTML = allBtn + letters.map((L) => `
         <button type="button" class="lkey ${patrolLetter === L ? 'active' : ''}" data-pick-letter="${L}">${L}</button>`).join('');
+
+      // Trailing magnifying glass reflects text-input panel / active text query state
+      panel.classList.toggle('open', searchPanelOpen);
+      toggleBtn.classList.toggle('open', searchPanelOpen);
+      toggleBtn.classList.toggle('has-query', Boolean(q));
+
+      if (q && !searchPanelOpen) {
+        toggleLbl.style.display = 'inline';
+        toggleLbl.textContent = q.toUpperCase().slice(0, 4);
+      } else {
+        toggleLbl.style.display = 'none';
+        toggleLbl.textContent = '';
+      }
+
+      clearBtn.classList.toggle('show', Boolean(q));
     }
 
     function renderPatrol() {
@@ -3675,8 +3665,10 @@
       $('#searchToggleBtn').addEventListener('click', () => {
         searchPanelOpen = !searchPanelOpen;
         renderPatrol();
-        if (searchPanelOpen && window.matchMedia('(pointer: fine)').matches) {
+        if (searchPanelOpen) {
           setTimeout(() => $('#patrolSearch')?.focus(), 40);
+        } else if (document.activeElement === $('#patrolSearch')) {
+          $('#patrolSearch').blur();
         }
       });
 
