@@ -2592,10 +2592,25 @@
     .walk-card.is-off {
       background: var(--surface-2);
       border-style: dashed;
-      opacity: 0.65;
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+    .walk-card.is-locked {
+      background: var(--surface-2);
+      border-color: var(--border);
+      opacity: 0.66;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .walk-card.is-locked:hover { border-color: var(--border); box-shadow: none; }
+    .walk-card.is-locked:active { transform: none; }
+    .walk-card.is-seen.is-locked {
+      opacity: 0.88;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--ok-soft) 100%);
+      border-color: rgba(29, 110, 82, 0.28);
     }
     .walk-card.is-seen.is-off {
-      opacity: 1;
+      opacity: 0.92;
       border-style: solid;
     }
 
@@ -2679,9 +2694,16 @@
       background: var(--full-soft);
       color: var(--full);
     }
-    .walk-ind.ind-muted {
-      border-style: dashed;
-      border-color: var(--border);
+    .walk-ind.ind-lock {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-3);
+      opacity: 0.72;
+    }
+    .walk-ind.ind-lock svg { width: 13px; height: 13px; stroke-width: 2; }
+    .walk-hero-closed {
+      color: var(--text-3);
+      font-weight: 600;
     }
 
     /* ===== iPhone Duo Precision Responsive Matrix (Inner / Outer / Split Screen) ===== */
@@ -2847,7 +2869,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.27</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.28</button>
         </div>
       </aside>
 
@@ -2858,7 +2880,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.27</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.28</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3110,7 +3132,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.27 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.28 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3426,7 +3448,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.27';
+    const APP_VERSION = 'v3.28';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -5282,13 +5304,58 @@
       return db.walkChecks[dateStr][round];
     }
 
-    function hasShiftInRound(emp, dateStr, round, hasOtToday) {
-      if (hasOtToday) return true;
+    function fmtMinHHMM(totalMin) {
+      const m = Math.max(0, Math.min(1439, Math.round(totalMin)));
+      return `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
+    }
+
+    // Exact [startMin, endMin] window for an employee in a given round ('AM' | 'PM'), or null if off this round
+    function getRoundWindowForEmp(emp, dateStr, round, hasOt, dutyInfo) {
       const sh = getShiftPreset(emp);
-      if (!sh || !sh.ranges.length) return true;
-      if (round === 'AM') return sh.ranges.some(([s]) => s < 870);
-      if (isEmpEveningDuty(emp.id, dateStr)) return true;
-      return sh.ranges.some(([, e]) => e > 900);
+      if (!sh || !sh.ranges.length) {
+        return round === 'AM' ? [300, 870] : [960, 1170];
+      }
+      if (round === 'AM') {
+        const amRange = sh.ranges.find(([s]) => s < 870);
+        if (amRange) return [amRange[0], amRange[1]];
+        return hasOt ? [390, 840] : null;
+      }
+      // PM round
+      if (dutyInfo && dutyInfo.emp && dutyInfo.emp.id === emp.id && dutyInfo.endMin > dutyInfo.startMin) {
+        return [dutyInfo.startMin, dutyInfo.endMin];
+      }
+      const pmRange = sh.ranges.find(([, e]) => e > 900);
+      if (pmRange) return [pmRange[0], pmRange[1]];
+      return hasOt ? [960, 1170] : null;
+    }
+
+    // Strict Shift-Time Gate: blocks live walk check-in before shift starts, after shift ends, or on non-today dates
+    function getWalkGateStatus(emp, dateStr, round, hasOt, dutyInfo) {
+      const win = getRoundWindowForEmp(emp, dateStr, round, hasOt, dutyInfo);
+      if (!win) {
+        const sh = getShiftPreset(emp);
+        const endLbl = sh && sh.id === 'S_0500' ? '14:30 已下班' : '14:00 已下班';
+        return { code: 'NO_SHIFT', canCheck: false, label: endLbl, toast: `「${emp.name}」本时段无排班（${endLbl}），不可点到`, startMin: 0, endMin: 0 };
+      }
+      const [startMin, endMin] = win;
+      const tStr = todayStr();
+      if (dateStr > tStr) {
+        return { code: 'FUTURE', canCheck: false, label: '未到日期', toast: '未到该巡查日期，不可提前点到', startMin, endMin };
+      }
+      if (dateStr < tStr) {
+        return { code: 'PAST', canCheck: false, label: '历史已归档', toast: '历史巡查已结束，不可点到', startMin, endMin };
+      }
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      if (nowMin < startMin) {
+        const sTxt = fmtMinHHMM(startMin);
+        return { code: 'BEFORE', canCheck: false, label: `${sTxt} 上班`, toast: `「${emp.name}」${sTxt} 才上班，未到时间不可点到`, startMin, endMin };
+      }
+      if (nowMin >= endMin) {
+        const eTxt = fmtMinHHMM(endMin);
+        return { code: 'ENDED', canCheck: false, label: `${eTxt} 已下班`, toast: `「${emp.name}」${eTxt} 已下班，下班时间不可点到`, startMin, endMin };
+      }
+      return { code: 'OPEN', canCheck: true, label: `${fmtMinHHMM(startMin)}-${fmtMinHHMM(endMin)}`, toast: '', startMin, endMin };
     }
 
     function getWalkSnapshot() {
@@ -5307,50 +5374,56 @@
         const hasOt = Boolean(dayExtras.otByEmp[emp.id]?.length);
         const hasSwap = Boolean(dayExtras.swapByEmp[emp.id]?.length);
         const isDuty = Boolean(dutyInfo.emp && dutyInfo.emp.id === emp.id);
-        const scheduledThisRound = hasShiftInRound(emp, patrolDate, walkRound, hasOt);
+        const gate = getWalkGateStatus(emp, patrolDate, walkRound, hasOt, dutyInfo);
         const seenTime = seenMap[emp.id] || '';
         const isSeen = Boolean(seenTime);
 
         let bucket = 'expected';
         if (onLeaveThisRound) bucket = 'leave';
-        else if (!scheduledThisRound) bucket = 'off';
+        else if (gate.code === 'NO_SHIFT') bucket = 'off';
 
-        return { emp, lvEntry, lvPeriod, hasOt, hasSwap, isDuty, scheduledThisRound, seenTime, isSeen, bucket };
+        return { emp, lvEntry, lvPeriod, hasOt, hasSwap, isDuty, gate, seenTime, isSeen, bucket };
       });
 
       const expectedItems = items.filter((x) => x.bucket === 'expected');
+      const openExpected = expectedItems.filter((x) => x.gate.canCheck);
       const seenExpected = expectedItems.filter((x) => x.isSeen);
       const unseenExpected = expectedItems.filter((x) => !x.isSeen);
       const allSeen = items.filter((x) => x.isSeen);
       const leaveItems = items.filter((x) => x.bucket === 'leave');
       const offItems = items.filter((x) => x.bucket === 'off');
 
-      return { items, expectedItems, seenExpected, unseenExpected, allSeen, leaveItems, offItems, dutyInfo };
+      return { items, expectedItems, openExpected, seenExpected, unseenExpected, allSeen, leaveItems, offItems, dutyInfo };
     }
 
     function renderWalkCardHtml(x) {
       const avInner = x.emp.avatar ? `<img src="${x.emp.avatar}" alt="" />` : esc(getAvatarChar(x.emp));
       const inLeavePick = walkLeaveMode && x.bucket === 'expected' && !x.isSeen;
+      const isTimeLocked = !inLeavePick && !x.gate.canCheck;
+
       const clsList = ['walk-card'];
       if (x.isSeen) clsList.push('is-seen');
       if (inLeavePick) clsList.push('is-leave-pick');
       if (x.bucket === 'leave') clsList.push('is-leave');
       else if (x.bucket === 'off') clsList.push('is-off');
+      else if (isTimeLocked) clsList.push('is-locked');
 
       let subText = '';
       let subCls = '';
       if (x.isSeen) {
-        subText = `已到 ${x.seenTime}`;
+        const endHint = x.gate.code === 'ENDED' ? ' · 已下班' : '';
+        subText = `已到 ${x.seenTime}${endHint}`;
         subCls = 's-seen';
       } else if (x.bucket === 'leave') {
-        subText = `${PERIOD_LABEL[x.lvPeriod]} · 点此销假`;
+        subText = x.gate.canCheck ? `${PERIOD_LABEL[x.lvPeriod]} · 点此销假` : PERIOD_LABEL[x.lvPeriod];
         subCls = `s-lv-${x.lvPeriod}`;
       } else if (x.bucket === 'off') {
-        const sh = getShiftPreset(x.emp);
-        subText = sh && sh.id === 'S_0500' ? '14:30 下班' : '14:00 下班';
+        subText = x.gate.label;
       } else if (inLeavePick) {
         subText = '点此登记休假';
         subCls = 's-lv-FULL';
+      } else if (!x.gate.canCheck) {
+        subText = x.gate.label;
       } else if (x.isDuty && walkRound === 'PM') {
         subText = '今晚值班';
         subCls = 's-duty';
@@ -5366,18 +5439,19 @@
         subText = '下午休 · 早在岗';
       } else {
         const sh = getShiftPreset(x.emp);
-        subText = sh ? sh.label : (getEmpCategory(x.emp) || '在班');
+        subText = sh ? `${sh.label} · ${x.gate.label}` : x.gate.label;
       }
 
+      const lockSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
       let indHtml = '';
       if (x.isSeen) {
         indHtml = `<span class="walk-ind" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>`;
       } else if (inLeavePick) {
         indHtml = `<span class="walk-ind ind-leave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 12h12"/></svg></span>`;
-      } else if (x.bucket === 'expected') {
+      } else if (x.gate.canCheck && x.bucket === 'expected') {
         indHtml = `<span class="walk-ind" aria-hidden="true"></span>`;
       } else {
-        indHtml = `<span class="walk-ind ind-muted" aria-hidden="true"></span>`;
+        indHtml = `<span class="walk-ind ind-lock" aria-hidden="true">${lockSvg}</span>`;
       }
 
       return `
@@ -5400,6 +5474,7 @@
       const snap = getWalkSnapshot();
       const roundLabel = walkRound === 'AM' ? '早中巡查' : '晚班巡查';
       const expTotal = snap.expectedItems.length;
+      const openCnt = snap.openExpected.length;
       const seenCnt = snap.seenExpected.length;
       const remCnt = snap.unseenExpected.length;
       const pct = expTotal > 0 ? Math.min(100, Math.round((seenCnt / expTotal) * 100)) : 0;
@@ -5415,15 +5490,44 @@
       lvBtn.textContent = walkLeaveMode ? '完成记休' : '未见记休';
       lvBtn.style.display = (remCnt > 0 || walkLeaveMode) ? '' : 'none';
 
+      // Show Reset button only when there are active check-ins AND currently inside working hours
+      $('#walkResetBtn').style.display = (snap.allSeen.length > 0 && openCnt > 0) ? '' : 'none';
+
       const r = 18;
       const circ = 2 * Math.PI * r;
       const dashOff = circ * (1 - pct / 100);
-      const dutyCaption = (walkRound === 'PM' && snap.dutyInfo && snap.dutyInfo.emp)
-        ? `<span class="walk-hero-duty">· 晚值班 ${esc(snap.dutyInfo.emp.name)}</span>`
-        : '';
-      const modeCaption = walkLeaveMode
-        ? `<span style="color:var(--full);font-weight:600;">· 点下方卡片登记休假</span>`
-        : dutyCaption;
+      const tStr = todayStr();
+
+      let statusNote = '';
+      if (walkLeaveMode) {
+        statusNote = `<span style="color:var(--full);font-weight:600;">· 点下方卡片登记休假</span>`;
+      } else if (patrolDate > tStr) {
+        statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>`;
+      } else if (patrolDate < tStr) {
+        statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看</span>`;
+      } else if (expTotal > 0 && openCnt === 0) {
+        const allEnded = snap.expectedItems.every((x) => x.gate.code === 'ENDED');
+        const beforeItems = snap.expectedItems.filter((x) => x.gate.code === 'BEFORE');
+        if (allEnded) {
+          statusNote = `<span class="walk-hero-closed">· 全员已下班，停止点到</span>`;
+        } else if (beforeItems.length === expTotal) {
+          const minStart = Math.min(...beforeItems.map((x) => x.gate.startMin));
+          statusNote = `<span class="walk-hero-closed">· 未到班，${fmtMinHHMM(minStart)} 开启点到</span>`;
+        } else {
+          statusNote = `<span class="walk-hero-closed">· 当前非在班时段，暂不可点到</span>`;
+        }
+      } else {
+        const dutyPart = (walkRound === 'PM' && snap.dutyInfo && snap.dutyInfo.emp)
+          ? `<span class="walk-hero-duty">· 晚值班 ${esc(snap.dutyInfo.emp.name)}</span>`
+          : '';
+        statusNote = `<span>· 当前在班 ${openCnt} 人</span>${dutyPart}`;
+      }
+
+      const headlineTail = isAllDone
+        ? `<span class="walk-hero-rem done">· 全员到齐</span>`
+        : (openCnt === 0 && patrolDate === tStr && expTotal > 0)
+          ? `<span class="walk-hero-closed">· 已截止</span>`
+          : `<span class="walk-hero-rem">· 未见 ${remCnt}人</span>`;
 
       $('#walkHeroLeft').innerHTML = `
         <div class="walk-ring-box">
@@ -5437,11 +5541,11 @@
           <div class="walk-hero-stat">
             <span class="walk-hero-num ${isAllDone ? 'done' : ''}">${seenCnt}</span>
             <span class="walk-hero-den">/ ${expTotal} 应到</span>
-            <span class="walk-hero-rem ${isAllDone ? 'done' : ''}">${isAllDone ? '· 全员到齐' : `· 未见 ${remCnt}人`}</span>
+            ${headlineTail}
           </div>
           <div class="walk-hero-eyebrow">
             <span>${roundLabel}</span>
-            ${modeCaption}
+            ${statusNote}
           </div>
         </div>`;
 
@@ -5505,10 +5609,13 @@
         container.innerHTML = groups.map((g) => {
           const gSeen = g.items.filter((x) => x.isSeen).length;
           const gTotal = g.items.length;
-          const hasUnseenExp = !walkLeaveMode && (walkFilter === 'expected' || walkFilter === 'unseen') && g.items.some((x) => x.bucket === 'expected' && !x.isSeen);
+          // Only show "本组全到" if at least 1 unchecked person in this room is CURRENTLY IN WORKING HOURS!
+          const hasOpenUnseen = !walkLeaveMode
+            && (walkFilter === 'expected' || walkFilter === 'unseen')
+            && g.items.some((x) => x.bucket === 'expected' && !x.isSeen && x.gate.canCheck);
           const roomDone = walkFilter === 'expected' && gSeen === gTotal;
           const fracText = walkFilter === 'expected' ? `${gSeen} / ${gTotal}` : `${gTotal}人`;
-          const rightAction = hasUnseenExp
+          const rightAction = hasOpenUnseen
             ? `<button type="button" class="walk-room-all" data-walk-room-all="${esc(g.key)}">本组全到</button>`
             : (roomDone ? `<span class="walk-sec-frac done">✓ 已齐</span>` : '');
           return `
@@ -5534,6 +5641,18 @@
     function toggleWalkCheck(empId) {
       const emp = getStaffById(empId);
       if (!emp) return;
+
+      const dayExtras = getActiveExtrasForDate(patrolDate);
+      const dutyInfo = getDutyInfoForDate(patrolDate);
+      const hasOt = Boolean(dayExtras.otByEmp[empId]?.length);
+      const gate = getWalkGateStatus(emp, patrolDate, walkRound, hasOt, dutyInfo);
+
+      // Strict working-hours gate: block check-in / uncheck outside shift hours!
+      if (!gate.canCheck) {
+        toast(gate.toast);
+        return;
+      }
+
       const scrollBox = $('#view-walk .scroll-y');
       const savedScroll = scrollBox ? scrollBox.scrollTop : 0;
 
@@ -5546,7 +5665,7 @@
         return;
       }
 
-      // If this employee is currently marked on leave for this round, offer 1-tap auto-reversal to on-duty!
+      // If this employee is currently marked on leave for this round (and currently inside shift hours), offer 1-tap auto-reversal!
       const lvEntry = getActiveLeavesForDate(patrolDate)[empId];
       const conflictsRound = lvEntry && (
         lvEntry.period === 'FULL'
@@ -5580,6 +5699,7 @@
       const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
       let cnt = 0;
       for (const x of snap.expectedItems) {
+        if (!x.gate.canCheck) continue;
         const c = getEmpCategory(x.emp);
         const match = (catKey === '__NONE__') ? !c : (c === catKey);
         if (match && !map[x.emp.id]) {
@@ -5587,11 +5707,14 @@
           cnt++;
         }
       }
-      if (!cnt) return;
+      if (!cnt) {
+        toast('该组当前暂无在班可点人员');
+        return;
+      }
       saveDB(true);
       renderWalk();
       if (scrollBox) scrollBox.scrollTop = savedScroll;
-      toast(`「${catKey === '__NONE__' ? '未分类' : catKey}」${cnt}人已全部同步到岗 ✓`);
+      toast(`「${catKey === '__NONE__' ? '未分类' : catKey}」当前在班 ${cnt} 人已同步到岗 ✓`);
     }
 
     // ---------- Render: Monthly Report ----------
@@ -8351,9 +8474,9 @@
     renderAll();
     revealWhenGeometrySettled();
     setInterval(() => {
-      if (document.visibilityState === 'visible' && currentView === 'patrol' && patrolDate === todayStr() && !Object.keys(stagedChanges).length) {
-        renderPatrol();
-      }
+      if (document.visibilityState !== 'visible' || patrolDate !== todayStr()) return;
+      if (currentView === 'patrol' && !Object.keys(stagedChanges).length) renderPatrol();
+      else if (currentView === 'walk') renderWalk();
     }, 60000);
   })();
   </script>
