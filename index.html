@@ -1314,11 +1314,12 @@
     }
 
 
-    /* 2-Day Quota Meter */
-    .quota-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--text-3); }
-    .quota-bars { display: flex; gap: 4px; width: 60px; flex-shrink: 0; }
+    /* 2-Day Quota Meter (Balanced Left Dates / Right Quota Cluster) */
+    .quota-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--text-3); min-height: 18px; }
+    .quota-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .quota-bars { display: flex; gap: 3px; width: 50px; flex-shrink: 0; }
     .q-day { display: flex; gap: 1.5px; flex: 1; }
-    .q-seg { height: 5px; flex: 1; border-radius: 1px; background: var(--border); transition: background-color 0.14s; }
+    .q-seg { height: 4px; flex: 1; border-radius: 1.5px; background: var(--border); transition: background-color 0.14s; }
     .q-seg.used { background: var(--text-2); }
     .q-seg.over { background: var(--danger); }
 
@@ -1340,109 +1341,87 @@
     .emp-status-txt.st-IDLE { color: var(--text-3); font-weight: 400; }
     .emp-status-txt.st-DUTY { color: var(--pm); font-weight: 600; }
 
+    /* Borderless Swiss-Editorial Date Marks (ZERO Capsules, ZERO Boxes, Scales Cleanly to 4+ Dates) */
     .card-dates-line {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 9px;
       min-width: 0;
       flex: 1;
       overflow: hidden;
       white-space: nowrap;
-      font-size: 11px;
       line-height: 1;
     }
-    /* Split Calendar-Ticket Micro-Badge (Date | Type — High Legibility, Architectural 4px Corners) */
-    .cd-chip {
-      display: inline-flex;
-      align-items: stretch;
-      height: 18px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      overflow: hidden;
-      flex-shrink: 0;
-      line-height: 1;
-    }
-    .cd-day {
+    .card-dates-line.dense { gap: 6px; }
+    .cd-entry {
       display: inline-flex;
       align-items: center;
-      padding: 0 4px;
+      gap: 2.5px;
+      flex-shrink: 0;
+    }
+    .cd-bar {
+      width: 2px;
+      height: 10px;
+      border-radius: 1px;
+      flex-shrink: 0;
+      margin-right: 1.5px;
+      background: var(--border-strong);
+    }
+    .cd-entry.is-cur .cd-bar {
+      width: 2.5px;
+      height: 11px;
+    }
+    .cd-num {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text);
-      background: var(--surface);
       letter-spacing: -0.02em;
+      line-height: 1.1;
     }
-    [data-theme="dark"] .cd-day { background: var(--surface-2); }
-    .cd-day small {
+    .cd-num small {
       font-family: var(--font-sans);
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 500;
       color: var(--text-3);
       margin-left: 0.5px;
     }
-    .cd-kind {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 4.5px;
-      font-size: 10px;
-      font-weight: 650;
-      border-left: 1px solid var(--border);
-      letter-spacing: 0.01em;
-    }
-    .cd-chip.compact .cd-day { padding: 0 3.5px; }
-    .cd-chip.compact .cd-kind { padding: 0 3.5px; }
-
-    .cd-chip.m-FULL { border-color: rgba(188, 67, 50, 0.30); }
-    .cd-chip.m-FULL .cd-kind { background: var(--full-soft); color: var(--full); border-left-color: rgba(188, 67, 50, 0.22); }
-    .cd-chip.m-FULL.is-cur { border-color: var(--full); }
-    .cd-chip.m-FULL.is-cur .cd-kind { background: var(--full); color: #FFF; border-left-color: var(--full); }
-
-    .cd-chip.m-AM { border-color: rgba(200, 138, 46, 0.34); }
-    .cd-chip.m-AM .cd-kind { background: var(--am-soft); color: var(--am); border-left-color: rgba(200, 138, 46, 0.24); }
-    .cd-chip.m-AM.is-cur { border-color: var(--am); }
-    .cd-chip.m-AM.is-cur .cd-kind { background: var(--am); color: #FFF; border-left-color: var(--am); }
-
-    .cd-chip.m-PM { border-color: rgba(44, 78, 120, 0.30); }
-    .cd-chip.m-PM .cd-kind { background: var(--pm-soft); color: var(--pm); border-left-color: rgba(44, 78, 120, 0.22); }
-    .cd-chip.m-PM.is-cur { border-color: var(--pm); }
-    .cd-chip.m-PM.is-cur .cd-kind { background: var(--pm); color: #FFF; border-left-color: var(--pm); }
-
-    .cd-chip.m-OT { border-color: var(--accent-border); }
-    .cd-chip.m-OT .cd-kind { background: var(--accent-soft); color: var(--accent); border-left-color: rgba(158, 120, 52, 0.24); }
-    .cd-chip.m-OT.is-cur { border-color: var(--accent); }
-    .cd-chip.m-OT.is-cur .cd-kind { background: var(--accent); color: #FFF; border-left-color: var(--accent); }
-    [data-theme="dark"] .cd-chip.m-OT.is-cur .cd-kind { color: #121418; }
-
-    .cd-chip.m-SWAP { border-color: rgba(110, 75, 158, 0.30); }
-    .cd-chip.m-SWAP .cd-kind { background: var(--swap-soft); color: var(--swap); border-left-color: rgba(110, 75, 158, 0.22); }
-    .cd-chip.m-SWAP.is-cur { border-color: var(--swap); }
-    .cd-chip.m-SWAP.is-cur .cd-kind { background: var(--swap); color: #FFF; border-left-color: var(--swap); }
-
-    .cd-more {
-      display: inline-flex;
-      align-items: center;
-      height: 18px;
-      padding: 0 4px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-2);
-      font-family: var(--font-mono);
-      font-size: 10px;
+    .cd-lbl {
+      font-size: 10.5px;
       font-weight: 600;
-      flex-shrink: 0;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
     }
+    .card-dates-line.dense .cd-entry { gap: 1.5px; }
+    .card-dates-line.dense .cd-bar { margin-right: 1px; }
+    .card-dates-line.dense .cd-num { font-size: 11.5px; }
+    .card-dates-line.dense .cd-lbl { font-size: 10px; }
+
+    .cd-entry.m-FULL .cd-bar { background: var(--full); }
+    .cd-entry.m-FULL .cd-lbl { color: var(--full); }
+    .cd-entry.m-FULL.is-cur .cd-num { border-bottom: 1.5px solid var(--full); padding-bottom: 0.5px; }
+
+    .cd-entry.m-AM .cd-bar { background: var(--am); }
+    .cd-entry.m-AM .cd-lbl { color: var(--am); }
+    .cd-entry.m-AM.is-cur .cd-num { border-bottom: 1.5px solid var(--am); padding-bottom: 0.5px; }
+
+    .cd-entry.m-PM .cd-bar { background: var(--pm); }
+    .cd-entry.m-PM .cd-lbl { color: var(--pm); }
+    .cd-entry.m-PM.is-cur .cd-num { border-bottom: 1.5px solid var(--pm); padding-bottom: 0.5px; }
+
+    .cd-entry.m-OT .cd-bar { background: var(--accent); }
+    .cd-entry.m-OT .cd-lbl { color: var(--accent); }
+    .cd-entry.m-OT.is-cur .cd-num { border-bottom: 1.5px solid var(--accent); padding-bottom: 0.5px; }
+
+    .cd-entry.m-SWAP .cd-bar { background: var(--swap); }
+    .cd-entry.m-SWAP .cd-lbl { color: var(--swap); }
+    .cd-entry.m-SWAP.is-cur .cd-num { border-bottom: 1.5px solid var(--swap); padding-bottom: 0.5px; }
+
     .cd-rem {
       color: var(--text-3);
       font-weight: 400;
       font-size: 11px;
-      margin-left: 2px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
     }
     .cd-rem.over { color: var(--danger); font-weight: 650; }
 
@@ -3176,7 +3155,7 @@
       .emp-card { padding: 7px 8px; gap: 5px; }
       .emp-avatar { width: 22px; height: 22px; font-size: 10px; }
       .emp-name { font-size: 13px; }
-      .quota-bars { width: 44px; }
+      .quota-bars { width: 40px; }
       .seg-btn { padding: 4px 7px; font-size: 11.5px; }
       .cat-tab { height: 24px; padding: 0 7px; font-size: 11.5px; }
       .lkey { min-width: 22px; height: 23px; font-size: 11px; }
@@ -3251,7 +3230,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.35</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.36</button>
         </div>
       </aside>
 
@@ -3262,7 +3241,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.35</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.36</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3498,7 +3477,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.35 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.36 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3817,7 +3796,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.35';
+    const APP_VERSION = 'v3.36';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4766,10 +4745,10 @@
       return `<span class="q-day">${seg(1)}${seg(2)}</span><span class="q-day">${seg(3)}${seg(4)}</span>`;
     }
 
-    // Split Calendar-Ticket Date Chips: [22日 | 全天] for 1 record, compact [12日 | 全] [22日 | 下] for multiple
+    // Borderless Swiss-Editorial Date Marks: ▎22日 全天 (1 item) -> ▎12日 全  ▎22日 下 (2 items) -> ▎3上  ▎9下  ▎15上  ▎21下 (3-4+ items)
     const PERIOD_CHAR = { AM: '上', PM: '下', FULL: '全' };
 
-    function buildCardRow2LeftHtml(emp, effectivePeriod, isStaged, previewDays, effQuota) {
+    function buildCardRow2Html(emp, effectivePeriod, previewDays, effQuota, isOver) {
       const empStat = cachedPatrolMonthStats.byEmp[emp.id];
       const rawItems = (empStat && empStat.items) || [];
       const otItems = (empStat && empStat.otItems) || [];
@@ -4821,47 +4800,37 @@
       }
 
       const carry = roundHalf(emp.carryOver || 0);
+      const barsHtml = `<div class="quota-bars">${buildQuotaBarsHtml(previewDays, isOver)}</div>`;
+
       if (!tokens.length) {
-        return `<span class="cd-rem" style="margin-left:0;">满勤 · 余2天${carry > 0 ? ' · 存' + fmtCnDays(carry) : ''}</span>`;
+        const leftEmpty = `<span class="cd-rem">满勤${carry > 0 ? ' · 存' + fmtCnDays(carry) : ''}</span>`;
+        const rightEmpty = `<span class="cd-rem">余${fmtCnDays(quota)}</span>${barsHtml}`;
+        return `<div class="card-dates-line">${leftEmpty}</div><div class="quota-right">${rightEmpty}</div>`;
       }
 
       tokens.sort((a, b) => a.date.localeCompare(b.date));
-      const isOver = previewDays > quota;
       const count = tokens.length;
+      const isDense = count >= 3;
+      const showDayUnit = count <= 2 && !(count === 2 && isOver);
 
-      let shown = tokens;
-      let moreCnt = 0;
-      if (count > 3) {
-        shown = tokens.slice(0, 2);
-        moreCnt = count - 2;
-      } else if (count === 3 && isOver) {
-        shown = tokens.slice(0, 2);
-        moreCnt = 1;
-      }
-
-      const compact = count >= 2;
-      const showDayUnit = (count === 1) || (count === 2 && !isOver);
-
-      const chipHtml = shown.map((m) => {
+      const entriesHtml = tokens.map((m) => {
         const kindTxt = count === 1 ? m.fullLbl : m.shortLbl;
-        const dayHtml = showDayUnit ? `${m.day}<small>日</small>` : `${m.day}`;
-        return `<span class="cd-chip ${m.cls}${compact ? ' compact' : ''}${m.isCur ? ' is-cur' : ''}"><span class="cd-day">${dayHtml}</span><span class="cd-kind">${kindTxt}</span></span>`;
+        const numHtml = showDayUnit ? `${m.day}<small>日</small>` : `${m.day}`;
+        return `<span class="cd-entry ${m.cls}${m.isCur ? ' is-cur' : ''}"><span class="cd-bar"></span><span class="cd-num">${numHtml}</span><span class="cd-lbl">${kindTxt}</span></span>`;
       }).join('');
 
-      const moreHtml = moreCnt > 0 ? `<span class="cd-more">+${moreCnt}</span>` : '';
-
-      let tail = '';
+      let remHtml = '';
       if (isOver) {
-        tail = `<span class="cd-rem over">超${fmtCnDays(previewDays - quota)}</span>`;
-      } else if (count === 1) {
+        remHtml = `<span class="cd-rem over">超${fmtCnDays(previewDays - quota)}</span>`;
+      } else if (count <= 2) {
         if (previewDays === quota) {
-          tail = `<span class="cd-rem">${quota > MONTHLY_QUOTA ? '满' + fmtCnDays(quota) : '满两天'}</span>`;
+          remHtml = `<span class="cd-rem">${quota > MONTHLY_QUOTA ? '满' + fmtCnDays(quota) : '满两天'}</span>`;
         } else {
-          tail = `<span class="cd-rem">余${fmtCnDays(roundHalf(quota - previewDays))}</span>`;
+          remHtml = `<span class="cd-rem">余${fmtCnDays(roundHalf(quota - previewDays))}</span>`;
         }
       }
 
-      return `${chipHtml}${moreHtml}${tail}`;
+      return `<div class="card-dates-line${isDense ? ' dense' : ''}">${entriesHtml}</div><div class="quota-right">${remHtml}${barsHtml}</div>`;
     }
 
     function buildCardStatusHtml(effectivePeriod, empId) {
@@ -5503,10 +5472,7 @@
             </div>
             <span class="emp-tag-slot">${buildCardStatusHtml(d.effective, d.emp.id)}</span>
           </div>
-          <div class="quota-row">
-            <div class="card-dates-line">${buildCardRow2LeftHtml(d.emp, d.effective, d.isStaged, d.previewDays, d.effQuota)}</div>
-            <div class="quota-bars">${buildQuotaBarsHtml(d.previewDays, d.isOver)}</div>
-          </div>
+          <div class="quota-row">${buildCardRow2Html(d.emp, d.effective, d.previewDays, d.effQuota, d.isOver)}</div>
           ${ctrlHtml}
         </div>`;
     }
@@ -5553,11 +5519,8 @@
       const tagSlot = card.querySelector('.emp-tag-slot');
       if (tagSlot) tagSlot.innerHTML = buildCardStatusHtml(effective, empId);
 
-      const datesSlot = card.querySelector('.card-dates-line');
-      if (datesSlot) datesSlot.innerHTML = buildCardRow2LeftHtml(emp, effective, isStaged, previewDays, effQuota);
-
-      const qBars = card.querySelector('.quota-bars');
-      if (qBars) qBars.innerHTML = buildQuotaBarsHtml(previewDays, isOver);
+      const qRow = card.querySelector('.quota-row');
+      if (qRow) qRow.innerHTML = buildCardRow2Html(emp, effective, previewDays, effQuota, isOver);
 
       card.querySelectorAll('.ic-btn').forEach((btn) => {
         const p = btn.dataset.period;
