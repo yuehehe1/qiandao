@@ -2280,42 +2280,82 @@
       #printSheet .p-sig-box { border-top: 1px solid #222; padding-top: 8px; }
     }
 
-    /* Executive Architectural Walk-Around Patrol View (Generous, Clean, Zero Clutter) */
+    /* Executive Architectural Walk-Around Patrol View (Balanced Ring Hero + Spotless Cards) */
     .walk-hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-    .walk-hero-main {
-      padding: 13px 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .walk-hero-eyebrow {
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-3);
+      justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
+      transition: border-color 0.16s, background-color 0.16s;
     }
-    .walk-hero-duty {
-      color: var(--pm);
-      font-weight: 600;
+    .walk-hero.leave-mode {
+      border-color: rgba(188, 67, 50, 0.36);
+      background: linear-gradient(90deg, rgba(188, 67, 50, 0.05), var(--surface) 52%);
+    }
+    .walk-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .walk-ring-box {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .walk-ring-svg {
+      width: 44px;
+      height: 44px;
+      transform: rotate(-90deg);
+      display: block;
+    }
+    .walk-ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 3.2;
+    }
+    .walk-ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.25s var(--ease-out), stroke 0.2s;
+    }
+    .walk-ring-fg.done { stroke: var(--ok); }
+    .walk-ring-pct {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+    .walk-ring-pct.done { color: var(--ok); }
+
+    .walk-hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
     .walk-hero-stat {
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
     .walk-hero-num {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 750;
       color: var(--text);
       line-height: 1.05;
@@ -2324,59 +2364,37 @@
     }
     .walk-hero-num.done { color: var(--ok); }
     .walk-hero-den {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-3);
       font-variant-numeric: tabular-nums;
     }
     .walk-hero-rem {
-      margin-left: 4px;
-      font-size: 12.5px;
+      margin-left: 3px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--accent);
     }
     .walk-hero-rem.done { color: var(--ok); }
-
-    .walk-prog-track {
-      height: 3px;
-      width: 100%;
-      background: var(--border);
-      overflow: hidden;
-    }
-    .walk-prog-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.24s var(--ease-out), background-color 0.2s;
-    }
-    .walk-prog-fill.done { background: var(--ok); }
-
-    .walk-hero-bar {
+    .walk-hero-eyebrow {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 16px;
-      background: var(--surface-2);
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-3);
       flex-wrap: wrap;
     }
-    .walk-hero-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-3);
+    .walk-hero-duty {
+      color: var(--pm);
+      font-weight: 600;
     }
-    .walk-hero-meta span.click {
-      cursor: pointer;
-      transition: color 0.12s;
-    }
-    .walk-hero-meta span.click:hover { color: var(--text); }
-    .walk-hero-meta strong { color: var(--text-2); font-weight: 650; }
+
     .walk-hero-acts {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
     .walk-text-btn {
       border: none;
@@ -2384,13 +2402,18 @@
       color: var(--text-3);
       font-size: 12.5px;
       font-weight: 500;
-      padding: 4px 2px;
+      padding: 4px 4px;
       cursor: pointer;
       transition: color 0.12s;
     }
     .walk-text-btn:hover { color: var(--text); }
+    .walk-leave-mode-btn.active {
+      background: var(--full);
+      border-color: var(--full);
+      color: #FFF;
+    }
 
-    /* Minimalist Underline Filter Tabs (Zero Boxy Borders) */
+    /* Minimalist Underline Filter Tabs */
     .walk-tabs {
       display: flex;
       align-items: center;
@@ -2410,7 +2433,7 @@
       color: var(--text-3);
       font-size: 13px;
       font-weight: 500;
-      padding: 7px 1px 9px;
+      padding: 6px 1px 8px;
       display: inline-flex;
       align-items: baseline;
       gap: 4px;
@@ -2440,7 +2463,7 @@
       opacity: 0.72;
     }
 
-    /* Airy Borderless Department Filter Strip */
+    /* Airy Borderless Department Strip */
     .walk-cats {
       display: flex;
       align-items: center;
@@ -2448,7 +2471,7 @@
       overflow-x: auto;
       overflow-y: hidden;
       flex-wrap: nowrap;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-x;
@@ -2479,11 +2502,11 @@
     [data-theme="dark"] .walk-cat-btn.active { background: var(--accent); color: #121418; }
     .walk-cat-btn span { font-family: var(--font-mono); font-size: 11px; opacity: 0.68; }
 
-    /* Spacious Room Groups & Cards */
+    /* Spacious Room Groups & Spotless Check-in Cards */
     .walk-groups {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
     .walk-sec-head {
       display: flex;
@@ -2523,7 +2546,7 @@
 
     .walk-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(204px, 1fr));
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
@@ -2554,10 +2577,17 @@
       border-color: rgba(29, 110, 82, 0.34);
       background: linear-gradient(135deg, var(--surface) 0%, var(--ok-soft) 100%);
     }
+    .walk-card.is-leave-pick {
+      border-color: rgba(188, 67, 50, 0.30);
+    }
+    .walk-card.is-leave-pick:hover {
+      border-color: var(--full);
+      background: rgba(188, 67, 50, 0.04);
+    }
     .walk-card.is-leave {
       background: var(--surface-2);
       border-color: var(--border);
-      opacity: 0.8;
+      opacity: 0.82;
     }
     .walk-card.is-off {
       background: var(--surface-2);
@@ -2570,7 +2600,6 @@
     }
 
     .walk-av-wrap {
-      position: relative;
       width: 38px;
       height: 38px;
       flex-shrink: 0;
@@ -2590,24 +2619,6 @@
       overflow: hidden;
     }
     .walk-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .walk-av-badge {
-      position: absolute;
-      right: -3px;
-      bottom: -3px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--ok);
-      color: #FFF;
-      border: 2px solid var(--surface);
-      font-size: 10px;
-      font-weight: 700;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-    }
-    .walk-card.is-seen .walk-av-badge { display: flex; }
 
     .walk-info {
       flex: 1;
@@ -2642,32 +2653,35 @@
     .walk-sub.s-lv-PM { color: var(--pm); font-weight: 600; }
     .walk-sub.s-lv-FULL { color: var(--full); font-weight: 600; }
 
-    .walk-side-act {
+    /* Minimalist Hairline Status Indicator (ZERO repeated text buttons!) */
+    .walk-ind {
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
-      border: none;
-      border-left: 1px solid var(--border);
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
       background: transparent;
-      color: var(--text-3);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 6px 2px 6px 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.12s;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.1s;
     }
-    .walk-side-act:hover { color: var(--full); }
-    .walk-done-mark {
-      flex-shrink: 0;
-      color: var(--ok);
-      font-size: 15px;
-      font-weight: 700;
-      padding-left: 4px;
+    .walk-ind svg { width: 12px; height: 12px; stroke-width: 2.6; }
+    .walk-card:hover .walk-ind { border-color: var(--text-3); }
+    .walk-card.is-seen .walk-ind {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFF;
     }
-    .walk-revoke-hint {
-      flex-shrink: 0;
-      font-size: 11.5px;
-      color: var(--text-3);
-      padding-left: 4px;
+    .walk-ind.ind-leave {
+      border-color: rgba(188, 67, 50, 0.55);
+      background: var(--full-soft);
+      color: var(--full);
+    }
+    .walk-ind.ind-muted {
+      border-style: dashed;
+      border-color: var(--border);
     }
 
     /* ===== iPhone Duo Precision Responsive Matrix (Inner / Outer / Split Screen) ===== */
@@ -2703,7 +2717,7 @@
       .mobile-nav { display: block; }
       .topbar { padding: 8px 10px; gap: 6px; }
       html.is-standalone .topbar { padding-right: 70px; }
-      html.is-standalone .sr-head, html.is-standalone .walk-hero-main { padding-right: 78px; }
+      html.is-standalone .sr-head, html.is-standalone .walk-hero { padding-right: 76px; }
       .sr-head { padding: 7px 10px; }
       .sr-count { font-size: 16.5px; }
       .sr-hero {
@@ -2719,14 +2733,15 @@
       .content { padding: 9px 10px 16px; }
       .content.has-commit { padding-bottom: 108px; }
       .staff-grid, .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-      .walk-hero-main { padding: 12px 13px 11px; }
-      .walk-hero-num { font-size: 25px; }
-      .walk-hero-bar { padding: 8px 13px; }
+      .walk-hero { padding: 11px 12px; gap: 10px; }
+      .walk-ring-box, .walk-ring-svg { width: 38px; height: 38px; }
+      .walk-hero-num { font-size: 20px; }
+      .walk-hero-acts { width: 100%; justify-content: flex-end; padding-top: 8px; border-top: 1px solid var(--border); }
       .walk-card { padding: 9px 10px; gap: 9px; }
       .walk-av-wrap { width: 34px; height: 34px; }
       .walk-av { font-size: 13px; }
       .walk-name { font-size: 14.5px; }
-      .walk-side-act { padding: 5px 0 5px 8px; font-size: 11.5px; }
+      .walk-ind { width: 20px; height: 20px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .charts-grid, .settings-grid, .form-grid { grid-template-columns: 1fr; }
       .commit-bar {
@@ -2767,7 +2782,7 @@
     /* 5. Ultra-Narrow Split (<= 300pt): 1-col crisp cards */
     @media (max-width: 300px) {
       .sr-hero, .staff-grid, .walk-grid { grid-template-columns: 1fr; }
-      html.is-standalone .topbar, html.is-standalone .sr-head, html.is-standalone .walk-hero-main { padding-right: 12px; }
+      html.is-standalone .topbar, html.is-standalone .sr-head, html.is-standalone .walk-hero { padding-right: 12px; }
     }
   </style>
 </head>
@@ -2832,7 +2847,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.26</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.27</button>
         </div>
       </aside>
 
@@ -2843,7 +2858,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.26</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.27</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -2937,16 +2952,13 @@
           </header>
 
           <div class="content scroll-y">
-            <!-- Executive Progress Hero Card -->
+            <!-- Balanced Single-Row Ring Progress Hero -->
             <div class="walk-hero" id="walkSummaryCard">
-              <div class="walk-hero-main" id="walkHeroMain"></div>
-              <div class="walk-prog-track"><div class="walk-prog-fill" id="walkProgFill"></div></div>
-              <div class="walk-hero-bar">
-                <div class="walk-hero-meta" id="walkSumFoot"></div>
-                <div class="walk-hero-acts">
-                  <button type="button" class="walk-text-btn" id="walkResetBtn">重设</button>
-                  <button type="button" class="btn btn-sm btn-primary" id="walkStampBtn">完成签章</button>
-                </div>
+              <div class="walk-hero-left" id="walkHeroLeft"></div>
+              <div class="walk-hero-acts">
+                <button type="button" class="btn btn-sm walk-leave-mode-btn" id="walkLeaveModeBtn" title="切换到未见人员，点击卡片快捷登记休假">未见记休</button>
+                <button type="button" class="walk-text-btn" id="walkResetBtn">重设</button>
+                <button type="button" class="btn btn-sm btn-primary" id="walkStampBtn">完成签章</button>
               </div>
             </div>
 
@@ -2962,7 +2974,7 @@
             <!-- Airy Borderless Department Strip -->
             <div class="walk-cats" id="walkCatStrip"></div>
 
-            <!-- Spacious Walk-Around Cards -->
+            <!-- Spotless Walk-Around Cards -->
             <div id="walkGrid"></div>
           </div>
         </section>
@@ -3098,7 +3110,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.26 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.27 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3414,7 +3426,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.26';
+    const APP_VERSION = 'v3.27';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -3980,6 +3992,7 @@
     let walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= 870 ? 'PM' : 'AM';
     let walkFilter = 'expected'; // 'expected' | 'unseen' | 'seen' | 'leave' | 'off'
     let walkCategory = '';
+    let walkLeaveMode = false;
     let patrolSearch = '';
     let patrolLetter = '';
     let searchPanelOpen = false;
@@ -5317,8 +5330,10 @@
 
     function renderWalkCardHtml(x) {
       const avInner = x.emp.avatar ? `<img src="${x.emp.avatar}" alt="" />` : esc(getAvatarChar(x.emp));
+      const inLeavePick = walkLeaveMode && x.bucket === 'expected' && !x.isSeen;
       const clsList = ['walk-card'];
       if (x.isSeen) clsList.push('is-seen');
+      if (inLeavePick) clsList.push('is-leave-pick');
       if (x.bucket === 'leave') clsList.push('is-leave');
       else if (x.bucket === 'off') clsList.push('is-off');
 
@@ -5328,11 +5343,14 @@
         subText = `已到 ${x.seenTime}`;
         subCls = 's-seen';
       } else if (x.bucket === 'leave') {
-        subText = PERIOD_LABEL[x.lvPeriod];
+        subText = `${PERIOD_LABEL[x.lvPeriod]} · 点此销假`;
         subCls = `s-lv-${x.lvPeriod}`;
       } else if (x.bucket === 'off') {
         const sh = getShiftPreset(x.emp);
         subText = sh && sh.id === 'S_0500' ? '14:30 下班' : '14:00 下班';
+      } else if (inLeavePick) {
+        subText = '点此登记休假';
+        subCls = 's-lv-FULL';
       } else if (x.isDuty && walkRound === 'PM') {
         subText = '今晚值班';
         subCls = 's-duty';
@@ -5351,26 +5369,27 @@
         subText = sh ? sh.label : (getEmpCategory(x.emp) || '在班');
       }
 
-      let rightSlot = '';
+      let indHtml = '';
       if (x.isSeen) {
-        rightSlot = `<span class="walk-done-mark" aria-hidden="true">✓</span>`;
+        indHtml = `<span class="walk-ind" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>`;
+      } else if (inLeavePick) {
+        indHtml = `<span class="walk-ind ind-leave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 12h12"/></svg></span>`;
       } else if (x.bucket === 'expected') {
-        rightSlot = `<button type="button" class="walk-side-act" data-walk-leave="${x.emp.id}" title="未见到，直接记休假">记休</button>`;
-      } else if (x.bucket === 'leave') {
-        rightSlot = `<span class="walk-revoke-hint">销假</span>`;
+        indHtml = `<span class="walk-ind" aria-hidden="true"></span>`;
+      } else {
+        indHtml = `<span class="walk-ind ind-muted" aria-hidden="true"></span>`;
       }
 
       return `
         <div class="${clsList.join(' ')}" data-walk-emp="${x.emp.id}">
-          <div class="walk-av-wrap" data-open-drawer="${x.emp.id}" title="点头像看个人档案">
+          <div class="walk-av-wrap" data-open-drawer="${x.emp.id}" title="点头像查看个人档案">
             <span class="walk-av">${avInner}</span>
-            <span class="walk-av-badge">✓</span>
           </div>
           <div class="walk-info">
             <div class="walk-name">${esc(x.emp.name)}</div>
             <div class="walk-sub ${subCls}">${esc(subText)}</div>
           </div>
-          ${rightSlot}
+          ${indHtml}
         </div>`;
     }
 
@@ -5386,28 +5405,45 @@
       const pct = expTotal > 0 ? Math.min(100, Math.round((seenCnt / expTotal) * 100)) : 0;
       const isAllDone = expTotal > 0 && remCnt === 0;
 
+      if (walkLeaveMode && remCnt === 0) walkLeaveMode = false;
+
+      const cardEl = $('#walkSummaryCard');
+      cardEl.classList.toggle('leave-mode', walkLeaveMode);
+
+      const lvBtn = $('#walkLeaveModeBtn');
+      lvBtn.classList.toggle('active', walkLeaveMode);
+      lvBtn.textContent = walkLeaveMode ? '完成记休' : '未见记休';
+      lvBtn.style.display = (remCnt > 0 || walkLeaveMode) ? '' : 'none';
+
+      const r = 18;
+      const circ = 2 * Math.PI * r;
+      const dashOff = circ * (1 - pct / 100);
       const dutyCaption = (walkRound === 'PM' && snap.dutyInfo && snap.dutyInfo.emp)
         ? `<span class="walk-hero-duty">· 晚值班 ${esc(snap.dutyInfo.emp.name)}</span>`
         : '';
+      const modeCaption = walkLeaveMode
+        ? `<span style="color:var(--full);font-weight:600;">· 点下方卡片登记休假</span>`
+        : dutyCaption;
 
-      $('#walkHeroMain').innerHTML = `
-        <div class="walk-hero-eyebrow">
-          <span>${roundLabel}</span>
-          ${dutyCaption}
+      $('#walkHeroLeft').innerHTML = `
+        <div class="walk-ring-box">
+          <svg class="walk-ring-svg" viewBox="0 0 44 44">
+            <circle class="walk-ring-bg" cx="22" cy="22" r="${r}"/>
+            <circle class="walk-ring-fg ${isAllDone ? 'done' : ''}" cx="22" cy="22" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOff.toFixed(1)}"/>
+          </svg>
+          <span class="walk-ring-pct ${isAllDone ? 'done' : ''}">${pct}%</span>
         </div>
-        <div class="walk-hero-stat">
-          <span class="walk-hero-num ${isAllDone ? 'done' : ''}">${seenCnt}</span>
-          <span class="walk-hero-den">/ ${expTotal} 人应到</span>
-          <span class="walk-hero-rem ${isAllDone ? 'done' : ''}">${isAllDone ? '· 全员到齐' : `· 未见 ${remCnt} 人`}</span>
+        <div class="walk-hero-info">
+          <div class="walk-hero-stat">
+            <span class="walk-hero-num ${isAllDone ? 'done' : ''}">${seenCnt}</span>
+            <span class="walk-hero-den">/ ${expTotal} 应到</span>
+            <span class="walk-hero-rem ${isAllDone ? 'done' : ''}">${isAllDone ? '· 全员到齐' : `· 未见 ${remCnt}人`}</span>
+          </div>
+          <div class="walk-hero-eyebrow">
+            <span>${roundLabel}</span>
+            ${modeCaption}
+          </div>
         </div>`;
-
-      const fillEl = $('#walkProgFill');
-      fillEl.style.width = `${pct}%`;
-      fillEl.classList.toggle('done', isAllDone);
-
-      $('#walkSumFoot').innerHTML = `
-        <span class="click" data-walk-jump="leave">请假 <strong>${snap.leaveItems.length}</strong></span>
-        ${snap.offItems.length ? `<span class="click" data-walk-jump="off">无班 <strong>${snap.offItems.length}</strong></span>` : ''}`;
 
       $('#cntWalkExpected').textContent = expTotal;
       $('#cntWalkUnseen').textContent = remCnt;
@@ -5469,7 +5505,7 @@
         container.innerHTML = groups.map((g) => {
           const gSeen = g.items.filter((x) => x.isSeen).length;
           const gTotal = g.items.length;
-          const hasUnseenExp = (walkFilter === 'expected' || walkFilter === 'unseen') && g.items.some((x) => x.bucket === 'expected' && !x.isSeen);
+          const hasUnseenExp = !walkLeaveMode && (walkFilter === 'expected' || walkFilter === 'unseen') && g.items.some((x) => x.bucket === 'expected' && !x.isSeen);
           const roomDone = walkFilter === 'expected' && gSeen === gTotal;
           const fracText = walkFilter === 'expected' ? `${gSeen} / ${gTotal}` : `${gTotal}人`;
           const rightAction = hasUnseenExp
@@ -7569,27 +7605,29 @@
         const btn = e.target.closest('[data-walk-round]');
         if (!btn) return;
         walkRound = btn.dataset.walkRound;
+        walkLeaveMode = false;
         renderWalk();
       });
-      $('#walkPrevDayBtn').addEventListener('click', () => { changePatrolDate(addDays(patrolDate, -1)); });
-      $('#walkNextDayBtn').addEventListener('click', () => { changePatrolDate(addDays(patrolDate, 1)); });
+      $('#walkPrevDayBtn').addEventListener('click', () => { walkLeaveMode = false; changePatrolDate(addDays(patrolDate, -1)); });
+      $('#walkNextDayBtn').addEventListener('click', () => { walkLeaveMode = false; changePatrolDate(addDays(patrolDate, 1)); });
       $('#walkTodayBtn').addEventListener('click', () => {
+        walkLeaveMode = false;
         walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= 870 ? 'PM' : 'AM';
         changePatrolDate(todayStr());
       });
-      $('#walkDateInput').addEventListener('change', (e) => { if (e.target.value) changePatrolDate(e.target.value); });
+      $('#walkDateInput').addEventListener('change', (e) => { if (e.target.value) { walkLeaveMode = false; changePatrolDate(e.target.value); } });
+
+      $('#walkLeaveModeBtn').addEventListener('click', () => {
+        walkLeaveMode = !walkLeaveMode;
+        if (walkLeaveMode) walkFilter = 'unseen';
+        renderWalk();
+      });
 
       $('#walkFilterGroup').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-walk-filter]');
         if (!btn) return;
         walkFilter = btn.dataset.walkFilter;
-        renderWalk();
-      });
-
-      $('#walkSummaryCard').addEventListener('click', (e) => {
-        const jmp = e.target.closest('[data-walk-jump]');
-        if (!jmp) return;
-        walkFilter = jmp.dataset.walkJump;
+        if (walkFilter !== 'unseen' && walkFilter !== 'expected') walkLeaveMode = false;
         renderWalk();
       });
 
@@ -7608,15 +7646,15 @@
           markWalkRoomAllSeen(roomAll.dataset.walkRoomAll);
           return;
         }
-        const lvBtn = e.target.closest('[data-walk-leave]');
-        if (lvBtn) {
-          e.stopPropagation();
-          openQuickActionModal('WALK_LEAVE', lvBtn.dataset.walkLeave);
-          return;
-        }
         if (e.target.closest('[data-open-drawer]')) return;
         const card = e.target.closest('[data-walk-emp]');
-        if (card) toggleWalkCheck(card.dataset.walkEmp);
+        if (!card) return;
+        const empId = card.dataset.walkEmp;
+        if (walkLeaveMode && card.classList.contains('is-leave-pick')) {
+          openQuickActionModal('WALK_LEAVE', empId);
+          return;
+        }
+        toggleWalkCheck(empId);
       });
 
       $('#walkStampBtn').addEventListener('click', () => {
@@ -7638,12 +7676,13 @@
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
         if (!confirm(`确认清空 ${patrolDate}「${rName}」的已见签到记录？`)) return;
         db.walkChecks[patrolDate][walkRound] = {};
+        walkLeaveMode = false;
         saveDB(true);
         renderWalk();
         toast(`已重设${rName}签到`);
       });
 
-            $('#prevDayBtn').addEventListener('click', () => changePatrolDate(addDays(patrolDate, -1)));
+      $('#prevDayBtn').addEventListener('click', () => changePatrolDate(addDays(patrolDate, -1)));
       $('#nextDayBtn').addEventListener('click', () => changePatrolDate(addDays(patrolDate, 1)));
       $('#todayBtn').addEventListener('click', () => changePatrolDate(todayStr()));
       $('#patrolDateInput').addEventListener('change', (e) => { if (e.target.value) changePatrolDate(e.target.value); });
