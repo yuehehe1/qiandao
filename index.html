@@ -2665,127 +2665,239 @@
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
-      box-shadow: 0 1px 2px rgba(17, 20, 26, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      transition: border-color 0.18s var(--ease-out), background 0.18s var(--ease-out), transform 0.11s var(--ease-out), box-shadow 0.22s var(--ease-out), opacity 0.18s;
+      box-shadow: 0 1px 2px rgba(17, 20, 26, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      transition: border-color 0.2s var(--ease-out), background 0.22s var(--ease-out), transform 0.12s var(--ease-out), box-shadow 0.24s var(--ease-out), opacity 0.18s;
     }
     [data-theme="dark"] .walk-card {
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
     .walk-card:hover {
-      border-color: var(--accent-border);
+      border-color: rgba(29, 158, 114, 0.36);
       box-shadow: 0 4px 14px rgba(17, 20, 26, 0.06);
     }
-    .walk-card:active { transform: scale(0.968); }
+    .walk-card:active { transform: scale(0.962); }
 
-    /* Luxury Obsidian & Champagne-Gold Illuminated Check-In Card */
+    /* Luminous Aurora-Jade & Warm Champagne-Pearl Illuminated Card (Light, Airy & Radiant) */
     .walk-card.is-seen {
       background:
-        radial-gradient(115% 150% at 96% -10%, rgba(229, 193, 123, 0.26) 0%, rgba(212, 175, 106, 0.05) 45%, transparent 72%),
-        linear-gradient(145deg, #21252F 0%, #14171E 56%, #111319 100%);
-      border-color: rgba(212, 175, 106, 0.56);
+        radial-gradient(125% 155% at 96% -18%, rgba(242, 206, 128, 0.34) 0%, rgba(242, 206, 128, 0.06) 44%, transparent 66%),
+        radial-gradient(115% 145% at 4% 112%, rgba(45, 196, 142, 0.22) 0%, rgba(45, 196, 142, 0.04) 48%, transparent 72%),
+        linear-gradient(135deg, #F4FDF9 0%, #E7F9F0 52%, #FDF7E7 100%);
+      border-color: rgba(26, 154, 110, 0.44);
       box-shadow:
-        0 8px 20px -6px rgba(17, 20, 26, 0.34),
-        0 2px 6px rgba(158, 120, 52, 0.15),
-        inset 0 1px 0 rgba(246, 226, 178, 0.28);
+        0 7px 18px -5px rgba(20, 148, 104, 0.18),
+        0 2px 6px rgba(212, 175, 106, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
     .walk-card.is-seen::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 9px;
-      bottom: 9px;
-      width: 2.5px;
-      border-radius: 0 2px 2px 0;
-      background: linear-gradient(180deg, #F6E2B2 0%, #D4AF6A 58%, rgba(212, 175, 106, 0.22) 100%);
-      box-shadow: 0 0 8px rgba(212, 175, 106, 0.55);
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #34D399 0%, #10B981 55%, #D4AF6A 100%);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
     }
     .walk-card.is-seen:hover {
-      border-color: rgba(229, 193, 123, 0.78);
+      border-color: rgba(20, 148, 104, 0.64);
       box-shadow:
-        0 10px 24px -6px rgba(17, 20, 26, 0.40),
-        0 0 14px rgba(212, 175, 106, 0.18),
-        inset 0 1px 0 rgba(250, 234, 194, 0.36);
+        0 10px 24px -5px rgba(20, 148, 104, 0.24),
+        0 2px 8px rgba(212, 175, 106, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     }
     [data-theme="dark"] .walk-card.is-seen {
       background:
-        radial-gradient(115% 150% at 96% -10%, rgba(235, 201, 134, 0.28) 0%, rgba(212, 175, 106, 0.07) 48%, transparent 74%),
-        linear-gradient(145deg, #2B251B 0%, #191B22 62%, #13151B 100%);
-      border-color: rgba(229, 193, 123, 0.68);
+        radial-gradient(125% 155% at 96% -18%, rgba(229, 193, 123, 0.24) 0%, transparent 62%),
+        radial-gradient(115% 145% at 4% 112%, rgba(52, 211, 153, 0.24) 0%, transparent 68%),
+        linear-gradient(135deg, rgba(25, 62, 52, 0.94) 0%, rgba(20, 40, 38, 0.96) 58%, rgba(44, 38, 26, 0.94) 100%);
+      border-color: rgba(62, 201, 150, 0.56);
       box-shadow:
-        0 8px 22px -5px rgba(0, 0, 0, 0.55),
-        0 0 14px rgba(212, 175, 106, 0.16),
-        inset 0 1px 0 rgba(246, 226, 178, 0.30);
+        0 8px 22px -5px rgba(0, 0, 0, 0.45),
+        0 0 16px rgba(52, 211, 153, 0.16),
+        inset 0 1px 0 rgba(167, 243, 208, 0.22);
     }
     .walk-card.is-seen .walk-av {
-      border-color: rgba(229, 193, 123, 0.72);
-      background: rgba(212, 175, 106, 0.16);
-      color: #F6E2B2;
-      box-shadow: 0 0 10px rgba(212, 175, 106, 0.26);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.20), 0 4px 10px rgba(16, 158, 112, 0.16);
     }
-    .walk-card.is-seen .walk-name { color: #FAF7F0; }
+    [data-theme="dark"] .walk-card.is-seen .walk-av {
+      border-color: rgba(110, 231, 183, 0.65);
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22), 0 0 12px rgba(52, 211, 153, 0.24);
+    }
+    .walk-card.is-seen .walk-name { color: #0F3B2D; }
+    [data-theme="dark"] .walk-card.is-seen .walk-name { color: #EFFBF6; }
     .walk-card.is-seen .walk-sub.s-seen {
-      color: #E7C885;
-      font-weight: 500;
+      color: #137856;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
+    [data-theme="dark"] .walk-card.is-seen .walk-sub.s-seen { color: #6EE7B7; }
+
+    /* Living Breathing Jade Star-Dot */
     .walk-lit-dot {
-      width: 5px;
-      height: 5px;
+      position: relative;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #F4DC9F;
-      box-shadow: 0 0 6px #E5C17B;
+      background: #10B981;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.65);
+    }
+    .walk-lit-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      animation: walkDotPulse 2.4s ease-out infinite;
+    }
+    @keyframes walkDotPulse {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
 
-    /* Specular Metallic Light Sweep + Golden Halo Bloom on Tap */
+    /* Borderless Self-Drawing Checkmark (Appears ONLY on Checked-In Cards — ZERO Empty Circles!) */
+    .walk-chk-fx {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #138A63;
+      filter: drop-shadow(0 1px 4px rgba(16, 185, 129, 0.30));
+    }
+    [data-theme="dark"] .walk-chk-fx { color: #6EE7B7; }
+    .walk-chk-fx svg { width: 17px; height: 17px; }
+    .walk-chk-fx path {
+      stroke-dasharray: 26;
+      stroke-dashoffset: 0;
+    }
+    .walk-card.just-lit .walk-chk-fx path {
+      stroke-dashoffset: 26;
+      animation: walkCheckDraw 0.42s var(--ease-out) calc(var(--lit-delay, 0ms) + 80ms) forwards;
+    }
+    @keyframes walkCheckDraw {
+      0% { stroke-dashoffset: 26; opacity: 0.4; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    /* Tactile Spring Lift + Prismatic Aurora Light-Sweep */
     .walk-card.just-lit {
-      animation: walkLuxLit 0.46s var(--ease-out) var(--lit-delay, 0ms) both;
+      animation: walkAuraPop 0.52s var(--ease-out) var(--lit-delay, 0ms) both;
     }
     .walk-card.just-lit::after {
       content: '';
       position: absolute;
-      top: -20%;
-      bottom: -20%;
-      left: -65%;
-      width: 56%;
+      top: -25%;
+      bottom: -25%;
+      left: -72%;
+      width: 64%;
       pointer-events: none;
       background: linear-gradient(
-        105deg,
+        106deg,
         transparent 0%,
-        rgba(246, 226, 178, 0.08) 28%,
-        rgba(255, 244, 214, 0.44) 50%,
-        rgba(212, 175, 106, 0.12) 70%,
+        rgba(52, 211, 153, 0.14) 24%,
+        rgba(255, 255, 255, 0.78) 48%,
+        rgba(242, 206, 128, 0.36) 66%,
         transparent 100%
       );
-      transform: skewX(-22deg);
-      animation: walkSheenSweep 0.62s var(--ease-out) var(--lit-delay, 0ms) both;
+      transform: skewX(-24deg);
+      animation: walkAuroraSweep 0.68s var(--ease-out) var(--lit-delay, 0ms) both;
     }
-    @keyframes walkLuxLit {
+    [data-theme="dark"] .walk-card.just-lit::after {
+      background: linear-gradient(
+        106deg,
+        transparent 0%,
+        rgba(52, 211, 153, 0.18) 26%,
+        rgba(255, 255, 255, 0.38) 50%,
+        rgba(242, 206, 128, 0.24) 68%,
+        transparent 100%
+      );
+    }
+    @keyframes walkAuraPop {
       0% {
-        transform: scale(0.955);
-        box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.58), inset 0 1px 0 rgba(255, 244, 214, 0.55);
+        transform: scale(0.945) translateY(1px);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.48), 0 0 0 0 rgba(212, 175, 106, 0.32);
       }
-      42% {
-        transform: scale(1.018);
+      44% {
+        transform: scale(1.024) translateY(-2px);
         box-shadow:
-          0 10px 26px -4px rgba(17, 20, 26, 0.36),
-          0 0 0 4px rgba(212, 175, 106, 0.24),
-          inset 0 1px 0 rgba(255, 244, 214, 0.48);
+          0 12px 26px -4px rgba(16, 163, 117, 0.28),
+          0 0 0 5px rgba(52, 211, 153, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 1);
+      }
+      76% {
+        transform: scale(0.996) translateY(0);
       }
       100% {
-        transform: scale(1);
+        transform: scale(1) translateY(0);
         box-shadow:
-          0 8px 20px -6px rgba(17, 20, 26, 0.34),
-          0 2px 6px rgba(158, 120, 52, 0.15),
-          inset 0 1px 0 rgba(246, 226, 178, 0.28);
+          0 7px 18px -5px rgba(20, 148, 104, 0.18),
+          0 2px 6px rgba(212, 175, 106, 0.13),
+          inset 0 1px 0 rgba(255, 255, 255, 0.96);
       }
     }
-    @keyframes walkSheenSweep {
-      0% { left: -65%; opacity: 0; }
+    @keyframes walkAuroraSweep {
+      0% { left: -72%; opacity: 0; }
       18% { opacity: 1; }
-      100% { left: 145%; opacity: 0; }
+      100% { left: 150%; opacity: 0; }
+    }
+
+    /* Fingertip Radial Ripple Wave + Starlight Particle Burst Overlay (GPU 60fps) */
+    .walk-fx-ripple {
+      position: absolute;
+      left: var(--rx, 50%);
+      top: var(--ry, 50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(52, 211, 153, 0.34) 48%, rgba(229, 193, 123, 0.22) 78%, transparent 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      animation: walkRippleOut 0.56s var(--ease-out) forwards;
+    }
+    @keyframes walkRippleOut {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(13); opacity: 0; }
+    }
+
+    .walk-fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      overflow: hidden;
+    }
+    .walk-spark {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sz, 9px);
+      height: var(--sz, 9px);
+      pointer-events: none;
+      background: var(--col, #34D399);
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      filter: drop-shadow(0 0 4px var(--col, #34D399));
+      will-change: transform, opacity;
+      animation: walkSparkFly 0.64s var(--ease-out) var(--sp-delay, 0ms) forwards;
+    }
+    @keyframes walkSparkFly {
+      0% {
+        transform: translate(calc(var(--sx) - 50%), calc(var(--sy) - 50%)) scale(0.2) rotate(0deg);
+        opacity: 0;
+      }
+      18% { opacity: 1; }
+      100% {
+        transform: translate(calc(var(--sx) + var(--dx) - 50%), calc(var(--sy) + var(--dy) - 50%)) scale(0.1) rotate(var(--rot, 140deg));
+        opacity: 0;
+      }
     }
 
     .walk-card.is-leave-pick {
@@ -2822,17 +2934,13 @@
     .walk-card.is-locked:active { transform: none; }
     .walk-card.is-seen.is-locked {
       opacity: 0.86;
-      background:
-        radial-gradient(115% 150% at 96% -10%, rgba(212, 175, 106, 0.18) 0%, transparent 65%),
-        linear-gradient(145deg, #21252F 0%, #14171E 60%, #111319 100%);
-      border-color: rgba(212, 175, 106, 0.42);
+      background: linear-gradient(135deg, #F4FDF9 0%, #E7F9F0 52%, #FDF7E7 100%);
+      border-color: rgba(26, 154, 110, 0.34);
       box-shadow: none;
     }
     [data-theme="dark"] .walk-card.is-seen.is-locked {
-      background:
-        radial-gradient(115% 150% at 96% -10%, rgba(229, 193, 123, 0.18) 0%, transparent 65%),
-        linear-gradient(145deg, #262219 0%, #181A20 65%, #13151B 100%);
-      border-color: rgba(229, 193, 123, 0.46);
+      background: linear-gradient(135deg, rgba(25, 62, 52, 0.84) 0%, rgba(20, 40, 38, 0.88) 60%, rgba(44, 38, 26, 0.84) 100%);
+      border-color: rgba(62, 201, 150, 0.38);
     }
     .walk-card.is-seen.is-off {
       opacity: 0.90;
@@ -2857,7 +2965,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
     }
     .walk-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -2888,7 +2996,7 @@
       line-height: 1.25;
       transition: color 0.18s;
     }
-    .walk-sub.s-seen { color: #E7C885; font-weight: 500; font-family: var(--font-mono); }
+    .walk-sub.s-seen { color: #137856; font-weight: 600; font-family: var(--font-mono); }
     .walk-sub.s-duty { color: var(--pm); font-weight: 600; }
     .walk-sub.s-ot { color: var(--ok); font-weight: 600; }
     .walk-sub.s-swap { color: var(--swap); font-weight: 600; }
@@ -3066,7 +3174,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.32</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.33</button>
         </div>
       </aside>
 
@@ -3077,7 +3185,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.32</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.33</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3313,7 +3421,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.32 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.33 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3622,6 +3730,9 @@
   <!-- Shared Hidden Avatar Picker (Auto Center-Crop & Compress) -->
   <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
 
+  <!-- GPU Starlight FX Layer (Patrol Check-In Effects) -->
+  <div class="walk-fx-layer" id="walkFxLayer" aria-hidden="true"></div>
+
   <!-- Toast Container -->
   <div class="toast-stack" id="toastStack"></div>
 
@@ -3629,7 +3740,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.32';
+    const APP_VERSION = 'v3.33';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -5722,6 +5833,9 @@
       }
 
       const litStyle = hasJustLit ? ` style="--lit-delay:${litDelay}ms;"` : '';
+      const chkFxHtml = x.isSeen
+        ? `<span class="walk-chk-fx" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7.5"/></svg></span>`
+        : '';
       return `
         <div class="${clsList.join(' ')}" data-walk-emp="${x.emp.id}"${litStyle}>
           <div class="walk-av-wrap" data-open-drawer="${x.emp.id}" title="点头像查看个人档案">
@@ -5731,6 +5845,7 @@
             <div class="walk-name">${esc(x.emp.name)}</div>
             <div class="walk-sub ${subCls}">${subHtml || esc(subText)}</div>
           </div>
+          ${chkFxHtml}
         </div>`;
     }
 
@@ -5927,7 +6042,60 @@
       lastLitWalkDelayMap = {};
     }
 
-    function toggleWalkCheck(empId) {
+    function spawnWalkSparkles(x, y, count = 8, delayMs = 0) {
+      const layer = $('#walkFxLayer');
+      if (!layer) return;
+      const palette = ['#34D399', '#10B981', '#E5C17B', '#F5D88A', '#6EE7B7'];
+      const frag = document.createDocumentFragment();
+      const created = [];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 24 + Math.random() * (count > 10 ? 48 : 30);
+        const sp = document.createElement('span');
+        sp.className = 'walk-spark';
+        sp.style.setProperty('--sx', `${Math.round(x)}px`);
+        sp.style.setProperty('--sy', `${Math.round(y)}px`);
+        sp.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+        sp.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 8)}px`);
+        sp.style.setProperty('--sz', `${(7 + Math.random() * 5).toFixed(1)}px`);
+        sp.style.setProperty('--rot', `${Math.round(90 + Math.random() * 140)}deg`);
+        sp.style.setProperty('--col', palette[i % palette.length]);
+        sp.style.setProperty('--sp-delay', `${delayMs + i * 16}ms`);
+        frag.appendChild(sp);
+        created.push(sp);
+      }
+      layer.appendChild(frag);
+      setTimeout(() => { created.forEach((el) => el.remove()); }, 820 + delayMs + count * 16);
+    }
+
+    function triggerWalkCardRipple(empId, tapPt) {
+      const cardEl = document.querySelector(`#walkGrid [data-walk-emp="${empId}"]`);
+      if (!cardEl) return;
+      const rect = cardEl.getBoundingClientRect();
+      const hasTap = tapPt && typeof tapPt.x === 'number' && typeof tapPt.y === 'number';
+      const relX = hasTap ? Math.max(0, Math.min(rect.width, tapPt.x - rect.left)) : rect.width * 0.5;
+      const relY = hasTap ? Math.max(0, Math.min(rect.height, tapPt.y - rect.top)) : rect.height * 0.5;
+      const rip = document.createElement('span');
+      rip.className = 'walk-fx-ripple';
+      rip.style.setProperty('--rx', `${Math.round(relX)}px`);
+      rip.style.setProperty('--ry', `${Math.round(relY)}px`);
+      cardEl.appendChild(rip);
+      setTimeout(() => rip.remove(), 600);
+      const absX = hasTap ? tapPt.x : (rect.left + rect.width * 0.5);
+      const absY = hasTap ? tapPt.y : (rect.top + rect.height * 0.5);
+      spawnWalkSparkles(absX, absY, 8, 0);
+    }
+
+    function celebrateWalkCompletion(catName) {
+      const ringEl = $('#walkSummaryCard .walk-ring-box');
+      if (ringEl) {
+        const r = ringEl.getBoundingClientRect();
+        spawnWalkSparkles(r.left + r.width / 2, r.top + r.height / 2, 14, 120);
+      }
+      if (catName) toast(`✨ 「${catName}」已全员到齐`);
+    }
+
+    function toggleWalkCheck(empId, tapPt) {
       const emp = getStaffById(empId);
       if (!emp) return;
 
@@ -5975,6 +6143,17 @@
       saveDB(true);
       renderWalk();
       if (scrollBox) scrollBox.scrollTop = savedScroll;
+      triggerWalkCardRipple(empId, tapPt);
+
+      // Check if this tap just completed the entire room or the whole canteen
+      const afterSnap = getWalkSnapshot();
+      const empCat = getEmpCategory(emp);
+      const roomExp = afterSnap.expectedItems.filter((x) => getEmpCategory(x.emp) === empCat);
+      if (afterSnap.expectedItems.length > 0 && afterSnap.unseenExpected.length === 0) {
+        celebrateWalkCompletion('全食堂');
+      } else if (roomExp.length > 1 && roomExp.every((x) => x.isSeen)) {
+        celebrateWalkCompletion(empCat || '本组');
+      }
       if (conflictsRound) toast(`已撤销「${emp.name}」休假并同步为到岗 ✓`);
     }
 
@@ -5987,13 +6166,15 @@
       const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
       let cnt = 0;
       const delayMap = {};
+      const litIds = [];
       for (const x of snap.expectedItems) {
         if (!x.gate.canCheck) continue;
         const c = getEmpCategory(x.emp);
         const match = (catKey === '__NONE__') ? !c : (c === catKey);
         if (match && !map[x.emp.id]) {
           map[x.emp.id] = hhmm;
-          delayMap[x.emp.id] = cnt * 48;
+          delayMap[x.emp.id] = cnt * 55;
+          litIds.push(x.emp.id);
           cnt++;
         }
       }
@@ -6005,6 +6186,14 @@
       saveDB(true);
       renderWalk();
       if (scrollBox) scrollBox.scrollTop = savedScroll;
+
+      // Cascading starlight wave across newly lit cards
+      litIds.forEach((id, i) => {
+        const el = document.querySelector(`#walkGrid [data-walk-emp="${id}"]`);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        spawnWalkSparkles(rect.left + rect.width * 0.78, rect.top + rect.height * 0.5, 6, i * 55);
+      });
       toast(`「${catKey === '__NONE__' ? '未分类' : catKey}」当前在班 ${cnt} 人已同步到岗 ✓`);
     }
 
@@ -8081,7 +8270,7 @@
           openQuickActionModal('WALK_LEAVE', empId);
           return;
         }
-        toggleWalkCheck(empId);
+        toggleWalkCheck(empId, { x: e.clientX, y: e.clientY });
       });
 
       $('#walkStampBtn').addEventListener('click', () => {
