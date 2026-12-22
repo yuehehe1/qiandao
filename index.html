@@ -177,6 +177,7 @@
       align-items: center;
       z-index: 45;
       padding: 14px 0 14px 0;
+      touch-action: none;
     }
 
     .rail-brand {
@@ -332,28 +333,23 @@
     .status-dot.dirty { background: #E29B44; }
     .status-dot.err { background: #E66252; }
 
-    /* Main Scroll Container */
+    /* Main Container — Non-scrolling frame so Topbar NEVER floats or bounces */
     .main {
       flex: 1;
       height: 100%;
       min-width: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      touch-action: pan-y;
+      overflow: hidden;
+      overscroll-behavior: none;
       display: flex;
       flex-direction: column;
     }
 
-    /* Topbar (with iPhone Duo top-right floating status island clearance in standalone mode) */
+    /* Rock-Solid Fixed Topbar (outside scroll area — physically cannot bounce or detach) */
     .topbar {
-      position: sticky;
-      top: 0;
+      position: relative;
+      flex-shrink: 0;
       z-index: 25;
-      background: rgba(246, 245, 241, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
       padding: 9px 18px;
       display: flex;
@@ -361,8 +357,8 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      touch-action: none;
     }
-    [data-theme="dark"] .topbar { background: rgba(17, 19, 23, 0.92); }
 
     /* Only give topbar gentle right clearance for top-right status badge; content & bottom bar stay 100% edge-to-edge */
     html.is-standalone .topbar {
@@ -394,11 +390,37 @@
     .ver-reset-btn:hover { border-color: var(--accent-border); color: var(--accent); }
     .ver-reset-btn:active { transform: scale(0.93); }
 
-    .content { padding: 11px 14px calc(86px + var(--safe-bottom)); width: 100%; }
+    .view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+    .view.active {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      animation: viewEnter 0.12s var(--ease-out);
+    }
+    @keyframes viewEnter { from { opacity: 0; } to { opacity: 1; } }
 
-    .view { display: none; }
-    .view.active { display: block; animation: viewEnter 0.14s var(--ease-out); }
-    @keyframes viewEnter { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    /* Independent Inner Scroll Area per View (Zero Bounce, Compact Bottom) */
+    .content {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: none;
+      touch-action: pan-y;
+      padding: 10px 14px 16px;
+    }
+    .content.has-commit {
+      padding-bottom: 78px;
+    }
 
     /* Buttons & Inputs (16px font on inputs, crisp compact height) */
     .btn {
@@ -1186,6 +1208,7 @@
       border-top: 1px solid var(--border);
       z-index: 45;
       padding: 6px 8px calc(6px + min(var(--safe-bottom), 14px));
+      touch-action: none;
     }
     .mobile-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .m-nav-btn {
@@ -1253,7 +1276,8 @@
       .topbar { padding: 8px 12px; gap: 6px; }
       html.is-standalone .topbar { padding-right: 70px; }
       html.is-standalone .summary-ribbon { padding-right: 70px; }
-      .content { padding: 9px 10px 84px; }
+      .content { padding: 9px 10px 16px; }
+      .content.has-commit { padding-bottom: 108px; }
       .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .charts-grid, .settings-grid, .form-grid { grid-template-columns: 1fr; }
@@ -1333,18 +1357,18 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.10</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.11</button>
         </div>
       </aside>
 
       <!-- Main Vertical Scroll Area -->
-      <main class="main scroll-y" id="mainScroll">
+      <main class="main" id="mainScroll">
         <!-- VIEW 1: DAILY SIGN-IN -->
         <section class="view active" id="view-patrol">
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.10</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.11</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -1356,7 +1380,7 @@
             </div>
           </header>
 
-          <div class="content">
+          <div class="content scroll-y">
             <!-- Ultra-Compact 1-Line Summary Ribbon -->
             <div class="summary-ribbon" id="summaryRibbon">
               <div class="ribbon-left" id="ribbonLeft"></div>
@@ -1419,7 +1443,7 @@
             </div>
           </header>
 
-          <div class="content">
+          <div class="content scroll-y">
             <div class="kpi-grid" id="reportKpiGrid"></div>
 
             <div class="card" style="margin-bottom:14px;">
@@ -1488,7 +1512,7 @@
               </select>
             </div>
           </header>
-          <div class="content" id="ledgerContent">
+          <div class="content scroll-y" id="ledgerContent">
             <div class="card ledger-desktop">
               <div class="table-wrap">
                 <table>
@@ -1522,11 +1546,11 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.10 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.11 · 归位/拉新</button>
             </div>
           </header>
 
-          <div class="content">
+          <div class="content scroll-y">
             <div class="settings-grid">
               <div class="settings-col">
                 <div class="card">
@@ -1651,7 +1675,7 @@
               <button type="button" class="btn btn-sm btn-primary" id="printSignOffBtn">打印对签单</button>
             </div>
           </header>
-          <div class="content">
+          <div class="content scroll-y">
             <div class="kpi-grid" id="reconKpiGrid"></div>
             <div class="card">
               <div class="card-head">
@@ -1745,7 +1769,7 @@
         <button type="button" class="btn btn-sm" id="imgCloseBtn">关闭</button>
       </div>
     </div>
-    <div class="img-modal-stage">
+    <div class="img-modal-stage scroll-y">
       <img id="imgPreviewEl" alt="高清报表预览" />
     </div>
   </div>
@@ -1760,7 +1784,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.10';
+    const APP_VERSION = 'v3.11';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -2005,6 +2029,57 @@
         window.visualViewport.addEventListener('resize', scheduleViewportHeal);
         window.visualViewport.addEventListener('scroll', scheduleViewportHeal);
       }
+
+      // iOS WebKit Anti-Float & Edge-Lock Touch Guard:
+      // Keeps topbar / rails / short pages 100% immobile and blocks top/bottom rubber-band bouncing,
+      // while preserving smooth scrolling inside overflowing content & horizontal matrix tables.
+      let tStartX = 0, tStartY = 0;
+      let activeScrollEl = null;
+      let activeHScrollEl = null;
+
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        tStartX = e.touches[0].clientX;
+        tStartY = e.touches[0].clientY;
+        activeScrollEl = e.target.closest('.scroll-y');
+        activeHScrollEl = e.target.closest('.table-wrap');
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const curX = e.touches[0].clientX;
+        const curY = e.touches[0].clientY;
+        const dx = curX - tStartX;
+        const dy = curY - tStartY;
+        tStartX = curX;
+        tStartY = curY;
+
+        // Allow horizontal scrolling inside wide tables (e.g., 31-day monthly matrix)
+        if (activeHScrollEl && Math.abs(dx) > Math.abs(dy)) {
+          const maxH = activeHScrollEl.scrollWidth - activeHScrollEl.offsetWidth;
+          if (maxH > 1) return;
+        }
+
+        // Non-scrollable chrome (topbar, icon rail, bottom bar) -> block vertical float completely
+        if (!activeScrollEl) {
+          if (Math.abs(dy) >= Math.abs(dx)) e.preventDefault();
+          return;
+        }
+
+        const maxScroll = activeScrollEl.scrollHeight - activeScrollEl.offsetHeight;
+        // Short page that fits on screen -> freeze vertical float completely
+        if (maxScroll <= 1) {
+          if (Math.abs(dy) >= Math.abs(dx)) e.preventDefault();
+          return;
+        }
+
+        // Pulling down at top boundary OR pulling up at bottom boundary -> block rubber-band bounce
+        const atTop = activeScrollEl.scrollTop <= 0;
+        const atBottom = activeScrollEl.scrollTop >= maxScroll - 1;
+        if ((dy > 0 && atTop) || (dy < 0 && atBottom)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
     }
 
     // ---------- Data Store ----------
@@ -2300,8 +2375,8 @@
       currentView = view;
       $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
       $$('.rail-btn, .m-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
-      const ms = $('#mainScroll');
-      if (ms) ms.scrollTop = 0;
+      const targetScroll = $(`#view-${view} .scroll-y`);
+      if (targetScroll) targetScroll.scrollTop = 0;
       renderAll();
     }
 
@@ -2572,8 +2647,14 @@
     function renderCommitBar() {
       const keys = Object.keys(stagedChanges);
       const bar = $('#commitBar');
-      if (!keys.length) { bar.classList.remove('show'); return; }
+      const patrolContent = $('#view-patrol .content');
+      if (!keys.length) {
+        bar.classList.remove('show');
+        if (patrolContent) patrolContent.classList.remove('has-commit');
+        return;
+      }
       bar.classList.add('show');
+      if (patrolContent) patrolContent.classList.add('has-commit');
       const items = keys.map((empId) => {
         const emp = getStaffById(empId);
         return `${emp ? emp.name : empId}(${PERIOD_LABEL[stagedChanges[empId]]})`;
