@@ -719,43 +719,123 @@
     .sr-ex-item small { font-size: 11px; font-weight: 600; }
     .sr-ex-item.ex-ot small { color: var(--ok); }
     .sr-ex-item.ex-swap small { color: var(--swap); }
-    .sr-ex-item.ex-duty { border-left: 3px solid var(--pm); }
-    .sr-ex-item.ex-duty small { color: var(--pm); }
-    .sr-ex-item.ex-duty-warn { border-left: 3px solid var(--danger); background: var(--danger-soft); border-color: rgba(184,53,39,0.28); }
-    .sr-ex-item.ex-duty-warn small { color: var(--danger); }
 
-    /* Tier 3: Quiet Secondary Monthly Meta Strip */
-    .sr-foot {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 6px 12px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-    .ribbon-metric {
+    /* Tier 3: Unified 4-Tile Interactive KPI Strip (Replaces Duplicate Status Filter Bar) */
+    .sr-title-click {
       display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      color: var(--text-3);
-      white-space: nowrap;
+      align-items: baseline;
+      gap: 6px;
+      cursor: pointer;
     }
-    .ribbon-metric strong { color: var(--text-2); font-weight: 650; }
-    .ribbon-metric.click { cursor: pointer; padding: 1px 4px; margin: -1px -4px; border-radius: var(--radius-xs); transition: background 0.12s, color 0.12s; }
-    .ribbon-metric.click:hover { background: var(--surface-hover); color: var(--text); }
-    .sr-foot-dot { color: var(--border-strong); font-size: 11px; }
+    .sr-clear-filt {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--radius-xs);
+      padding: 1.5px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: 4px;
+    }
+    .sr-clear-filt:hover { background: var(--accent); color: #FFF; }
 
-    /* Compact Filter & Search Toolbar */
-    .toolbar {
+    .sr-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 2px 12px 11px;
+    }
+    .sr-kpi {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s, transform 0.09s;
+    }
+    .sr-kpi:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .sr-kpi:active { transform: scale(0.985); }
+
+    .sr-kpi.k-duty { background: rgba(44, 78, 120, 0.045); border-color: rgba(44, 78, 120, 0.16); }
+    .sr-kpi.k-leave { background: rgba(200, 138, 46, 0.055); border-color: rgba(200, 138, 46, 0.18); }
+    .sr-kpi.k-ot { background: rgba(29, 110, 82, 0.05); border-color: rgba(29, 110, 82, 0.17); }
+    .sr-kpi.k-quota { background: var(--surface-2); border-color: var(--border); }
+    .sr-kpi.k-danger { background: rgba(184, 53, 39, 0.06); border-color: rgba(184, 53, 39, 0.28); }
+
+    [data-theme="dark"] .sr-kpi.k-duty { background: rgba(108, 152, 204, 0.10); border-color: rgba(108, 152, 204, 0.22); }
+    [data-theme="dark"] .sr-kpi.k-leave { background: rgba(224, 164, 75, 0.10); border-color: rgba(224, 164, 75, 0.22); }
+    [data-theme="dark"] .sr-kpi.k-ot { background: rgba(62, 176, 136, 0.10); border-color: rgba(62, 176, 136, 0.22); }
+    [data-theme="dark"] .sr-kpi.k-danger { background: rgba(224, 92, 75, 0.14); border-color: rgba(224, 92, 75, 0.34); }
+
+    .sr-kpi.active {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      background: var(--surface);
+    }
+    .sr-kpi-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 9px;
+      gap: 4px;
     }
+    .sr-kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sr-kpi.k-duty .sr-kpi-lbl { color: var(--pm); }
+    .sr-kpi.k-leave .sr-kpi-lbl { color: var(--am); }
+    .sr-kpi.k-ot .sr-kpi-lbl { color: var(--ok); }
+    .sr-kpi.k-danger .sr-kpi-lbl { color: var(--danger); }
+
+    .sr-kpi-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sr-kpi-val {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      font-size: 20px;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sr-kpi.k-danger .sr-kpi-val { color: var(--danger); }
+    .sr-kpi-unit {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+    .sr-kpi-sub {
+      font-size: 11px;
+      color: var(--text-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .sr-kpi-walk-link {
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .sr-kpi-walk-link:hover { text-decoration: underline; }
     .seg-group {
       display: inline-flex;
       flex-wrap: wrap;
@@ -901,10 +981,20 @@
       gap: 8px;
     }
     .cat-sec-duty {
+      border: none;
+      background: transparent;
+      padding: 1px 4px;
+      border-radius: var(--radius-xs);
       font-size: 11px;
       font-weight: 600;
       color: var(--pm);
+      cursor: pointer;
+      transition: background-color 0.12s;
     }
+    .cat-sec-duty:hover { background: var(--pm-soft); }
+    .cat-sec-duty.warn { color: var(--danger); }
+    .cat-sec-duty.warn:hover { background: var(--danger-soft); }
+    .cat-sec-duty.muted { color: var(--text-3); font-weight: 500; }
     .emp-cat-mini {
       font-size: 10.5px;
       color: var(--text-3);
@@ -956,91 +1046,68 @@
     .cat-del-btn:hover { color: var(--danger); }
     .staff-row .select.input-sm { width: 100%; min-width: 0; padding: 2px 5px; height: 30px; font-size: 14px; }
 
-    /* Directly Visible Letter Index Bar + Small Trailing Magnifying Glass (ZERO Capsules) */
-    .letter-strip {
-      display: flex;
-      flex-wrap: wrap;
+    /* Compact Search Button + Expandable Search & A-Z Letter Panel (Zero Cluttered 4th Row) */
+    .cat-bar-acts {
+      display: inline-flex;
       align-items: center;
-      gap: 3px;
-      margin-bottom: 9px;
+      gap: 5px;
+      flex-shrink: 0;
     }
-    .lkey {
-      min-width: 24px;
-      height: 25px;
-      padding: 0 5px;
+    .search-icon-btn {
+      min-width: 26px;
+      height: 26px;
+      flex-shrink: 0;
       border-radius: var(--radius-xs);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-2);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.1s, color 0.1s, border-color 0.1s, transform 0.08s;
-    }
-    .lkey:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
-    .lkey:active { transform: scale(0.92); }
-    .lkey.active {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
-    [data-theme="dark"] .lkey.active { background: var(--accent); color: #121418; border-color: var(--accent); }
-    .lkey.lkey-all { font-family: var(--font-sans); font-size: 11px; font-weight: 500; padding: 0 6px; }
-
-    .search-icon-btn {
-      width: 26px;
-      height: 25px;
-      flex-shrink: 0;
-      border-radius: var(--radius-xs);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 3px;
+      padding: 0 6px;
       cursor: pointer;
-      margin-left: 2px;
       transition: border-color 0.12s, background-color 0.12s, color 0.12s, transform 0.09s;
     }
-    .search-icon-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--text-3); }
+    .search-icon-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
     .search-icon-btn:active { transform: scale(0.92); }
     .search-icon-btn.open,
     .search-icon-btn.has-query {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
-    }
-    .search-icon-btn.has-query {
-      width: auto;
-      padding: 0 6px;
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 650;
     }
     .search-icon-btn svg { width: 13.5px; height: 13.5px; flex-shrink: 0; }
 
     .letter-search-panel {
       display: none;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 9px;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
     }
     .letter-search-panel.open { display: flex; }
+    .ls-top-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .ls-input-wrap {
       flex: 1;
-      max-width: 340px;
       min-width: 0;
       display: flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
       padding: 0 8px;
       height: 31px;
       transition: border-color 0.12s;
@@ -1070,6 +1137,39 @@
     }
     .ls-clear-btn.show { display: inline-flex; }
     .ls-clear-btn:hover { color: var(--text); }
+
+    .ls-letters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px;
+    }
+    .lkey {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.1s, color 0.1s, border-color 0.1s, transform 0.08s;
+    }
+    .lkey:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+    .lkey:active { transform: scale(0.92); }
+    .lkey.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    [data-theme="dark"] .lkey.active { background: var(--accent); color: #121418; border-color: var(--accent); }
+    .lkey.lkey-all { font-family: var(--font-sans); font-size: 11px; font-weight: 500; padding: 0 6px; }
 
     /* ===== Anti-Stretch CSS Grid (iPhone Duo Spec Section IV) ===== */
     .staff-grid {
@@ -1812,7 +1912,6 @@
     .dp-seg.sel-SWAP { background: var(--swap); color: #FFF; font-weight: 600; }
     .drawer-period-ctrl.cols-2 { grid-template-columns: repeat(2, 1fr); }
     .drawer-add-btns { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-    .toolbar-right-slot { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .btn-swap { background: var(--swap-soft); color: var(--swap); border-color: rgba(110, 75, 158, 0.32); }
     .btn-swap:hover { background: var(--swap); color: #FFF; border-color: var(--swap); }
 
@@ -2386,10 +2485,6 @@
       color: var(--text-3);
       flex-wrap: wrap;
     }
-    .walk-hero-duty {
-      color: var(--pm);
-      font-weight: 600;
-    }
 
     .walk-hero-acts {
       display: inline-flex;
@@ -2754,7 +2849,9 @@
       .sr-av { width: 25px; height: 25px; font-size: 11px; border-radius: 5px; }
       .sr-p-name { font-size: 13.5px; }
       .sr-p-sub { font-size: 10px; gap: 2px; }
-      .sr-foot { padding: 5px 10px; gap: 8px; }
+      .sr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 2px 10px 9px; }
+      .sr-kpi { padding: 7px 9px; gap: 2px; }
+      .sr-kpi-val { font-size: 17.5px; }
       .content { padding: 9px 10px 16px; }
       .content.has-commit { padding-bottom: 108px; }
       .staff-grid, .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
@@ -2872,7 +2969,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.29</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.30</button>
         </div>
       </aside>
 
@@ -2883,7 +2980,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.29</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.30</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -2896,7 +2993,7 @@
           </header>
 
           <div class="content scroll-y">
-            <!-- Executive Today-Leave Hero Card -->
+            <!-- Unified Overview & Interactive 4-Card Filter Panel -->
             <div class="summary-ribbon" id="summaryRibbon">
               <div class="sr-head">
                 <div class="sr-title-group" id="srTitleGroup"></div>
@@ -2907,50 +3004,34 @@
               </div>
               <div class="sr-hero" id="srHeroList"></div>
               <div class="sr-extra" id="srExtraList"></div>
-              <div class="sr-foot" id="srFootMeta"></div>
+              <div class="sr-kpis" id="srKpiGrid"></div>
             </div>
 
-            <!-- Filter Toolbar -->
-            <div class="toolbar">
-              <div class="seg-group" id="patrolFilterGroup">
-                <button type="button" class="seg-btn active" data-filter="all">全部 <span id="cntAll">27</span></button>
-                <button type="button" class="seg-btn" data-filter="onduty" id="filterOnDutyBtn">应在岗 <span id="cntOnDuty">0</span></button>
-                <button type="button" class="seg-btn" data-filter="absent">今日休 <span id="cntAbsent">0</span></button>
-                <button type="button" class="seg-btn" data-filter="used">本月已休 <span id="cntUsed">0</span></button>
-                <button type="button" class="seg-btn" data-filter="fullquota">满两天 <span id="cntFullQuota">0</span></button>
-                <button type="button" class="seg-btn" data-filter="over">超额 <span id="cntOver">0</span></button>
-                <button type="button" class="seg-btn" data-filter="otswap">加/调 <span id="cntOtSwap">0</span></button>
-              </div>
-              <div class="toolbar-right-slot">
-                <span id="lockModeTip" style="font-size:11.5px;color:var(--text-3);">🔒 防误触锁定中（点人名看档案）</span>
-                <button type="button" class="btn btn-sm btn-ok" id="quickOtBtn" style="display:none;">+ 记加班</button>
-                <button type="button" class="btn btn-sm btn-swap" id="quickSwapBtn" style="display:none;">+ 记调班</button>
-              </div>
-            </div>
-
-            <!-- Single-Line Department Category Strip + Group/Flat Toggle -->
+            <!-- Single Clean Department Strip + Unlocked Quick Actions + Group & Search -->
             <div class="cat-bar-row">
               <div class="cat-strip" id="patrolCatStrip"></div>
-              <button type="button" class="group-toggle-btn active" id="patrolGroupToggleBtn" title="切换按分类分组显示或平铺显示">分组</button>
-            </div>
-
-            <!-- Directly Visible Letter Index + Small Trailing Magnifying Glass -->
-            <div class="letter-strip" id="letterStrip">
-              <div id="letterIndexBar" style="display:contents;"></div>
-              <button type="button" class="search-icon-btn" id="searchToggleBtn" title="展开输入搜索" aria-label="展开输入搜索">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-                <span id="searchToggleLabel" style="display:none;"></span>
-              </button>
-            </div>
-
-            <!-- Optional Inline Search Input (toggled by the small magnifying glass) -->
-            <div class="letter-search-panel" id="letterSearchPanel">
-              <div class="ls-input-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-                <input type="text" class="ls-input" id="patrolSearch" placeholder="输首字母（如 chw / xy）或姓名..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin" />
-                <button type="button" class="ls-clear-btn" id="clearSearchBtn" aria-label="清空搜索">✕</button>
+              <div class="cat-bar-acts">
+                <button type="button" class="btn btn-sm btn-ok" id="quickOtBtn" style="display:none;height:26px;padding:0 8px;">+ 加班</button>
+                <button type="button" class="btn btn-sm btn-swap" id="quickSwapBtn" style="display:none;height:26px;padding:0 8px;">+ 调班</button>
+                <button type="button" class="group-toggle-btn active" id="patrolGroupToggleBtn" title="切换按分类分组或平铺显示">分组</button>
+                <button type="button" class="search-icon-btn" id="searchToggleBtn" title="按首字母或姓名搜索" aria-label="按首字母或姓名搜索">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+                  <span id="searchToggleLabel" style="display:none;"></span>
+                </button>
               </div>
-              <button type="button" class="btn btn-sm btn-ghost" id="closeSearchBtn">收起</button>
+            </div>
+
+            <!-- Expandable Search Input + A-Z Letter Index (Opens Only When Needed) -->
+            <div class="letter-search-panel" id="letterSearchPanel">
+              <div class="ls-top-row">
+                <div class="ls-input-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+                  <input type="text" class="ls-input" id="patrolSearch" placeholder="输首字母（如 chw / xy）或姓名..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin" />
+                  <button type="button" class="ls-clear-btn" id="clearSearchBtn" aria-label="清空搜索">✕</button>
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" id="closeSearchBtn">收起</button>
+              </div>
+              <div class="ls-letters" id="letterIndexBar"></div>
             </div>
 
             <!-- High-Density Roster Grid with At-a-Glance Leave Date/Time Marks -->
@@ -3135,7 +3216,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.29 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.30 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3451,7 +3532,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.29';
+    const APP_VERSION = 'v3.30';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4542,15 +4623,6 @@
     }
 
     function renderSummaryRibbon(snap) {
-      $('#cntAll').textContent = snap.activeStaff.length;
-      $('#cntOnDuty').textContent = snap.cntOnDuty;
-      $('#filterOnDutyBtn').style.display = snap.isViewingToday ? '' : 'none';
-      $('#cntAbsent').textContent = snap.todayAbsentList.length;
-      $('#cntUsed').textContent = snap.monthUsedPeople;
-      $('#cntFullQuota').textContent = snap.cntFullQuota;
-      $('#cntOver').textContent = snap.cntOver;
-      $('#cntOtSwap').textContent = snap.cntOtSwapPeople;
-
       const ribbon = $('#summaryRibbon');
       ribbon.classList.toggle('unlocked', patrolUnlocked);
 
@@ -4559,7 +4631,11 @@
       stampBtn.className = patrolled ? 'btn btn-sm btn-ghost' : 'btn btn-sm btn-ok';
       stampBtn.textContent = patrolled ? '✓ 已签章' : '全员在岗签章';
 
-      // Tier 1: Header Title
+      // Tier 1: Status Headline + Clear Active Filter Cue
+      const clearFiltBtn = patrolFilter !== 'all'
+        ? `<button type="button" class="sr-clear-filt" data-ribbon-filter="all">✕ 恢复全部</button>`
+        : '';
+
       if (snap.todayAbsentList.length) {
         const fullCnt = snap.todayAbsentList.filter((x) => x.period === 'FULL').length;
         const halfCnt = snap.todayAbsentList.length - fullCnt;
@@ -4567,15 +4643,17 @@
           ? `全天${fullCnt} · 半天${halfCnt}`
           : (fullCnt ? `全天${fullCnt}` : `半天${halfCnt}`);
         $('#srTitleGroup').innerHTML = `
-          <span class="sr-title">今日休假</span>
-          <span class="sr-count">${snap.todayAbsentList.length}</span>
-          <span class="sr-count-unit">人（${splitHint}）</span>`;
+          <span class="sr-title-click" data-ribbon-filter="absent" title="点击仅看今日休假人员">
+            <span class="sr-title">今日休假</span>
+            <span class="sr-count">${snap.todayAbsentList.length}</span>
+            <span class="sr-count-unit">人（${splitHint}）</span>
+          </span>${clearFiltBtn}`;
       } else {
         $('#srTitleGroup').innerHTML = `
-          <span class="sr-all-ok">✓ 今日全员在岗 <small>${snap.activeStaff.length}人满编</small></span>`;
+          <span class="sr-all-ok">✓ 今日全员在岗 <small>${snap.activeStaff.length}人满编</small></span>${clearFiltBtn}`;
       }
 
-      // Tier 2: Hero Resting People Grid
+      // Tier 2: Hero Resting People Grid (Only shown when someone rests today)
       if (snap.todayAbsentList.length) {
         $('#srHeroList').innerHTML = snap.todayAbsentList.map((x) => {
           const avInner = x.emp.avatar
@@ -4598,24 +4676,10 @@
         $('#srHeroList').innerHTML = '';
       }
 
-      // Tier 2b: Rotating Evening Duty (职工打饭) + Today's Overtime & Shift Swap Compact Strip
+      // Tier 2b: Today's Overtime & Shift Swap Only (Evening duty belongs strictly inside 职工打饭 group!)
       const exItems = [];
-      const di = snap.dutyInfo;
-      if (di && di.emp) {
-        const dutyLeave = snap.todayAbsentList.find((x) => x.emp.id === di.emp.id && (x.period === 'FULL' || x.period === 'PM'));
-        const clickAttr = (patrolUnlocked || dutyLeave) ? 'data-open-duty-picker' : `data-open-drawer="${di.emp.id}"`;
-        if (dutyLeave) {
-          exItems.push(`<span class="sr-ex-item ex-duty-warn" ${clickAttr} title="点击指定今日替值人员"><strong>晚值班·${esc(di.emp.name)}</strong><small>已休·点此替值</small></span>`);
-        } else {
-          const editCue = patrolUnlocked ? ' · 改' : '';
-          exItems.push(`<span class="sr-ex-item ex-duty" ${clickAttr} title="职工打饭晚班轮值 ${di.timeText}"><strong>晚值班·${esc(di.emp.name)}</strong><small>${di.timeText}${editCue}</small></span>`);
-        }
-      } else if (di) {
-        exItems.push(`<span class="sr-ex-item ex-duty" data-open-duty-picker title="设置今日职工打饭晚值班人，次日起自动轮班"><strong>职工打饭晚值班</strong><small>点此指定今日值班人</small></span>`);
-      }
-
       snap.todayOtList.forEach((x) => {
-        const lbl = OT_LABEL[x.entry.period] || '加班';
+        const lbl = (OT_LABEL[x.entry.period] || '加班').replace('(转调休)', '');
         exItems.push(`<span class="sr-ex-item ex-ot" data-open-drawer="${x.emp.id}"><strong>${esc(x.emp.name)}</strong><small>${lbl}</small></span>`);
       });
       snap.todaySwapList.forEach((x) => {
@@ -4624,25 +4688,69 @@
       });
       $('#srExtraList').innerHTML = exItems.join('');
 
-      // Tier 3: Quiet Secondary Monthly Progress Footer
-      const overHtml = snap.cntOver
-        ? `<span class="sr-foot-dot">·</span><span class="ribbon-metric click" data-ribbon-filter="over" style="color:var(--danger);">超额 <strong style="color:var(--danger);">${snap.cntOver}人</strong></span>`
-        : '';
-      const otSwapHtml = (snap.monthOtDays > 0 || snap.monthSwapCount > 0)
-        ? `<span class="sr-foot-dot">·</span><span class="ribbon-metric click" data-ribbon-filter="otswap">${snap.monthOtDays > 0 ? `加班 <strong>${fmtCnDays(snap.monthOtDays, '0天')}</strong>` : ''}${snap.monthOtDays > 0 && snap.monthSwapCount > 0 ? ' / ' : ''}${snap.monthSwapCount > 0 ? `调班 <strong>${snap.monthSwapCount}次</strong>` : ''}</span>`
-        : '';
-      const onDutyFootHtml = snap.isViewingToday
-        ? `<span class="ribbon-metric click" data-ribbon-filter="onduty">此刻应在岗 <strong style="color:var(--ok);">${snap.cntOnDuty}人</strong></span><span class="sr-foot-dot">·</span>`
-        : '';
-      const walkFootHtml = snap.cntWalkSeen > 0
-        ? `<span class="ribbon-metric click" data-go-walk>已巡到 <strong style="color:var(--ok);">${snap.cntWalkSeen}人</strong> ›</span><span class="sr-foot-dot">·</span>`
-        : '';
-      $('#srFootMeta').innerHTML = `
-        ${onDutyFootHtml}${walkFootHtml}
-        <span class="ribbon-metric click" data-ribbon-filter="used">本月已休 <strong>${snap.monthUsedPeople}人</strong>（${fmtCnDays(snap.monthDaysTotal, '0天')}）</span>
-        <span class="sr-foot-dot">·</span>
-        <span class="ribbon-metric click" data-ribbon-filter="fullquota">满两天 <strong>${snap.cntFullQuota}人</strong></span>
-        ${overHtml}${otSwapHtml}`;
+      // Tier 3: 4 Interactive KPI Filter Cards (Zero Repetition — Click Directly to Filter Roster)
+      const dutyFilterKey = snap.isViewingToday ? 'onduty' : 'all';
+      const dutyActive = snap.isViewingToday && patrolFilter === 'onduty';
+      const dutySub = snap.isViewingToday
+        ? (snap.cntWalkSeen > 0
+            ? `<span class="sr-kpi-walk-link" data-go-walk>已巡到 ${snap.cntWalkSeen}人 ›</span>`
+            : '当前在班人员')
+        : '点击查看全员';
+
+      const usedActive = patrolFilter === 'used';
+      const usedSub = snap.todayAbsentList.length
+        ? `共${fmtCnDays(snap.monthDaysTotal, '0天')} · 今日休${snap.todayAbsentList.length}人`
+        : `累计休假 ${fmtCnDays(snap.monthDaysTotal, '0天')}`;
+
+      const otActive = patrolFilter === 'otswap';
+      const otSubParts = [];
+      if (snap.monthOtDays > 0) otSubParts.push(`加班${fmtCnDays(snap.monthOtDays)}`);
+      if (snap.monthSwapCount > 0) otSubParts.push(`调班${snap.monthSwapCount}次`);
+      const otSub = otSubParts.length ? otSubParts.join(' · ') : '本月暂无记录';
+
+      const quotaActive = patrolFilter === 'quota';
+      const quotaTotal = snap.cntFullQuota + snap.cntOver;
+      const quotaCls = snap.cntOver > 0 ? 'k-danger' : 'k-quota';
+      const quotaSub = snap.cntOver > 0
+        ? `超额 ${snap.cntOver}人 · 满两天 ${snap.cntFullQuota}人`
+        : `满两天 ${snap.cntFullQuota}人 · 超额 0人`;
+
+      $('#srKpiGrid').innerHTML = `
+        <button type="button" class="sr-kpi k-duty ${dutyActive ? 'active' : ''}" data-ribbon-filter="${dutyFilterKey}">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">${snap.isViewingToday ? '此刻应在岗' : '全员在职'}</span>
+            ${dutyActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val">${snap.isViewingToday ? snap.cntOnDuty : snap.activeStaff.length}<span class="sr-kpi-unit">${snap.isViewingToday ? `/ ${snap.activeStaff.length}人` : '人'}</span></div>
+          <div class="sr-kpi-sub">${dutySub}</div>
+        </button>
+
+        <button type="button" class="sr-kpi k-leave ${usedActive ? 'active' : ''}" data-ribbon-filter="used">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">本月已休</span>
+            ${usedActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val">${snap.monthUsedPeople}<span class="sr-kpi-unit">人</span></div>
+          <div class="sr-kpi-sub">${usedSub}</div>
+        </button>
+
+        <button type="button" class="sr-kpi k-ot ${otActive ? 'active' : ''}" data-ribbon-filter="otswap">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">加班 / 调班</span>
+            ${otActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val">${snap.cntOtSwapPeople}<span class="sr-kpi-unit">人</span></div>
+          <div class="sr-kpi-sub">${otSub}</div>
+        </button>
+
+        <button type="button" class="sr-kpi ${quotaCls} ${quotaActive ? 'active' : ''}" data-ribbon-filter="quota">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">${snap.cntOver > 0 ? '满假 / 超额' : '满两天 / 超额'}</span>
+            ${quotaActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val">${quotaTotal}<span class="sr-kpi-unit">人</span></div>
+          <div class="sr-kpi-sub">${quotaSub}</div>
+        </button>`;
     }
 
     // ---------- Corner Avatar Renderer & Interactive Group-Photo Cropper ----------
@@ -5157,12 +5265,13 @@
         <button type="button" class="lkey ${patrolLetter === L ? 'active' : ''}" data-pick-letter="${L}">${L}</button>`).join('');
 
       panel.classList.toggle('open', searchPanelOpen);
+      const activeBadge = q ? q.toUpperCase().slice(0, 4) : (patrolLetter || '');
       toggleBtn.classList.toggle('open', searchPanelOpen);
-      toggleBtn.classList.toggle('has-query', Boolean(q));
+      toggleBtn.classList.toggle('has-query', Boolean(activeBadge));
 
-      if (q && !searchPanelOpen) {
+      if (activeBadge && !searchPanelOpen) {
         toggleLbl.style.display = 'inline';
-        toggleLbl.textContent = q.toUpperCase().slice(0, 4);
+        toggleLbl.textContent = activeBadge;
       } else {
         toggleLbl.style.display = 'none';
         toggleLbl.textContent = '';
@@ -5186,10 +5295,6 @@
 
       $('#lockToggleBtn').textContent = patrolUnlocked ? '退出并锁定' : '开启签到录入';
       $('#lockToggleBtn').className = patrolUnlocked ? 'btn btn-sm' : 'btn btn-primary btn-sm';
-      $('#lockModeTip').textContent = patrolUnlocked
-        ? '🔓 已解锁：点时段划休，或点姓名改期'
-        : '🔒 防误触锁定中（点人名看档案）';
-      $('#lockModeTip').style.color = patrolUnlocked ? 'var(--accent)' : 'var(--text-3)';
       $('#quickOtBtn').style.display = patrolUnlocked ? 'inline-flex' : 'none';
       $('#quickSwapBtn').style.display = patrolUnlocked ? 'inline-flex' : 'none';
 
@@ -5197,7 +5302,6 @@
 
       if (patrolFilter === 'onduty' && !snap.isViewingToday) {
         patrolFilter = 'all';
-        $$('#patrolFilterGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
       }
 
       const cardsData = snap.empStates.filter((d) => {
@@ -5208,11 +5312,13 @@
         if (patrolFilter === 'onduty') return d.onDutyNow;
         if (patrolFilter === 'absent') return d.effective !== 'NONE';
         if (patrolFilter === 'used') return d.previewDays > 0;
-        if (patrolFilter === 'fullquota') return d.isFullQuota;
-        if (patrolFilter === 'over') return d.isOver;
+        if (patrolFilter === 'quota') return d.isOver || d.isFullQuota;
         if (patrolFilter === 'otswap') return d.hasOtSwap;
         return true;
       });
+      if (patrolFilter === 'quota') {
+        cardsData.sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0));
+      }
 
       const container = $('#patrolGrid');
       if (!cardsData.length) {
@@ -5240,7 +5346,7 @@
                   <span class="cat-sec-name">${esc(g.name)}</span>
                   <span class="cat-sec-cnt">${g.items.length}人</span>
                 </div>
-                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo && snap.dutyInfo.emp ? `<span class="cat-sec-duty">晚值：${esc(snap.dutyInfo.emp.name)}</span>` : ''}<span class="cat-sec-off-cnt">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span></span>
+                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo ? (snap.dutyInfo.emp ? (snap.todayAbsentList.some((x) => x.emp.id === snap.dutyInfo.emp.id && (x.period === 'FULL' || x.period === 'PM')) ? `<button type="button" class="cat-sec-duty warn" data-open-duty-picker title="今日晚值班人已休，点此指定替值">晚值：${esc(snap.dutyInfo.emp.name)}(已休·替)</button>` : `<button type="button" class="cat-sec-duty" data-open-duty-picker title="点击调整职工打饭晚值班">晚值：${esc(snap.dutyInfo.emp.name)}</button>`) : `<button type="button" class="cat-sec-duty muted" data-open-duty-picker title="设置职工打饭4人晚班轮值">设晚值</button>`) : ''}<span class="cat-sec-off-cnt">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span></span>
               </div>
               <div class="staff-grid">
                 ${g.items.map((d) => renderEmpCardHtml(d, false)).join('')}
@@ -5573,30 +5679,26 @@
       const r = 18;
       const circ = 2 * Math.PI * r;
       const dashOff = circ * (1 - pct / 100);
-      const dutyPart = (walkRound === 'PM' && snap.dutyInfo && snap.dutyInfo.emp)
-        ? `<span class="walk-hero-duty">· 晚值班 ${esc(snap.dutyInfo.emp.name)}</span>`
-        : '';
-
       let statusNote = '';
       if (walkLeaveMode) {
         statusNote = `<span style="color:var(--full);font-weight:600;">· 点下方卡片登记休假</span>`;
       } else if (isFuture) {
-        statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>${dutyPart}`;
+        statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>`;
       } else if (isPast) {
-        statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看或补记假</span>${dutyPart}`;
+        statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看或补记假</span>`;
       } else if (expTotal > 0 && openCnt === 0) {
         const allEnded = snap.expectedItems.every((x) => x.gate.code === 'ENDED');
         const beforeItems = snap.expectedItems.filter((x) => x.gate.code === 'BEFORE');
         if (allEnded) {
-          statusNote = `<span class="walk-hero-closed">· 全员已下班，停止点到</span>${dutyPart}`;
+          statusNote = `<span class="walk-hero-closed">· 全员已下班，停止点到</span>`;
         } else if (beforeItems.length === expTotal) {
           const minStart = Math.min(...beforeItems.map((x) => x.gate.startMin));
-          statusNote = `<span class="walk-hero-closed">· 未到班，${fmtMinHHMM(minStart)} 开启点到</span>${dutyPart}`;
+          statusNote = `<span class="walk-hero-closed">· 未到班，${fmtMinHHMM(minStart)} 开启点到</span>`;
         } else {
-          statusNote = `<span class="walk-hero-closed">· 当前非在班时段，暂不可点到</span>${dutyPart}`;
+          statusNote = `<span class="walk-hero-closed">· 当前非在班时段，暂不可点到</span>`;
         }
       } else {
-        statusNote = `<span>· 当前在班 ${openCnt} 人</span>${dutyPart}`;
+        statusNote = `<span>· 当前在班 ${openCnt} 人</span>`;
       }
 
       // Honest headline: never label an unpatrolled day or pre-shift day as "未见 19人"!
@@ -7940,12 +8042,11 @@
       $('#copyDailyReportBtn').addEventListener('click', copyDailyBroadcast);
 
       $('#summaryRibbon').addEventListener('click', (e) => {
-        if (e.target.closest('[data-go-walk]')) { switchView('walk'); return; }
+        if (e.target.closest('[data-go-walk]')) { e.stopPropagation(); switchView('walk'); return; }
         const filt = e.target.closest('[data-ribbon-filter]');
         if (filt) {
-          const next = patrolFilter === filt.dataset.ribbonFilter ? 'all' : filt.dataset.ribbonFilter;
-          patrolFilter = next;
-          $$('#patrolFilterGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === next));
+          const target = filt.dataset.ribbonFilter;
+          patrolFilter = (target === 'all' || patrolFilter === target) ? 'all' : target;
           renderPatrol();
         }
       });
@@ -7954,7 +8055,12 @@
         const tab = e.target.closest('[data-cat-pick]');
         if (!tab) return;
         const picked = tab.dataset.catPick;
-        patrolCategory = (patrolCategory === picked && picked !== '') ? '' : picked;
+        if (picked === '') {
+          patrolCategory = '';
+          patrolFilter = 'all';
+        } else {
+          patrolCategory = (patrolCategory === picked) ? '' : picked;
+        }
         patrolLetter = '';
         renderPatrol();
       });
@@ -7999,13 +8105,6 @@
         toast(`已删除分类「${targetCat}」`);
       });
 
-      $('#patrolFilterGroup').addEventListener('click', (e) => {
-        const btn = e.target.closest('.seg-btn');
-        if (!btn) return;
-        patrolFilter = btn.dataset.filter;
-        $$('#patrolFilterGroup .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        renderPatrol();
-      });
       $('#searchToggleBtn').addEventListener('click', () => {
         searchPanelOpen = !searchPanelOpen;
         renderPatrol();
