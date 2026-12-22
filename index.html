@@ -59,6 +59,8 @@
       --full-soft: rgba(188, 67, 50, 0.13);
       --ok: #1D6E52;
       --ok-soft: rgba(29, 110, 82, 0.11);
+      --swap: #6E4B9E;
+      --swap-soft: rgba(110, 75, 158, 0.12);
       --warn: #B86B1A;
       --warn-soft: rgba(184, 107, 26, 0.12);
       --danger: #B83527;
@@ -102,6 +104,8 @@
       --full-soft: rgba(224, 92, 75, 0.17);
       --ok: #3EB088;
       --ok-soft: rgba(62, 176, 136, 0.15);
+      --swap: #A584D6;
+      --swap-soft: rgba(165, 132, 214, 0.17);
       --warn: #E29B44;
       --warn-soft: rgba(226, 155, 68, 0.15);
       --danger: #E66252;
@@ -517,6 +521,7 @@
     .tag-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(184,107,26,0.3); }
     .tag-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(184,53,39,0.3); }
     .tag-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .tag-swap { background: var(--swap-soft); color: var(--swap); border-color: rgba(110, 75, 158, 0.30); }
 
     /* Redesigned Executive Today-Leave Hero Card (Clear Primary/Secondary Hierarchy, Zero Capsules) */
     .summary-ribbon {
@@ -685,6 +690,33 @@
       text-overflow: ellipsis;
       min-width: 0;
     }
+
+    .sr-extra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 12px 9px;
+    }
+    .sr-extra:empty { display: none; }
+    .sr-ex-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+    .sr-ex-item:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .sr-ex-item.ex-ot { border-left: 3px solid var(--ok); }
+    .sr-ex-item.ex-swap { border-left: 3px solid var(--swap); }
+    .sr-ex-item strong { color: var(--text); font-weight: 650; }
+    .sr-ex-item small { font-size: 11px; font-weight: 600; }
+    .sr-ex-item.ex-ot small { color: var(--ok); }
+    .sr-ex-item.ex-swap small { color: var(--swap); }
 
     /* Tier 3: Quiet Secondary Monthly Meta Strip */
     .sr-foot {
@@ -1054,6 +1086,8 @@
     .emp-card.has-am { border-left: 3px solid var(--am); }
     .emp-card.has-pm { border-left: 3px solid var(--pm); }
     .emp-card.has-full { border-left: 3px solid var(--full); }
+    .emp-card.has-ot { border-left: 3px solid var(--ok); }
+    .emp-card.has-swap { border-left: 3px solid var(--swap); }
     .emp-card.staged { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
     .emp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; }
@@ -1184,6 +1218,11 @@
     .emp-status-txt.st-AM { color: var(--am); font-weight: 650; }
     .emp-status-txt.st-PM { color: var(--pm); font-weight: 650; }
     .emp-status-txt.st-FULL { color: var(--full); font-weight: 650; }
+    .emp-status-txt.st-OT { color: var(--ok); font-weight: 650; }
+    .emp-status-txt.st-SWAP { color: var(--swap); font-weight: 650; }
+    .emp-card.shift-idle { background: var(--surface-2); border-color: var(--border); }
+    .emp-status-txt.st-ON { color: var(--ok); font-weight: 600; }
+    .emp-status-txt.st-IDLE { color: var(--text-3); font-weight: 400; }
 
     .card-dates-line {
       display: flex;
@@ -1205,6 +1244,8 @@
     .cd-item.m-AM { color: var(--am); }
     .cd-item.m-PM { color: var(--pm); }
     .cd-item.m-FULL { color: var(--full); }
+    .cd-item.m-OT { color: var(--ok); }
+    .cd-item.m-SWAP { color: var(--swap); }
     .cd-item.is-cur { border-bottom: 1.5px solid currentColor; padding-bottom: 0.5px; }
     .cd-dot { color: var(--border-strong); font-size: 10px; }
     .cd-rem { color: var(--text-3); font-weight: 400; font-size: 11px; }
@@ -1423,6 +1464,39 @@
     .staff-row:last-child { border-bottom: none; }
     .staff-row.archived { opacity: 0.5; }
     .staff-row .input-sm { width: 100%; min-width: 0; padding: 3px 7px; height: 30px; }
+    .staff-shift-head, .staff-shift-row {
+      display: grid;
+      grid-template-columns: 30px minmax(62px, 0.9fr) minmax(136px, 1.45fr);
+      gap: 7px;
+      align-items: center;
+    }
+    .staff-shift-head {
+      padding: 6px 4px 7px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .staff-shift-row {
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .staff-shift-row:last-child { border-bottom: none; }
+    .staff-shift-row.archived { opacity: 0.5; }
+    .staff-shift-row .select.input-sm { width: 100%; min-width: 0; padding: 2px 6px; height: 30px; font-size: 13.5px; }
+    .ss-name-col { display: flex; flex-direction: column; min-width: 0; }
+    .ss-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ss-cat { font-size: 10.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dp-shift-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      min-width: 0;
+    }
+
 
     @media (max-width: 720px) {
       .ledger-desktop { display: none; }
@@ -1473,6 +1547,10 @@
     .matrix-cell.c-AM { background: linear-gradient(90deg, var(--am) 50%, var(--surface-2) 50%); border-color: var(--am); }
     .matrix-cell.c-PM { background: linear-gradient(90deg, var(--surface-2) 50%, var(--pm) 50%); border-color: var(--pm); }
     .matrix-cell.c-FULL { background: var(--full); border-color: var(--full); }
+    .matrix-cell.c-OT { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
+    .matrix-cell.c-SWAP { background: var(--swap-soft); border-color: var(--swap); color: var(--swap); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; }
+    .matrix-cell.has-ex-dot { position: relative; }
+    .matrix-cell.has-ex-dot::after { content: ''; position: absolute; top: 1px; right: 1px; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); border: 1px solid var(--surface); }
 
     .charts-grid { display: grid; grid-template-columns: 1.55fr 1fr; grid-auto-rows: max-content; align-items: start; gap: 14px; margin-bottom: 14px; }
     .settings-grid { display: grid; grid-template-columns: 1.05fr 1fr; grid-auto-rows: max-content; align-items: start; gap: 16px; }
@@ -1662,6 +1740,64 @@
     .drawer-leave-card.c-AM { border-left: 3px solid var(--am); }
     .drawer-leave-card.c-PM { border-left: 3px solid var(--pm); }
     .drawer-leave-card.c-FULL { border-left: 3px solid var(--full); }
+    .drawer-leave-card.c-OT { border-left: 3px solid var(--ok); }
+    .drawer-leave-card.c-SWAP { border-left: 3px solid var(--swap); }
+    .dp-seg.sel-OT { background: var(--ok); color: #FFF; font-weight: 600; }
+    .dp-seg.sel-SWAP { background: var(--swap); color: #FFF; font-weight: 600; }
+    .drawer-period-ctrl.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .drawer-add-btns { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .toolbar-right-slot { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-swap { background: var(--swap-soft); color: var(--swap); border-color: rgba(110, 75, 158, 0.32); }
+    .btn-swap:hover { background: var(--swap); color: #FFF; border-color: var(--swap); }
+
+    /* Compact Quick Overtime / Shift-Swap Modal */
+    .quick-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      background: rgba(12, 14, 18, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(14px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+    }
+    .quick-modal.open { display: flex; }
+    .quick-dialog {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .quick-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .quick-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quick-foot {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
     .dl-row {
       display: flex;
       align-items: center;
@@ -2227,7 +2363,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.20</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.22</button>
         </div>
       </aside>
 
@@ -2238,7 +2374,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.20</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.22</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -2261,6 +2397,7 @@
                 </div>
               </div>
               <div class="sr-hero" id="srHeroList"></div>
+              <div class="sr-extra" id="srExtraList"></div>
               <div class="sr-foot" id="srFootMeta"></div>
             </div>
 
@@ -2268,12 +2405,18 @@
             <div class="toolbar">
               <div class="seg-group" id="patrolFilterGroup">
                 <button type="button" class="seg-btn active" data-filter="all">全部 <span id="cntAll">27</span></button>
+                <button type="button" class="seg-btn" data-filter="onduty" id="filterOnDutyBtn">应在岗 <span id="cntOnDuty">0</span></button>
                 <button type="button" class="seg-btn" data-filter="absent">今日休 <span id="cntAbsent">0</span></button>
                 <button type="button" class="seg-btn" data-filter="used">本月已休 <span id="cntUsed">0</span></button>
                 <button type="button" class="seg-btn" data-filter="fullquota">满两天 <span id="cntFullQuota">0</span></button>
                 <button type="button" class="seg-btn" data-filter="over">超额 <span id="cntOver">0</span></button>
+                <button type="button" class="seg-btn" data-filter="otswap">加/调 <span id="cntOtSwap">0</span></button>
               </div>
-              <span id="lockModeTip" style="font-size:11.5px;color:var(--text-3);">🔒 防误触锁定中（点人名看档案）</span>
+              <div class="toolbar-right-slot">
+                <span id="lockModeTip" style="font-size:11.5px;color:var(--text-3);">🔒 防误触锁定中（点人名看档案）</span>
+                <button type="button" class="btn btn-sm btn-ok" id="quickOtBtn" style="display:none;">+ 记加班</button>
+                <button type="button" class="btn btn-sm btn-swap" id="quickSwapBtn" style="display:none;">+ 记调班</button>
+              </div>
             </div>
 
             <!-- Single-Line Department Category Strip + Group/Flat Toggle -->
@@ -2337,6 +2480,8 @@
                   <span style="display:inline-flex;align-items:center;gap:4px;"><span class="matrix-cell c-AM" style="display:inline-block;width:13px;height:13px;"></span> 上午休</span>
                   <span style="display:inline-flex;align-items:center;gap:4px;"><span class="matrix-cell c-PM" style="display:inline-block;width:13px;height:13px;"></span> 下午休</span>
                   <span style="display:inline-flex;align-items:center;gap:4px;"><span class="matrix-cell c-FULL" style="display:inline-block;width:13px;height:13px;"></span> 全天休</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;"><span class="matrix-cell c-OT" style="display:inline-block;width:13px;height:13px;line-height:11px;font-size:10px;">+</span> 加班</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;"><span class="matrix-cell c-SWAP" style="display:inline-block;width:13px;height:13px;line-height:11px;font-size:9px;">调</span> 调班</span>
                 </div>
               </div>
               <div class="table-wrap" id="matrixContainer"></div>
@@ -2363,9 +2508,15 @@
               </div>
             </div>
 
-            <div class="card">
-              <div class="card-head"><div class="card-title">本月已满两天 / 超额人员清单</div></div>
-              <div class="card-body" id="watchQuotaBox"></div>
+            <div class="charts-grid" style="grid-template-columns:1fr 1fr;margin-bottom:0;">
+              <div class="card">
+                <div class="card-head"><div class="card-title">本月已满两天 / 超额人员清单</div></div>
+                <div class="card-body" id="watchQuotaBox"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div class="card-title">本月加班与调班明细</div></div>
+                <div class="card-body" id="watchOtSwapBox"></div>
+              </div>
             </div>
 
             <div class="quiet-corner">
@@ -2386,7 +2537,9 @@
               <select class="select input-sm" id="ledgerEmpFilter"><option value="">全部员工</option></select>
               <select class="select input-sm" id="ledgerTypeFilter">
                 <option value="">全部类型</option>
-                <option value="LEAVE">正常录入</option>
+                <option value="LEAVE">休假录入</option>
+                <option value="OVERTIME">加班登记</option>
+                <option value="SWAP">调班登记</option>
                 <option value="REVERSAL">红字冲销</option>
                 <option value="PATROL">在岗签章</option>
                 <option value="CARRYOVER">遗留假调整</option>
@@ -2427,7 +2580,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.20 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.22 · 归位/拉新</button>
             </div>
           </header>
 
@@ -2513,9 +2666,15 @@
                 <div class="card-head">
                   <div>
                     <div class="card-title">食堂员工名册（在职 <span id="activeStaffCnt">27</span> 人）</div>
-                    <div class="card-desc">月休标准两天整 · 点左侧头像可框选裁剪，支持集体照连裁</div>
+                    <div class="card-desc">月休两天整 · 支持头像裁剪与班次排班</div>
                   </div>
-                  <button type="button" class="btn btn-sm btn-accent" id="batchGroupPhotoBtn">集体照裁头像</button>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <div class="seg-group" id="staffModeGroup">
+                      <button type="button" class="seg-btn active" data-staff-mode="profile">资料</button>
+                      <button type="button" class="seg-btn" data-staff-mode="shift">班次</button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-accent" id="batchGroupPhotoBtn">集体照裁头像</button>
+                  </div>
                 </div>
                 <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
                   <div class="cat-mgr-box">
@@ -2535,13 +2694,7 @@
                     <button type="button" class="btn btn-sm btn-primary" id="addEmpBtn">添加员工</button>
                   </div>
                   <div>
-                    <div class="staff-list-head">
-                      <span style="text-align:center;">头像</span>
-                      <span>姓名</span>
-                      <span>分类</span>
-                      <span style="text-align:center;">遗留假</span>
-                      <span style="text-align:right;">状态</span>
-                    </div>
+                    <div id="staffManageHead" class="staff-list-head"></div>
                     <div id="staffManageList"></div>
                   </div>
                 </div>
@@ -2652,6 +2805,21 @@
     <div class="drawer-body scroll-y" id="drawerBody"></div>
   </aside>
 
+  <!-- Quick Overtime / Shift-Swap Modal (Unlocked Mode Shortcut) -->
+  <div class="quick-modal" id="quickActionModal" role="dialog" aria-modal="true" aria-label="快捷登记">
+    <div class="quick-dialog">
+      <div class="quick-head">
+        <strong style="font-size:15px;" id="quickModalTitle">登记加班</strong>
+        <button type="button" class="btn btn-sm btn-ghost" id="quickModalCloseBtn">✕</button>
+      </div>
+      <div class="quick-body" id="quickModalBody"></div>
+      <div class="quick-foot">
+        <button type="button" class="btn btn-sm" id="quickModalCancelBtn">取消</button>
+        <button type="button" class="btn btn-sm btn-accent" id="quickModalSaveBtn">确认落账</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Interactive Avatar Cropper Modal (Zoom/Pan + Group Photo Batch Mode) -->
   <div class="crop-modal" id="cropModal" role="dialog" aria-modal="true" aria-label="裁剪头像">
     <div class="crop-dialog">
@@ -2723,7 +2891,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.20';
+    const APP_VERSION = 'v3.22';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -2733,6 +2901,26 @@
     const PERIOD_LABEL = { NONE: '在岗', AM: '上午休', PM: '下午休', FULL: '全天休' };
     const PERIOD_SHORT = { NONE: '在岗', AM: '上午', PM: '下午', FULL: '全天' };
     const PERIOD_DAYS = { NONE: 0, AM: 0.5, PM: 0.5, FULL: 1 };
+
+    const OT_LABEL = {
+      OT_HALF: '加班半天',
+      OT_FULL: '加班全天',
+      OT_HALF_COMP: '加班半天(转调休)',
+      OT_FULL_COMP: '加班全天(转调休)'
+    };
+    const OT_SHORT = {
+      OT_HALF: '加半',
+      OT_FULL: '加全',
+      OT_HALF_COMP: '加半',
+      OT_FULL_COMP: '加全'
+    };
+    const OT_DAYS = { OT_HALF: 0.5, OT_FULL: 1, OT_HALF_COMP: 0.5, OT_FULL_COMP: 1 };
+    const SWAP_LABEL = {
+      SWAP_EXCHANGE: '互换班',
+      SWAP_SHIFT: '调时段',
+      SWAP_COVER: '替班顶岗'
+    };
+    function isCompOvertime(p) { return p === 'OT_HALF_COMP' || p === 'OT_FULL_COMP'; }
 
     const $ = (sel) => document.querySelector(sel);
     const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -2768,7 +2956,13 @@
 
     function getEntryDays(e) {
       if (e.type === 'LEAVE') return PERIOD_DAYS[e.period] || 0;
-      if (e.type === 'REVERSAL') return -(PERIOD_DAYS[e.period] || 0);
+      if (e.type === 'OVERTIME') return OT_DAYS[e.period] || roundHalf(e.delta || 0);
+      if (e.type === 'SWAP') return 0;
+      if (e.type === 'REVERSAL') {
+        if (OT_DAYS[e.period]) return -OT_DAYS[e.period];
+        if (PERIOD_DAYS[e.period]) return -PERIOD_DAYS[e.period];
+        return 0;
+      }
       if (e.type === 'CARRYOVER') return e.unit === 'DAY' ? roundHalf(e.delta) : roundHalf((Number(e.delta) || 0) / 2);
       return 0;
     }
@@ -3007,29 +3201,102 @@
       }, { passive: false });
     }
 
-    // ---------- Data Store (Strictly Non-Destructive: Never Overwrites Local User Data) ----------
+    // ---------- Shift Schedule Presets & Live Status Engine ----------
+    const SHIFT_PRESETS = [
+      { id: 'S_0500',      label: '早中两班', time: '05:00-14:30',           ranges: [[300, 870]] },
+      { id: 'S_0630_1400', label: '早中班',   time: '06:30-14:00',           ranges: [[390, 840]] },
+      { id: 'S_0630_1700', label: '早中晚班', time: '06:30-13:30/17:00-19:30', ranges: [[390, 810], [1020, 1170]] },
+      { id: 'S_0630_1600', label: '三班',     time: '06:30-13:30/16:00-19:30', ranges: [[390, 810], [960, 1170]] },
+      { id: 'S_0830_1630', label: '中晚班',   time: '08:30-13:30/16:30-19:30', ranges: [[510, 810], [990, 1170]] }
+    ];
+    const SHIFT_MAP = Object.fromEntries(SHIFT_PRESETS.map((s) => [s.id, s]));
+
+    // ---------- Data Store (Strictly Non-Destructive: Never Overwrites Existing User Edits) ----------
     const DEFAULT_CATEGORIES = ['厨房', '面房', '职工打饭', '洗碗房', '打饭', '凉菜', '膳食', '保洁'];
 
-    // Used ONLY on a brand-new empty device with no existing localStorage data
+    // [id, name, role, defaultShiftId]
     const DEFAULT_STAFF = [
-      ['emp_01', '小杨', '厨房'],     ['emp_02', '刘翠锋', '面房'],   ['emp_03', '贺荣荣', '打饭'],
-      ['emp_04', '旭锋', '厨房'],     ['emp_05', '老杨', '面房'],     ['emp_06', '郭星', '面房'],
-      ['emp_07', '贺小记', '洗碗房'], ['emp_08', '崔宏伟', '厨房'],   ['emp_09', '龙军', '膳食'],
-      ['emp_10', '杨艳光', '面房'],   ['emp_11', '史瑞杰', '厨房'],   ['emp_12', '刘青凤', '打饭'],
-      ['emp_13', '孔文娟', '职工打饭'],['emp_14', '任玉珍', '面房'],   ['emp_15', '小艳', ''],
-      ['emp_16', '王继林', '保洁'],   ['emp_17', '刘建娥', '面房'],   ['emp_18', '张守花', '面房'],
-      ['emp_19', '张变珍', '洗碗房'], ['emp_20', '雒巧英', '职工打饭'],['emp_21', '马天花', '职工打饭'],
-      ['emp_22', '胡海平', '职工打饭'],['emp_23', '谢贵新', '凉菜'],   ['emp_24', '董伟', '厨房'],
-      ['emp_25', '吕青照', '厨房'],   ['emp_26', '张五海', '厨房'],   ['emp_27', '彭锋', '洗碗房']
+      ['emp_01', '小杨',   '厨房',     'S_0830_1630'],
+      ['emp_02', '刘翠锋', '面房',     'S_0630_1600'],
+      ['emp_03', '贺荣荣', '打饭',     'S_0630_1700'],
+      ['emp_04', '旭锋',   '厨房',     'S_0630_1600'],
+      ['emp_05', '老杨',   '面房',     'S_0500'],
+      ['emp_06', '郭星',   '面房',     'S_0500'],
+      ['emp_07', '贺小记', '洗碗房',   'S_0630_1700'],
+      ['emp_08', '崔宏伟', '厨房',     'S_0830_1630'],
+      ['emp_09', '龙军',   '膳食',     'S_0630_1600'],
+      ['emp_10', '杨艳光', '面房',     'S_0830_1630'],
+      ['emp_11', '史瑞杰', '厨房',     'S_0830_1630'],
+      ['emp_12', '刘青凤', '打饭',     'S_0630_1700'],
+      ['emp_13', '孔文娟', '职工打饭', 'S_0630_1400'],
+      ['emp_14', '任玉珍', '面房',     'S_0830_1630'],
+      ['emp_15', '小艳',   '',         ''],
+      ['emp_16', '王继林', '保洁',     'S_0630_1700'],
+      ['emp_17', '刘建娥', '面房',     'S_0830_1630'],
+      ['emp_18', '张守花', '面房',     'S_0830_1630'],
+      ['emp_19', '张变珍', '洗碗房',   'S_0630_1700'],
+      ['emp_20', '雒巧英', '职工打饭', 'S_0630_1400'],
+      ['emp_21', '马天花', '职工打饭', 'S_0630_1400'],
+      ['emp_22', '胡海平', '职工打饭', 'S_0630_1400'],
+      ['emp_23', '谢贵新', '凉菜',     'S_0830_1630'],
+      ['emp_24', '董伟',   '厨房',     'S_0830_1630'],
+      ['emp_25', '吕青照', '厨房',     'S_0830_1630'],
+      ['emp_26', '张五海', '厨房',     'S_0830_1630'],
+      ['emp_27', '彭锋',   '洗碗房',   'S_0630_1700']
     ];
+
+    const DEFAULT_SHIFT_BY_ID = Object.fromEntries(DEFAULT_STAFF.map(([id, , , sh]) => [id, sh]));
+    const DEFAULT_SHIFT_BY_NAME = Object.fromEntries(DEFAULT_STAFF.map(([, name, , sh]) => [name, sh]));
+    const DEFAULT_SHIFT_BY_ROLE = {
+      '厨房': 'S_0830_1630',
+      '面房': 'S_0830_1630',
+      '凉菜': 'S_0830_1630',
+      '职工打饭': 'S_0630_1400',
+      '打饭': 'S_0630_1700',
+      '保洁': 'S_0630_1700',
+      '洗碗房': 'S_0630_1700',
+      '膳食': 'S_0630_1600'
+    };
+
+    function getShiftPreset(emp) {
+      return (emp && emp.shift && SHIFT_MAP[emp.shift]) ? SHIFT_MAP[emp.shift] : null;
+    }
+
+    // Live shift state for TODAY only (returns null on non-today dates or unscheduled staff)
+    function getLiveShiftState(emp, dateStr) {
+      if (dateStr !== todayStr()) return null;
+      const sh = getShiftPreset(emp);
+      if (!sh || !sh.ranges.length) return null;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      for (const [s, e] of sh.ranges) {
+        if (nowMin >= s && nowMin < e) return { code: 'ON', label: '应在岗' };
+      }
+      if (nowMin < sh.ranges[0][0]) return { code: 'WAIT', label: '未到班' };
+      const lastRange = sh.ranges[sh.ranges.length - 1];
+      if (nowMin >= lastRange[1]) return { code: 'OFF', label: '已下班' };
+      return { code: 'BREAK', label: '午休中' };
+    }
+
+    // True if employee should physically be on duty RIGHT NOW (inside shift AND not excused by current-period leave)
+    function isEmpOnDutyRightNow(emp, effectivePeriod, dateStr) {
+      const st = getLiveShiftState(emp, dateStr);
+      if (!st || st.code !== 'ON') return false;
+      if (effectivePeriod === 'FULL') return false;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      if (effectivePeriod === 'AM' && nowMin < 840) return false;
+      if (effectivePeriod === 'PM' && nowMin >= 840) return false;
+      return true;
+    }
 
     function createDefaultData() {
       return {
-        version: 6,
+        version: 7,
         updatedAt: nowFmt(),
         categories: [...DEFAULT_CATEGORIES],
-        staff: DEFAULT_STAFF.map(([id, name, role]) => ({
-          id, name, role, avatar: '', carryOver: 0, active: true
+        staff: DEFAULT_STAFF.map(([id, name, role, shift]) => ({
+          id, name, role, shift, avatar: '', carryOver: 0, active: true
         })),
         ledger: [],
         chefReports: {}
@@ -3045,6 +3312,14 @@
         if (typeof s.avatar !== 'string') s.avatar = '';
         if (s.role && s.role.trim() && !parsed.categories.includes(s.role.trim())) {
           parsed.categories.push(s.role.trim());
+        }
+        // Only fill missing shift once — NEVER overwrite a shift the user has manually edited!
+        if (s.shift === undefined) {
+          const defShift = DEFAULT_SHIFT_BY_ID[s.id]
+            || DEFAULT_SHIFT_BY_NAME[(s.name || '').trim()]
+            || DEFAULT_SHIFT_BY_ROLE[(s.role || '').trim()]
+            || '';
+          s.shift = defShift;
         }
       }
       return parsed;
@@ -3075,6 +3350,7 @@
     let patrolCategory = ''; // '' = all, '__NONE__' = uncategorized, or category name
     let patrolGrouped = localStorage.getItem(GROUP_MODE_KEY) !== '0'; // default grouped by department!
     let reportCategory = '';
+    let staffManageMode = 'profile';
     let patrolSearch = '';
     let patrolLetter = '';
     let searchPanelOpen = false;
@@ -3181,7 +3457,7 @@
     let autoPushTimer = null;
 
     function saveDB(markDirty = true) {
-      db.version = 6;
+      db.version = 7;
       db.updatedAt = nowFmt();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       if (markDirty) {
@@ -3258,24 +3534,57 @@
       return map;
     }
 
+    function getActiveExtrasForDate(dateStr) {
+      const reversed = getReversedSet();
+      const otByEmp = {};
+      const swapByEmp = {};
+      for (const e of db.ledger) {
+        if (e.date !== dateStr || reversed.has(e.seq)) continue;
+        if (e.type === 'OVERTIME') {
+          if (!otByEmp[e.empId]) otByEmp[e.empId] = [];
+          otByEmp[e.empId].push(e);
+        } else if (e.type === 'SWAP') {
+          if (!swapByEmp[e.empId]) swapByEmp[e.empId] = [];
+          swapByEmp[e.empId].push(e);
+        }
+      }
+      return { otByEmp, swapByEmp };
+    }
+
     function getMonthLeaveStats(ym) {
       const reversed = getReversedSet();
       const byEmp = {};
       const byDay = {};
       const byWeekday = [0, 0, 0, 0, 0, 0, 0];
       const patrolledDays = new Set();
+      const ensureEmp = (id) => {
+        if (!byEmp[id]) byEmp[id] = { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
+        return byEmp[id];
+      };
 
       for (const e of db.ledger) {
         if (!e.date || !e.date.startsWith(ym)) continue;
-        if (e.type === 'PATROL' || (e.type === 'LEAVE' && !reversed.has(e.seq))) patrolledDays.add(e.date);
-        if (e.type === 'LEAVE' && !reversed.has(e.seq)) {
+        if (reversed.has(e.seq)) continue;
+        if (e.type === 'PATROL' || e.type === 'LEAVE' || e.type === 'OVERTIME' || e.type === 'SWAP') {
+          patrolledDays.add(e.date);
+        }
+        if (e.type === 'LEAVE') {
           const daysVal = PERIOD_DAYS[e.period] || 0;
-          if (!byEmp[e.empId]) byEmp[e.empId] = { days: 0, items: [] };
-          byEmp[e.empId].days = roundHalf(byEmp[e.empId].days + daysVal);
-          byEmp[e.empId].items.push({ date: e.date, period: e.period, seq: e.seq, note: e.note, ts: e.ts });
+          const slot = ensureEmp(e.empId);
+          slot.days = roundHalf(slot.days + daysVal);
+          slot.items.push({ date: e.date, period: e.period, seq: e.seq, note: e.note, ts: e.ts });
           const dNum = parseInt(e.date.slice(8, 10), 10);
           byDay[dNum] = roundHalf((byDay[dNum] || 0) + daysVal);
           byWeekday[getWeekday(e.date)] = roundHalf(byWeekday[getWeekday(e.date)] + daysVal);
+        } else if (e.type === 'OVERTIME') {
+          const otVal = OT_DAYS[e.period] || roundHalf(e.delta || 0);
+          const slot = ensureEmp(e.empId);
+          slot.otDays = roundHalf(slot.otDays + otVal);
+          if (isCompOvertime(e.period)) slot.compDays = roundHalf(slot.compDays + otVal);
+          slot.otItems.push({ date: e.date, period: e.period, days: otVal, comp: isCompOvertime(e.period), seq: e.seq, note: e.note, ts: e.ts });
+        } else if (e.type === 'SWAP') {
+          const slot = ensureEmp(e.empId);
+          slot.swapItems.push({ date: e.date, period: e.period, seq: e.seq, note: e.note, ts: e.ts });
         }
       }
       return { byEmp, byDay, byWeekday, patrolledDays };
@@ -3283,7 +3592,7 @@
 
     function isDatePatrolled(dateStr) {
       const reversed = getReversedSet();
-      return db.ledger.some((e) => e.date === dateStr && (e.type === 'PATROL' || (e.type === 'LEAVE' && !reversed.has(e.seq))));
+      return db.ledger.some((e) => e.date === dateStr && !reversed.has(e.seq) && (e.type === 'PATROL' || e.type === 'LEAVE' || e.type === 'OVERTIME' || e.type === 'SWAP'));
     }
 
     function getActiveStaff() { return db.staff.filter((s) => s.active !== false); }
@@ -3344,6 +3653,7 @@
     // ---------- Render: Patrol View with On-Card Leave Date & Time Marks ----------
     let cachedPatrolMonthStats = null;
     let cachedActiveDayMap = null;
+    let cachedActiveExtras = { otByEmp: {}, swapByEmp: {} };
 
     function buildQuotaBarsHtml(previewDays, isOver) {
       const slots = Math.round(previewDays * 2);
@@ -3355,86 +3665,137 @@
     // Compact single-line 4-stage date typography (e.g. "3上 · 9下 · 15上 · 21上") — ZERO capsules, uniform card height!
     const PERIOD_CHAR = { AM: '上', PM: '下', FULL: '全' };
 
-    function buildCardRow2LeftHtml(emp, effectivePeriod, isStaged, previewDays) {
-      const rawItems = (cachedPatrolMonthStats.byEmp[emp.id]?.items) || [];
-      const list = rawItems.filter((it) => it.date !== patrolDate).map((it) => ({
-        date: it.date,
-        period: it.period,
-        isCur: false
-      }));
+    function buildCardRow2LeftHtml(emp, effectivePeriod, isStaged, previewDays, effQuota) {
+      const empStat = cachedPatrolMonthStats.byEmp[emp.id];
+      const rawItems = (empStat && empStat.items) || [];
+      const otItems = (empStat && empStat.otItems) || [];
+      const swapItems = (empStat && empStat.swapItems) || [];
+      const quota = effQuota || MONTHLY_QUOTA;
+
+      const tokens = [];
+      for (const it of rawItems) {
+        if (it.date !== patrolDate) tokens.push({ date: it.date, cls: `m-${it.period}`, text: `${parseInt(it.date.slice(8, 10), 10)}${PERIOD_CHAR[it.period]}`, isCur: false });
+      }
       if (effectivePeriod !== 'NONE') {
-        list.push({ date: patrolDate, period: effectivePeriod, isCur: true });
+        tokens.push({ date: patrolDate, cls: `m-${effectivePeriod}`, text: `${parseInt(patrolDate.slice(8, 10), 10)}${PERIOD_CHAR[effectivePeriod]}`, isCur: true });
+      }
+      for (const ot of otItems) {
+        tokens.push({ date: ot.date, cls: 'm-OT', text: `${parseInt(ot.date.slice(8, 10), 10)}${OT_SHORT[ot.period] || '加'}`, isCur: ot.date === patrolDate });
+      }
+      for (const sw of swapItems) {
+        tokens.push({ date: sw.date, cls: 'm-SWAP', text: `${parseInt(sw.date.slice(8, 10), 10)}调`, isCur: sw.date === patrolDate });
       }
 
       const carry = roundHalf(emp.carryOver || 0);
-      if (!list.length) {
+      if (!tokens.length) {
         return `<span class="cd-rem">满勤 · 余2天${carry > 0 ? ' · 存' + fmtCnDays(carry) : ''}</span>`;
       }
 
-      list.sort((a, b) => a.date.localeCompare(b.date));
-      const dateTokens = list.map((m) => {
-        const dNum = parseInt(m.date.slice(8, 10), 10);
-        return `<span class="cd-item m-${m.period} ${m.isCur ? 'is-cur' : ''}">${dNum}${PERIOD_CHAR[m.period]}</span>`;
-      }).join('<span class="cd-dot">·</span>');
+      tokens.sort((a, b) => a.date.localeCompare(b.date));
+      const tokenHtml = tokens.map((m) => `<span class="cd-item ${m.cls} ${m.isCur ? 'is-cur' : ''}">${m.text}</span>`).join('<span class="cd-dot">·</span>');
 
-      // Show concise remainder only when <= 2 stages (so 3-4 stages always stay spacious on 1 single line!)
       let tail = '';
-      if (previewDays > MONTHLY_QUOTA) {
-        tail = `<span class="cd-rem over">超${fmtCnDays(previewDays - MONTHLY_QUOTA)}</span>`;
-      } else if (previewDays === MONTHLY_QUOTA) {
-        tail = list.length <= 2 ? `<span class="cd-rem">满两天</span>` : '';
-      } else if (list.length <= 2) {
-        tail = `<span class="cd-rem">余${fmtCnDays(roundHalf(MONTHLY_QUOTA - previewDays))}</span>`;
+      if (previewDays > quota) {
+        tail = `<span class="cd-rem over">超${fmtCnDays(previewDays - quota)}</span>`;
+      } else if (previewDays === quota) {
+        tail = tokens.length <= 2 ? `<span class="cd-rem">${quota > MONTHLY_QUOTA ? '满' + fmtCnDays(quota) : '满两天'}</span>` : '';
+      } else if (tokens.length <= 2) {
+        tail = `<span class="cd-rem">余${fmtCnDays(roundHalf(quota - previewDays))}</span>`;
       }
 
-      return `${dateTokens}${tail ? '<span class="cd-dot">·</span>' + tail : ''}`;
+      return `${tokenHtml}${tail ? '<span class="cd-dot">·</span>' + tail : ''}`;
     }
 
-    function buildCardStatusHtml(effectivePeriod) {
-      if (effectivePeriod === 'NONE') return `<span class="emp-status-txt">在岗</span>`;
-      return `<span class="emp-status-txt st-${effectivePeriod}">${PERIOD_LABEL[effectivePeriod]}</span>`;
+    function buildCardStatusHtml(effectivePeriod, empId) {
+      const hasOtToday = Boolean(cachedActiveExtras.otByEmp[empId]?.length);
+      const hasSwapToday = Boolean(cachedActiveExtras.swapByEmp[empId]?.length);
+      if (effectivePeriod !== 'NONE') {
+        const suffix = hasSwapToday ? '·调' : (hasOtToday ? '·加' : '');
+        return `<span class="emp-status-txt st-${effectivePeriod}">${PERIOD_LABEL[effectivePeriod]}${suffix}</span>`;
+      }
+      if (hasOtToday) {
+        const otEntry = cachedActiveExtras.otByEmp[empId][0];
+        const txt = (OT_DAYS[otEntry.period] || 0) >= 1 ? '加班全天' : '加班半天';
+        return `<span class="emp-status-txt st-OT">${txt}${hasSwapToday ? '·调' : ''}</span>`;
+      }
+      if (hasSwapToday) {
+        return `<span class="emp-status-txt st-SWAP">调班</span>`;
+      }
+      const emp = getStaffById(empId);
+      const liveShift = getLiveShiftState(emp, patrolDate);
+      if (liveShift) {
+        if (liveShift.code === 'ON') return `<span class="emp-status-txt st-ON">应在岗</span>`;
+        return `<span class="emp-status-txt st-IDLE">${liveShift.label}</span>`;
+      }
+      return `<span class="emp-status-txt">在岗</span>`;
     }
 
     function getPatrolSnapshot() {
       const activeStaff = getActiveStaff();
       const ym = patrolDate.slice(0, 7);
-      let todayAbsentList = [];
+      let todayAbsentList = [], todayOtList = [], todaySwapList = [];
       let monthUsedPeople = 0, monthDaysTotal = 0;
-      let cntOver = 0, cntFullQuota = 0;
+      let monthOtPeople = 0, monthOtDays = 0, monthSwapCount = 0;
+      let cntOver = 0, cntFullQuota = 0, cntOtSwapPeople = 0, cntOnDuty = 0;
+      const isViewingToday = (patrolDate === todayStr());
 
       const empStates = activeStaff.map((emp, idx) => {
+        const empStat = cachedPatrolMonthStats.byEmp[emp.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
         const committedEntry = cachedActiveDayMap[emp.id];
         const committed = committedEntry ? committedEntry.period : 'NONE';
         const effective = stagedChanges[emp.id] !== undefined ? stagedChanges[emp.id] : committed;
         const isStaged = stagedChanges[emp.id] !== undefined && stagedChanges[emp.id] !== committed;
-        const usedMonthCommitted = (cachedPatrolMonthStats.byEmp[emp.id]?.days) || 0;
-        const previewDays = Math.max(0, roundHalf(usedMonthCommitted + (PERIOD_DAYS[effective] - PERIOD_DAYS[committed])));
-        const isOver = previewDays > MONTHLY_QUOTA;
-        const isFullQuota = previewDays === MONTHLY_QUOTA;
+        const previewDays = Math.max(0, roundHalf(empStat.days + (PERIOD_DAYS[effective] - PERIOD_DAYS[committed])));
+        const effQuota = roundHalf(MONTHLY_QUOTA + (empStat.compDays || 0));
+        const isOver = previewDays > effQuota;
+        const isFullQuota = previewDays === effQuota;
+        const hasOtSwap = empStat.otItems.length > 0 || empStat.swapItems.length > 0;
+        const otToday = cachedActiveExtras.otByEmp[emp.id] || [];
+        const swapToday = cachedActiveExtras.swapByEmp[emp.id] || [];
+        const liveShift = getLiveShiftState(emp, patrolDate);
+        const onDutyNow = isEmpOnDutyRightNow(emp, effective, patrolDate);
+        const shiftIdle = Boolean(liveShift && liveShift.code !== 'ON' && effective === 'NONE' && !otToday.length && !swapToday.length);
 
         monthDaysTotal = roundHalf(monthDaysTotal + previewDays);
         if (previewDays > 0) monthUsedPeople++;
         if (isOver) cntOver++;
         else if (isFullQuota) cntFullQuota++;
+        if (empStat.otItems.length) { monthOtPeople++; monthOtDays = roundHalf(monthOtDays + empStat.otDays); }
+        monthSwapCount += empStat.swapItems.length;
+        if (hasOtSwap) cntOtSwapPeople++;
+        if (onDutyNow) cntOnDuty++;
 
-        if (effective !== 'NONE') {
-          todayAbsentList.push({ emp, period: effective, isStaged, previewDays });
-        }
-        return { emp, idx, committed, effective, isStaged, previewDays, isOver, isFullQuota };
+        if (effective !== 'NONE') todayAbsentList.push({ emp, period: effective, isStaged, previewDays });
+        for (const ot of otToday) todayOtList.push({ emp, entry: ot });
+        for (const sw of swapToday) todaySwapList.push({ emp, entry: sw });
+
+        return {
+          emp, idx, committed, effective, isStaged, previewDays, effQuota,
+          isOver, isFullQuota, hasOtSwap, hasOtToday: otToday.length > 0, hasSwapToday: swapToday.length > 0,
+          onDutyNow, shiftIdle
+        };
       });
 
       const pOrder = { FULL: 0, AM: 1, PM: 2 };
       todayAbsentList.sort((a, b) => pOrder[a.period] - pOrder[b.period]);
 
-      return { ym, activeStaff, empStates, todayAbsentList, monthUsedPeople, monthDaysTotal, cntOver, cntFullQuota };
+      return {
+        ym, isViewingToday, activeStaff, empStates,
+        todayAbsentList, todayOtList, todaySwapList,
+        monthUsedPeople, monthDaysTotal, monthOtPeople, monthOtDays, monthSwapCount,
+        cntOver, cntFullQuota, cntOtSwapPeople, cntOnDuty
+      };
     }
 
     function renderSummaryRibbon(snap) {
       $('#cntAll').textContent = snap.activeStaff.length;
+      $('#cntOnDuty').textContent = snap.cntOnDuty;
+      $('#filterOnDutyBtn').style.display = snap.isViewingToday ? '' : 'none';
       $('#cntAbsent').textContent = snap.todayAbsentList.length;
       $('#cntUsed').textContent = snap.monthUsedPeople;
       $('#cntFullQuota').textContent = snap.cntFullQuota;
       $('#cntOver').textContent = snap.cntOver;
+      $('#cntOtSwap').textContent = snap.cntOtSwapPeople;
 
       const ribbon = $('#summaryRibbon');
       ribbon.classList.toggle('unlocked', patrolUnlocked);
@@ -3460,7 +3821,7 @@
           <span class="sr-all-ok">✓ 今日全员在岗 <small>${snap.activeStaff.length}人满编</small></span>`;
       }
 
-      // Tier 2: Hero Resting People Tiles (Enlarged 16px Bold Name + Avatar + Full vs Half Visual Weight)
+      // Tier 2: Hero Resting People Grid
       if (snap.todayAbsentList.length) {
         $('#srHeroList').innerHTML = snap.todayAbsentList.map((x) => {
           const avInner = x.emp.avatar
@@ -3483,15 +3844,34 @@
         $('#srHeroList').innerHTML = '';
       }
 
+      // Tier 2b: Today's Overtime & Shift Swap Compact Strip (only shown if any exist today)
+      const exItems = [];
+      snap.todayOtList.forEach((x) => {
+        const lbl = OT_LABEL[x.entry.period] || '加班';
+        exItems.push(`<span class="sr-ex-item ex-ot" data-open-drawer="${x.emp.id}"><strong>${esc(x.emp.name)}</strong><small>${lbl}</small></span>`);
+      });
+      snap.todaySwapList.forEach((x) => {
+        const lbl = SWAP_LABEL[x.entry.period] || '调班';
+        exItems.push(`<span class="sr-ex-item ex-swap" data-open-drawer="${x.emp.id}"><strong>${esc(x.emp.name)}</strong><small>${lbl}</small></span>`);
+      });
+      $('#srExtraList').innerHTML = exItems.join('');
+
       // Tier 3: Quiet Secondary Monthly Progress Footer
       const overHtml = snap.cntOver
         ? `<span class="sr-foot-dot">·</span><span class="ribbon-metric click" data-ribbon-filter="over" style="color:var(--danger);">超额 <strong style="color:var(--danger);">${snap.cntOver}人</strong></span>`
         : '';
+      const otSwapHtml = (snap.monthOtDays > 0 || snap.monthSwapCount > 0)
+        ? `<span class="sr-foot-dot">·</span><span class="ribbon-metric click" data-ribbon-filter="otswap">${snap.monthOtDays > 0 ? `加班 <strong>${fmtCnDays(snap.monthOtDays, '0天')}</strong>` : ''}${snap.monthOtDays > 0 && snap.monthSwapCount > 0 ? ' / ' : ''}${snap.monthSwapCount > 0 ? `调班 <strong>${snap.monthSwapCount}次</strong>` : ''}</span>`
+        : '';
+      const onDutyFootHtml = snap.isViewingToday
+        ? `<span class="ribbon-metric click" data-ribbon-filter="onduty">此刻应在岗 <strong style="color:var(--ok);">${snap.cntOnDuty}人</strong></span><span class="sr-foot-dot">·</span>`
+        : '';
       $('#srFootMeta').innerHTML = `
+        ${onDutyFootHtml}
         <span class="ribbon-metric click" data-ribbon-filter="used">本月已休 <strong>${snap.monthUsedPeople}人</strong>（${fmtCnDays(snap.monthDaysTotal, '0天')}）</span>
         <span class="sr-foot-dot">·</span>
         <span class="ribbon-metric click" data-ribbon-filter="fullquota">满两天 <strong>${snap.cntFullQuota}人</strong></span>
-        ${overHtml}`;
+        ${overHtml}${otSwapHtml}`;
     }
 
     // ---------- Corner Avatar Renderer & Interactive Group-Photo Cropper ----------
@@ -3879,7 +4259,11 @@
     }
 
     function renderEmpCardHtml(d, showCatMini) {
-      const statusClass = d.effective === 'AM' ? 'has-am' : d.effective === 'PM' ? 'has-pm' : d.effective === 'FULL' ? 'has-full' : '';
+      const statusClass = d.effective === 'AM' ? 'has-am'
+        : d.effective === 'PM' ? 'has-pm'
+        : d.effective === 'FULL' ? 'has-full'
+        : d.hasOtToday ? 'has-ot'
+        : d.hasSwapToday ? 'has-swap' : '';
       const catName = getEmpCategory(d.emp);
       const ctrlHtml = patrolUnlocked ? `
         <div class="inline-ctrl">
@@ -3890,7 +4274,7 @@
         </div>` : '';
 
       return `
-        <div class="emp-card ${statusClass} ${d.isStaged ? 'staged' : ''} ${!patrolUnlocked ? 'clickable' : ''}" data-card-emp="${d.emp.id}">
+        <div class="emp-card ${statusClass} ${d.shiftIdle ? 'shift-idle' : ''} ${d.isStaged ? 'staged' : ''} ${!patrolUnlocked ? 'clickable' : ''}" data-card-emp="${d.emp.id}">
           ${d.isStaged ? '<span class="staged-badge">待落账</span>' : ''}
           <div class="emp-head">
             <div class="emp-name-row">
@@ -3898,10 +4282,10 @@
               <span class="emp-name">${esc(d.emp.name)}</span>
               ${showCatMini && catName ? `<span class="emp-cat-mini">${esc(catName)}</span>` : ''}
             </div>
-            <span class="emp-tag-slot">${buildCardStatusHtml(d.effective)}</span>
+            <span class="emp-tag-slot">${buildCardStatusHtml(d.effective, d.emp.id)}</span>
           </div>
           <div class="quota-row">
-            <div class="card-dates-line">${buildCardRow2LeftHtml(d.emp, d.effective, d.isStaged, d.previewDays)}</div>
+            <div class="card-dates-line">${buildCardRow2LeftHtml(d.emp, d.effective, d.isStaged, d.previewDays, d.effQuota)}</div>
             <div class="quota-bars">${buildQuotaBarsHtml(d.previewDays, d.isOver)}</div>
           </div>
           ${ctrlHtml}
@@ -3917,13 +4301,21 @@
       const committed = cachedActiveDayMap[empId] ? cachedActiveDayMap[empId].period : 'NONE';
       const effective = stagedChanges[empId] !== undefined ? stagedChanges[empId] : committed;
       const isStaged = stagedChanges[empId] !== undefined && stagedChanges[empId] !== committed;
-      const usedMonth = (cachedPatrolMonthStats.byEmp[empId]?.days) || 0;
+      const empStat = cachedPatrolMonthStats.byEmp[empId];
+      const usedMonth = (empStat && empStat.days) || 0;
+      const effQuota = roundHalf(MONTHLY_QUOTA + ((empStat && empStat.compDays) || 0));
       const previewDays = Math.max(0, roundHalf(usedMonth + (PERIOD_DAYS[effective] - PERIOD_DAYS[committed])));
-      const isOver = previewDays > MONTHLY_QUOTA;
+      const isOver = previewDays > effQuota;
+      const hasOtToday = Boolean(cachedActiveExtras.otByEmp[empId]?.length);
+      const hasSwapToday = Boolean(cachedActiveExtras.swapByEmp[empId]?.length);
 
       card.classList.toggle('has-am', effective === 'AM');
       card.classList.toggle('has-pm', effective === 'PM');
       card.classList.toggle('has-full', effective === 'FULL');
+      card.classList.toggle('has-ot', effective === 'NONE' && hasOtToday);
+      card.classList.toggle('has-swap', effective === 'NONE' && !hasOtToday && hasSwapToday);
+      const liveSt = getLiveShiftState(emp, patrolDate);
+      card.classList.toggle('shift-idle', Boolean(liveSt && liveSt.code !== 'ON' && effective === 'NONE' && !hasOtToday && !hasSwapToday));
       card.classList.toggle('staged', isStaged);
 
       let badge = card.querySelector('.staged-badge');
@@ -3937,10 +4329,10 @@
       }
 
       const tagSlot = card.querySelector('.emp-tag-slot');
-      if (tagSlot) tagSlot.innerHTML = buildCardStatusHtml(effective);
+      if (tagSlot) tagSlot.innerHTML = buildCardStatusHtml(effective, empId);
 
       const datesSlot = card.querySelector('.card-dates-line');
-      if (datesSlot) datesSlot.innerHTML = buildCardRow2LeftHtml(emp, effective, isStaged, previewDays);
+      if (datesSlot) datesSlot.innerHTML = buildCardRow2LeftHtml(emp, effective, isStaged, previewDays, effQuota);
 
       const qBars = card.querySelector('.quota-bars');
       if (qBars) qBars.innerHTML = buildQuotaBarsHtml(previewDays, isOver);
@@ -4009,6 +4401,7 @@
       const ym = patrolDate.slice(0, 7);
       cachedPatrolMonthStats = getMonthLeaveStats(ym);
       cachedActiveDayMap = getActiveLeavesForDate(patrolDate);
+      cachedActiveExtras = getActiveExtrasForDate(patrolDate);
       const wkNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
       $('#patrolWeekdayLabel').textContent = `${wkNames[getWeekday(patrolDate)]} · 月休两天`;
 
@@ -4019,21 +4412,30 @@
       $('#lockToggleBtn').textContent = patrolUnlocked ? '退出并锁定' : '开启签到录入';
       $('#lockToggleBtn').className = patrolUnlocked ? 'btn btn-sm' : 'btn btn-primary btn-sm';
       $('#lockModeTip').textContent = patrolUnlocked
-        ? '🔓 录入已解锁：点时段快速暂存，点姓名可改休假日期与明细'
+        ? '🔓 已解锁：点时段划休，或点姓名改期'
         : '🔒 防误触锁定中（点人名看档案）';
       $('#lockModeTip').style.color = patrolUnlocked ? 'var(--accent)' : 'var(--text-3)';
+      $('#quickOtBtn').style.display = patrolUnlocked ? 'inline-flex' : 'none';
+      $('#quickSwapBtn').style.display = patrolUnlocked ? 'inline-flex' : 'none';
 
       renderLetterSearchUI(snap.activeStaff);
+
+      if (patrolFilter === 'onduty' && !snap.isViewingToday) {
+        patrolFilter = 'all';
+        $$('#patrolFilterGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+      }
 
       const cardsData = snap.empStates.filter((d) => {
         const c = getEmpCategory(d.emp);
         if (patrolCategory === '__NONE__' && c) return false;
         if (patrolCategory && patrolCategory !== '__NONE__' && c !== patrolCategory) return false;
         if (!matchesStaffSearch(d.emp, patrolSearch, patrolLetter)) return false;
+        if (patrolFilter === 'onduty') return d.onDutyNow;
         if (patrolFilter === 'absent') return d.effective !== 'NONE';
         if (patrolFilter === 'used') return d.previewDays > 0;
         if (patrolFilter === 'fullquota') return d.isFullQuota;
         if (patrolFilter === 'over') return d.isOver;
+        if (patrolFilter === 'otswap') return d.hasOtSwap;
         return true;
       });
 
@@ -4155,7 +4557,11 @@
         if (amNames.length) lines.push(`· 上午休：${amNames.join('、')}`);
         if (pmNames.length) lines.push(`· 下午休：${pmNames.join('、')}`);
       }
-      lines.push(`· 本月累计：${snap.monthUsedPeople}人已休（共${fmtCnDays(snap.monthDaysTotal, '0天')}），满两天${snap.cntFullQuota}人，超额${snap.cntOver}人`);
+      if (snap.todayOtList.length) lines.push(`· 今日加班：${snap.todayOtList.map((x) => `${x.emp.name}(${OT_LABEL[x.entry.period] || '加班'})`).join('、')}`);
+      if (snap.todaySwapList.length) lines.push(`· 今日调班：${snap.todaySwapList.map((x) => `${x.emp.name}(${x.entry.note || SWAP_LABEL[x.entry.period] || '调班'})`).join('、')}`);
+      const otSummary = snap.monthOtDays > 0 ? `，加班${fmtCnDays(snap.monthOtDays)}` : '';
+      const swapSummary = snap.monthSwapCount > 0 ? `，调班${snap.monthSwapCount}次` : '';
+      lines.push(`· 本月累计：${snap.monthUsedPeople}人已休（共${fmtCnDays(snap.monthDaysTotal, '0天')}），满两天${snap.cntFullQuota}人，超额${snap.cntOver}人${otSummary}${swapSummary}`);
 
       const text = lines.join('\n');
       navigator.clipboard.writeText(text).then(() => toast('已复制今日播报 ✓')).catch(() => prompt('请复制今日播报：', text));
@@ -4189,12 +4595,19 @@
       const staff = sortStaffByCategory(filteredStaff);
 
       let totalDays = 0, usedPeople = 0, fullAttend = 0, fullQuotaList = [], overList = [];
+      let totalOtDays = 0, totalCompDays = 0, otRecords = [], swapRecords = [];
       for (const s of staff) {
-        const d = (stats.byEmp[s.id]?.days) || 0;
+        const info = stats.byEmp[s.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
+        const d = info.days;
+        const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
         totalDays = roundHalf(totalDays + d);
+        totalOtDays = roundHalf(totalOtDays + info.otDays);
+        totalCompDays = roundHalf(totalCompDays + info.compDays);
         if (d > 0) usedPeople++; else fullAttend++;
-        if (d > MONTHLY_QUOTA) overList.push({ emp: s, days: d, over: roundHalf(d - MONTHLY_QUOTA) });
-        else if (d === MONTHLY_QUOTA) fullQuotaList.push({ emp: s, days: d });
+        if (d > effQuota) overList.push({ emp: s, days: d, over: roundHalf(d - effQuota), effQuota });
+        else if (d === effQuota) fullQuotaList.push({ emp: s, days: d, effQuota });
+        for (const ot of info.otItems) otRecords.push({ emp: s, ...ot });
+        for (const sw of info.swapItems) swapRecords.push({ emp: s, ...sw });
       }
 
       const tStr = todayStr();
@@ -4208,14 +4621,14 @@
           <div class="kpi-sub">${usedPeople} 人有休假 · 满勤 ${fullAttend} 人</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">本月已满两天</div>
-          <div class="kpi-value">${fullQuotaList.length} <span style="font-size:13px;font-weight:400;color:var(--text-3);">人</span></div>
-          <div class="kpi-sub">已用完当月两天整休假</div>
+          <div class="kpi-label">满两天 / 超额</div>
+          <div class="kpi-value">${fullQuotaList.length} <span style="font-size:13px;font-weight:400;color:var(--text-3);">/</span> <span style="color:${overList.length ? 'var(--danger)' : 'var(--ok)'};">${overList.length}</span> <span style="font-size:13px;font-weight:400;color:var(--text-3);">人</span></div>
+          <div class="kpi-sub">${overList.length ? `超额 ${overList.length} 人需关注` : '全员均在月休额度以内'}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">超两天预警</div>
-          <div class="kpi-value" style="color:${overList.length ? 'var(--danger)' : 'var(--ok)'};">${overList.length} <span style="font-size:13px;font-weight:400;">人</span></div>
-          <div class="kpi-sub">${overList.length ? '超出月休两天标准' : '全员均在标准以内'}</div>
+          <div class="kpi-label">本月加班 / 调班</div>
+          <div class="kpi-value" style="color:${totalOtDays > 0 ? 'var(--ok)' : 'var(--text)'};">${fmtCnDays(totalOtDays, '0天')} <span style="font-size:13px;font-weight:400;color:var(--text-3);">/ ${swapRecords.length}次</span></div>
+          <div class="kpi-sub">${totalCompDays > 0 ? `其中转调休 +${fmtCnDays(totalCompDays)}` : '加班天数 / 调班次数'}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">巡查留痕覆盖</div>
@@ -4232,24 +4645,42 @@
 
       let tbody = '<tbody>';
       for (const emp of staff) {
-        const info = stats.byEmp[emp.id] || { days: 0, items: [] };
-        const dayMap = {};
+        const info = stats.byEmp[emp.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
+        const dayMap = {}, otMap = {}, swMap = {};
         for (const it of info.items) dayMap[parseInt(it.date.slice(8, 10), 10)] = it;
-        const isOver = info.days > MONTHLY_QUOTA;
+        for (const ot of info.otItems) otMap[parseInt(ot.date.slice(8, 10), 10)] = ot;
+        for (const sw of info.swapItems) swMap[parseInt(sw.date.slice(8, 10), 10)] = sw;
+        const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
+        const isOver = info.days > effQuota;
+        const otBadge = info.otDays > 0 ? `<small style="font-size:10px;color:var(--ok);margin-left:3px;">+${fmtCnDays(info.otDays)}</small>` : '';
         tbody += `<tr>
           <td>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;" data-open-drawer="${emp.id}">
               <span style="display:inline-flex;align-items:baseline;gap:4px;"><strong style="font-weight:600;">${esc(emp.name)}</strong>${getEmpCategory(emp) ? `<small style="font-size:10px;color:var(--text-3);">${esc(getEmpCategory(emp))}</small>` : ''}</span>
-              <span style="font-size:11.5px;color:${isOver ? 'var(--danger)' : 'var(--text-3)'};font-weight:${isOver ? '700' : '400'};">${fmtCnDays(info.days, '满勤')}</span>
+              <span style="font-size:11.5px;color:${isOver ? 'var(--danger)' : 'var(--text-3)'};font-weight:${isOver ? '700' : '400'};">${fmtCnDays(info.days, '满勤')}${otBadge}</span>
             </div>
           </td>`;
         for (let d = 1; d <= days; d++) {
           const ds = `${activeMonth}-${pad2(d)}`;
           const wk = getWeekday(ds);
-          const it = dayMap[d];
-          const cls = it ? `matrix-cell c-${it.period}` : `matrix-cell ${(wk === 0 || wk === 6) ? 'wknd' : ''}`;
-          const title = it ? `${emp.name} ${ds} ${PERIOD_LABEL[it.period]}` : `${emp.name} ${ds} 在岗`;
-          tbody += `<td><div class="${cls}" title="${esc(title)}"></div></td>`;
+          const it = dayMap[d], ot = otMap[d], sw = swMap[d];
+          let cls = `matrix-cell ${(wk === 0 || wk === 6) ? 'wknd' : ''}`;
+          let cellText = '';
+          const parts = [];
+          if (it) {
+            cls = `matrix-cell c-${it.period}${(ot || sw) ? ' has-ex-dot' : ''}`;
+            parts.push(PERIOD_LABEL[it.period]);
+          } else if (ot) {
+            cls = 'matrix-cell c-OT';
+            cellText = '+';
+          } else if (sw) {
+            cls = 'matrix-cell c-SWAP';
+            cellText = '调';
+          }
+          if (ot) parts.push(OT_LABEL[ot.period] || '加班');
+          if (sw) parts.push(sw.note || SWAP_LABEL[sw.period] || '调班');
+          const title = parts.length ? `${emp.name} ${ds} ${parts.join(' · ')}` : `${emp.name} ${ds} 在岗`;
+          tbody += `<td><div class="${cls}" title="${esc(title)}">${cellText}</div></td>`;
         }
         tbody += '</tr>';
       }
@@ -4322,6 +4753,25 @@
       $('#watchQuotaBox').innerHTML = watchHtml.length
         ? watchHtml.join('')
         : `<div style="color:var(--text-3);font-size:12.5px;">本月暂无满两天或超额人员。</div>`;
+
+      const otSwHtml = [];
+      otRecords.sort((a, b) => b.date.localeCompare(a.date)).forEach((r) => {
+        otSwHtml.push(`
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;" data-open-drawer="${r.emp.id}">
+            <div style="min-width:0;"><strong>${esc(r.emp.name)}</strong> <span class="mono" style="font-size:11.5px;color:var(--text-3);">${r.date.slice(5)}</span>${r.note ? `<span style="font-size:11.5px;color:var(--text-2);"> · ${esc(r.note)}</span>` : ''}</div>
+            <span class="tag tag-ok">${OT_LABEL[r.period] || '加班'}</span>
+          </div>`);
+      });
+      swapRecords.sort((a, b) => b.date.localeCompare(a.date)).forEach((r) => {
+        otSwHtml.push(`
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;" data-open-drawer="${r.emp.id}">
+            <div style="min-width:0;"><strong>${esc(r.emp.name)}</strong> <span class="mono" style="font-size:11.5px;color:var(--text-3);">${r.date.slice(5)}</span>${r.note ? `<span style="font-size:11.5px;color:var(--text-2);"> · ${esc(r.note)}</span>` : ''}</div>
+            <span class="tag tag-swap">${SWAP_LABEL[r.period] || '调班'}</span>
+          </div>`);
+      });
+      $('#watchOtSwapBox').innerHTML = otSwHtml.length
+        ? otSwHtml.join('')
+        : `<div style="color:var(--text-3);font-size:12.5px;">本月暂无加班或调班记录。</div>`;
     }
 
     // ---------- Render: Ledger (Responsive Desktop Table + Narrow Card List) ----------
@@ -4374,11 +4824,17 @@
         const dVal = getEntryDays(e);
         let typeTag = '', detail = '';
         if (e.type === 'LEAVE') {
-          typeTag = isReversed ? `<span class="tag">已冲销</span>` : `<span class="tag tag-accent">正常录入</span>`;
+          typeTag = isReversed ? `<span class="tag">已冲销</span>` : `<span class="tag tag-accent">休假录入</span>`;
           detail = `<span class="tag tag-${(e.period || '').toLowerCase()}">${PERIOD_LABEL[e.period] || e.period}</span>`;
+        } else if (e.type === 'OVERTIME') {
+          typeTag = isReversed ? `<span class="tag">已冲销</span>` : `<span class="tag tag-ok">加班登记</span>`;
+          detail = `<span class="tag tag-ok">${OT_LABEL[e.period] || '加班'}</span>`;
+        } else if (e.type === 'SWAP') {
+          typeTag = isReversed ? `<span class="tag">已冲销</span>` : `<span class="tag tag-swap">调班登记</span>`;
+          detail = `<span class="tag tag-swap">${SWAP_LABEL[e.period] || '调班'}</span>`;
         } else if (e.type === 'REVERSAL') {
           typeTag = `<span class="tag tag-danger">红字冲销</span>`;
-          detail = `<span style="color:var(--danger);font-weight:500;">冲销 #${String(e.refSeq).padStart(4,'0')} (${fmtSignedCnDays(dVal)})</span>`;
+          detail = `<span style="color:var(--danger);font-weight:500;">冲销 #${String(e.refSeq).padStart(4,'0')}${dVal !== 0 ? ` (${fmtSignedCnDays(dVal)})` : ''}</span>`;
         } else if (e.type === 'PATROL') {
           typeTag = `<span class="tag tag-ok">在岗签章</span>`;
           detail = `<span style="color:var(--ok);font-weight:500;">全员在岗确认</span>`;
@@ -4387,14 +4843,14 @@
           detail = `<span>${fmtSignedCnDays(dVal)}</span>`;
         }
 
-        const canReverse = e.type === 'LEAVE' && !isReversed;
+        const canReverse = (e.type === 'LEAVE' || e.type === 'OVERTIME' || e.type === 'SWAP') && !isReversed;
         const actionHtml = canReverse
           ? `<button type="button" class="btn btn-sm btn-danger" data-open-rev="${e.seq}">冲销</button>`
           : `<span style="font-size:11px;color:var(--text-3);">${isReversed ? '已冲销' : '—'}</span>`;
 
         const revInlineForm = openRevSeq === e.seq ? `
           <div class="rev-panel" style="border-radius:var(--radius-xs);margin-top:4px;">
-            <strong style="color:var(--danger);font-size:12px;">冲销 #${String(e.seq).padStart(4,'0')}（${esc(e.empName)} ${PERIOD_LABEL[e.period]}）：</strong>
+            <strong style="color:var(--danger);font-size:12px;">冲销 #${String(e.seq).padStart(4,'0')}（${esc(e.empName)} ${PERIOD_LABEL[e.period] || OT_LABEL[e.period] || SWAP_LABEL[e.period] || ''}）：</strong>
             <input type="text" class="input input-sm rev-reason-input" placeholder="必填冲销原因（如误判）" style="flex:1;min-width:160px;" />
             <button type="button" class="btn btn-sm btn-danger" data-confirm-rev="${e.seq}">确认</button>
             <button type="button" class="btn btn-sm" data-cancel-rev>取消</button>
@@ -4476,28 +4932,54 @@
         ...db.staff.filter((s) => s.active === false)
       ];
 
-      $('#staffManageList').innerHTML = orderedStaff.map((emp) => {
-        const cv = roundHalf(emp.carryOver || 0);
-        const curCat = getEmpCategory(emp);
-        const opts = `<option value="" ${!curCat ? 'selected' : ''}>未分类</option>` + cats.map((c) =>
-          `<option value="${esc(c)}" ${curCat === c ? 'selected' : ''}>${esc(c)}</option>`
-        ).join('');
-        const avInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
-        return `
-        <div class="staff-row ${emp.active === false ? 'archived' : ''}">
-          <button type="button" class="staff-avatar-btn ${emp.avatar ? 'has-photo' : ''}" data-upload-avatar="${emp.id}" title="点击上传/更换「${esc(emp.name)}」压缩头像">${avInner}</button>
-          <input type="text" class="input input-sm emp-edit-name" data-id="${emp.id}" value="${esc(emp.name)}" />
-          <select class="select input-sm emp-edit-role" data-id="${emp.id}">${opts}</select>
-          <div class="day-stepper">
-            <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="-0.5">−</button>
-            <span class="step-val ${cv === 0 ? 'empty' : ''}">${cv === 0 ? '无' : fmtCnDays(cv)}</span>
-            <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="0.5">+</button>
-          </div>
-          <button type="button" class="btn btn-sm ${emp.active === false ? 'btn-ok' : 'btn-ghost'}" data-toggle-active="${emp.id}" style="padding:4px 7px;">
-            ${emp.active === false ? '恢复' : '归档'}
-          </button>
-        </div>`;
-      }).join('');
+      $$('#staffModeGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.staffMode === staffManageMode));
+      const headEl = $('#staffManageHead');
+
+      if (staffManageMode === 'shift') {
+        headEl.className = 'staff-shift-head';
+        headEl.innerHTML = `<span style="text-align:center;">头像</span><span>姓名 / 部门</span><span>上班班次时间</span>`;
+        $('#staffManageList').innerHTML = orderedStaff.map((emp) => {
+          const avInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
+          const curSh = emp.shift || '';
+          const sOpts = `<option value="" ${!curSh ? 'selected' : ''}>未排班</option>` + SHIFT_PRESETS.map((sh) =>
+            `<option value="${sh.id}" ${curSh === sh.id ? 'selected' : ''}>${sh.label} (${sh.time})</option>`
+          ).join('');
+          return `
+          <div class="staff-shift-row ${emp.active === false ? 'archived' : ''}">
+            <button type="button" class="staff-avatar-btn ${emp.avatar ? 'has-photo' : ''}" data-upload-avatar="${emp.id}">${avInner}</button>
+            <div class="ss-name-col">
+              <span class="ss-name">${esc(emp.name)}</span>
+              <span class="ss-cat">${esc(getEmpCategory(emp) || '未分类')}</span>
+            </div>
+            <select class="select input-sm emp-edit-shift" data-id="${emp.id}">${sOpts}</select>
+          </div>`;
+        }).join('');
+      } else {
+        headEl.className = 'staff-list-head';
+        headEl.innerHTML = `<span style="text-align:center;">头像</span><span>姓名</span><span>分类</span><span style="text-align:center;">遗留假</span><span style="text-align:right;">状态</span>`;
+        $('#staffManageList').innerHTML = orderedStaff.map((emp) => {
+          const cv = roundHalf(emp.carryOver || 0);
+          const curCat = getEmpCategory(emp);
+          const opts = `<option value="" ${!curCat ? 'selected' : ''}>未分类</option>` + cats.map((c) =>
+            `<option value="${esc(c)}" ${curCat === c ? 'selected' : ''}>${esc(c)}</option>`
+          ).join('');
+          const avInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
+          return `
+          <div class="staff-row ${emp.active === false ? 'archived' : ''}">
+            <button type="button" class="staff-avatar-btn ${emp.avatar ? 'has-photo' : ''}" data-upload-avatar="${emp.id}" title="点击上传/更换「${esc(emp.name)}」压缩头像">${avInner}</button>
+            <input type="text" class="input input-sm emp-edit-name" data-id="${emp.id}" value="${esc(emp.name)}" />
+            <select class="select input-sm emp-edit-role" data-id="${emp.id}">${opts}</select>
+            <div class="day-stepper">
+              <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="-0.5">−</button>
+              <span class="step-val ${cv === 0 ? 'empty' : ''}">${cv === 0 ? '无' : fmtCnDays(cv)}</span>
+              <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="0.5">+</button>
+            </div>
+            <button type="button" class="btn btn-sm ${emp.active === false ? 'btn-ok' : 'btn-ghost'}" data-toggle-active="${emp.id}" style="padding:4px 7px;">
+              ${emp.active === false ? '恢复' : '归档'}
+            </button>
+          </div>`;
+        }).join('');
+      }
     }
 
     // ---------- Render: Private Cross-Check ----------
@@ -4591,12 +5073,15 @@
       renderReconKpisOnly();
     }
 
-    // ---------- Employee Drawer (Corner Lock Protected View & Leave/Profile Management) ----------
+    // ---------- Employee Drawer (Corner Lock Protected View & Leave/Overtime/Swap Management) ----------
     let openDrawerEmpId = null;
     let drawerUnlocked = false;
     let drawerMonth = '';
-    let drawerAdding = false;
+    let drawerAddMode = ''; // '' | 'LEAVE' | 'OVERTIME' | 'SWAP'
     let drawerAddPeriod = 'FULL';
+    let drawerOtDur = 'HALF'; // 'HALF' | 'FULL'
+    let drawerOtComp = false;
+    let drawerSwapKind = 'SWAP_EXCHANGE';
     let drawerEditSeq = null;
     let drawerEditPeriod = 'FULL';
     let drawerRevokeSeq = null;
@@ -4613,50 +5098,62 @@
       const isSameEmp = (openDrawerEmpId === empId && opts.preserveState);
       openDrawerEmpId = empId;
       if (!isSameEmp) {
-        // Inherit outer lock state: locked outside => opens safely locked; unlocked outside => ready to edit
         drawerUnlocked = Boolean(patrolUnlocked);
         drawerMonth = opts.month || activeMonth;
-        drawerAdding = false;
+        drawerAddMode = '';
         drawerAddPeriod = 'FULL';
+        drawerOtDur = 'HALF';
+        drawerOtComp = false;
+        drawerSwapKind = 'SWAP_EXCHANGE';
         drawerEditSeq = null;
         drawerRevokeSeq = null;
       }
 
       const canEdit = drawerUnlocked;
       if (!canEdit) {
-        drawerAdding = false;
+        drawerAddMode = '';
         drawerEditSeq = null;
         drawerRevokeSeq = null;
       }
 
-      // Sync Corner Lock Button UI
       const drawerEl = $('#empDrawer');
       const lockBtn = $('#drawerLockBtn');
       if (drawerEl) drawerEl.classList.toggle('drawer-unlocked', canEdit);
       if (lockBtn) {
         lockBtn.classList.toggle('unlocked', canEdit);
         lockBtn.textContent = canEdit ? '🔓 锁定' : '🔒 开锁';
-        lockBtn.title = canEdit ? '点击重新锁定（防误触）' : '点击开锁后才能修改休假与资料';
+        lockBtn.title = canEdit ? '点击重新锁定（防误触）' : '点击开锁后才能修改休假、加班与调班';
       }
 
       const stats = getMonthLeaveStats(drawerMonth);
-      const info = stats.byEmp[empId] || { days: 0, items: [] };
+      const info = stats.byEmp[empId] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
       const sortedItems = [...info.items].sort((a, b) => a.date.localeCompare(b.date));
+      const sortedExtras = [
+        ...info.otItems.map((x) => ({ ...x, recType: 'OVERTIME' })),
+        ...info.swapItems.map((x) => ({ ...x, recType: 'SWAP' }))
+      ].sort((a, b) => a.date.localeCompare(b.date));
+
       const empLedger = db.ledger.filter((e) => e.empId === empId).reverse();
       const cats = getCategories();
       const curCat = getEmpCategory(emp);
       const carryVal = roundHalf(emp.carryOver || 0);
+      const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
 
       $('#drawerEmpName').textContent = emp.name;
       $('#drawerEmpMeta').textContent = `${curCat || '未分类'} · ${drawerMonth} 考勤档案${carryVal > 0 ? ' · 遗留' + fmtCnDays(carryVal) : ''}`;
 
-      const leftQuota = Math.max(0, roundHalf(MONTHLY_QUOTA - info.days));
-      const isOver = info.days > MONTHLY_QUOTA;
+      const leftQuota = Math.max(0, roundHalf(effQuota - info.days));
+      const isOver = info.days > effQuota;
       const drawerAvInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
 
       const catOpts = `<option value="" ${!curCat ? 'selected' : ''}>未分类</option>` + cats.map((c) =>
         `<option value="${esc(c)}" ${curCat === c ? 'selected' : ''}>${esc(c)}</option>`
       ).join('');
+
+      const otherStaffOpts = `<option value="">不指定（单人调班）</option>` + sortStaffByCategory(getActiveStaff())
+        .filter((s) => s.id !== emp.id)
+        .map((s) => `<option value="${s.id}">${esc(s.name)}${getEmpCategory(s) ? '（' + esc(getEmpCategory(s)) + '）' : ''}</option>`)
+        .join('');
 
       const avatarBarHtml = canEdit ? `
         <div class="drawer-avatar-bar">
@@ -4673,9 +5170,15 @@
           <div class="drawer-avatar-box locked">${drawerAvInner}</div>
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
             <div style="font-size:12.5px;font-weight:600;color:var(--text);">${esc(emp.name)} <span style="font-size:11.5px;font-weight:400;color:var(--text-3);">${esc(curCat || '未分类')}</span></div>
-            <div style="font-size:11.5px;color:var(--text-3);">🔒 只读查看中 · 点右上角「开锁」可修改休假与资料</div>
+            <div style="font-size:11.5px;color:var(--text-3);">🔒 只读查看中 · 点右上角「开锁」可改休假/加班/调班</div>
           </div>
         </div>`;
+
+      const curShift = getShiftPreset(emp);
+      const shiftOpts = `<option value="" ${!curShift ? 'selected' : ''}>未排班</option>` + SHIFT_PRESETS.map((sh) =>
+        `<option value="${sh.id}" ${curShift && curShift.id === sh.id ? 'selected' : ''}>${sh.label} (${sh.time})</option>`
+      ).join('');
+      const shiftReadText = curShift ? `${curShift.label} · ${curShift.time}` : '未排班';
 
       const profileGridHtml = canEdit ? `
         <div class="drawer-profile-grid">
@@ -4691,6 +5194,10 @@
               <button type="button" class="step-btn" data-drawer-carry="0.5">+</button>
             </div>
           </div>
+          <div class="dp-shift-row">
+            <span class="dp-lbl">班次</span>
+            <select class="select input-sm" id="drawerShiftSelect" style="flex:1;min-width:0;height:30px;padding:2px 6px;font-size:13.5px;">${shiftOpts}</select>
+          </div>
         </div>` : `
         <div class="drawer-profile-grid">
           <div class="dp-item">
@@ -4701,12 +5208,18 @@
             <span class="dp-lbl">遗留假</span>
             <span class="dp-val ${carryVal === 0 ? 'muted' : ''}">${carryVal === 0 ? '无' : fmtCnDays(carryVal)}</span>
           </div>
+          <div class="dp-shift-row">
+            <span class="dp-lbl">班次</span>
+            <span class="dp-val ${!curShift ? 'muted' : ''}" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;">${esc(shiftReadText)}</span>
+          </div>
         </div>`;
 
       const defaultAddDate = patrolDate.startsWith(drawerMonth) ? patrolDate : `${drawerMonth}-01`;
-      const addFormHtml = (canEdit && drawerAdding) ? `
-        <div class="drawer-add-box" id="drawerAddBox">
-          <div style="font-size:12px;font-weight:650;color:var(--accent);">登记 / 补录休假（任意日期）</div>
+      let addFormHtml = '';
+      if (canEdit && drawerAddMode === 'LEAVE') {
+        addFormHtml = `
+        <div class="drawer-add-box">
+          <div style="font-size:12px;font-weight:650;color:var(--accent);">登记 / 补录休假</div>
           <div class="drawer-form-row">
             <span class="dp-lbl">日期</span>
             <input type="date" class="input input-sm mono" id="drawerAddDateInput" value="${defaultAddDate}" style="flex:1;min-width:140px;" />
@@ -4716,12 +5229,62 @@
             <button type="button" class="dp-seg ${drawerAddPeriod === 'PM' ? 'sel-PM' : ''}" data-dp-val="PM">下午休</button>
             <button type="button" class="dp-seg ${drawerAddPeriod === 'FULL' ? 'sel-FULL' : ''}" data-dp-val="FULL">全天休</button>
           </div>
-          <input type="text" class="input input-sm" id="drawerAddNoteInput" placeholder="备注（选填，如补录休假）" style="width:100%;" />
+          <input type="text" class="input input-sm" id="drawerAddNoteInput" placeholder="备注（选填）" style="width:100%;" />
           <div class="drawer-form-actions">
             <button type="button" class="btn btn-sm btn-ghost" data-drawer-act="cancel-add">取消</button>
-            <button type="button" class="btn btn-sm btn-accent" data-drawer-act="confirm-add">保存登记</button>
+            <button type="button" class="btn btn-sm btn-accent" data-drawer-act="confirm-add">保存休假</button>
           </div>
-        </div>` : '';
+        </div>`;
+      } else if (canEdit && drawerAddMode === 'OVERTIME') {
+        addFormHtml = `
+        <div class="drawer-add-box" style="border-color:rgba(29,110,82,0.42);">
+          <div style="font-size:12px;font-weight:650;color:var(--ok);">登记加班</div>
+          <div class="drawer-form-row">
+            <span class="dp-lbl">日期</span>
+            <input type="date" class="input input-sm mono" id="drawerOtDateInput" value="${defaultAddDate}" style="flex:1;min-width:140px;" />
+          </div>
+          <div class="drawer-period-ctrl cols-2" data-period-group="otdur">
+            <button type="button" class="dp-seg ${drawerOtDur === 'HALF' ? 'sel-OT' : ''}" data-dp-val="HALF">加班半天</button>
+            <button type="button" class="dp-seg ${drawerOtDur === 'FULL' ? 'sel-OT' : ''}" data-dp-val="FULL">加班全天</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);cursor:pointer;">
+            <input type="checkbox" id="drawerOtCompCheck" ${drawerOtComp ? 'checked' : ''} style="width:16px;height:16px;" />
+            <span>计入本月调休额度（本月可休天数相应增加）</span>
+          </label>
+          <input type="text" class="input input-sm" id="drawerOtNoteInput" placeholder="备注（如：节假日顶班 / 晚宴加班）" style="width:100%;" />
+          <div class="drawer-form-actions">
+            <button type="button" class="btn btn-sm btn-ghost" data-drawer-act="cancel-add">取消</button>
+            <button type="button" class="btn btn-sm btn-ok" data-drawer-act="confirm-ot">保存加班</button>
+          </div>
+        </div>`;
+      } else if (canEdit && drawerAddMode === 'SWAP') {
+        addFormHtml = `
+        <div class="drawer-add-box" style="border-color:rgba(110,75,158,0.42);">
+          <div style="font-size:12px;font-weight:650;color:var(--swap);">登记调班</div>
+          <div class="drawer-form-row">
+            <span class="dp-lbl">日期</span>
+            <input type="date" class="input input-sm mono" id="drawerSwapDateInput" value="${defaultAddDate}" style="flex:1;min-width:140px;" />
+          </div>
+          <div class="drawer-period-ctrl" data-period-group="swapkind">
+            <button type="button" class="dp-seg ${drawerSwapKind === 'SWAP_EXCHANGE' ? 'sel-SWAP' : ''}" data-dp-val="SWAP_EXCHANGE">互换班</button>
+            <button type="button" class="dp-seg ${drawerSwapKind === 'SWAP_SHIFT' ? 'sel-SWAP' : ''}" data-dp-val="SWAP_SHIFT">调时段</button>
+            <button type="button" class="dp-seg ${drawerSwapKind === 'SWAP_COVER' ? 'sel-SWAP' : ''}" data-dp-val="SWAP_COVER">替班顶岗</button>
+          </div>
+          <div class="drawer-form-row">
+            <span class="dp-lbl">对调人</span>
+            <select class="select input-sm" id="drawerSwapPartnerSelect" style="flex:1;min-width:0;">${otherStaffOpts}</select>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);cursor:pointer;">
+            <input type="checkbox" id="drawerSwapSyncPartner" checked style="width:16px;height:16px;" />
+            <span>选了对调人时，同时在对方档案写入调班留痕</span>
+          </label>
+          <input type="text" class="input input-sm" id="drawerSwapNoteInput" placeholder="说明（如：上午换下午 / 休息日互换）" style="width:100%;" />
+          <div class="drawer-form-actions">
+            <button type="button" class="btn btn-sm btn-ghost" data-drawer-act="cancel-add">取消</button>
+            <button type="button" class="btn btn-sm btn-swap" data-drawer-act="confirm-swap">保存调班</button>
+          </div>
+        </div>`;
+      }
 
       const leaveListHtml = sortedItems.length ? sortedItems.map((it) => {
         const isEditing = canEdit && drawerEditSeq === it.seq;
@@ -4777,24 +5340,61 @@
             ${editPanel}
             ${revokePanel}
           </div>`;
-      }).join('') : `<div class="notice-box">${drawerMonth} 暂无休假记录（满勤）。${canEdit ? '点上方「+ 登记休假」可直接补录。' : ''}</div>`;
+      }).join('') : `<div class="notice-box">${drawerMonth} 暂无休假记录（满勤）。${canEdit ? '点上方「+ 休假」可直接补录。' : ''}</div>`;
 
-      const addToggleBtnHtml = canEdit
-        ? `<button type="button" class="btn btn-sm ${drawerAdding ? '' : 'btn-accent'}" data-drawer-act="toggle-add">${drawerAdding ? '收起' : '+ 登记休假'}</button>`
-        : '';
+      const extrasListHtml = sortedExtras.length ? sortedExtras.map((ex) => {
+        const isOt = ex.recType === 'OVERTIME';
+        const isRevoking = canEdit && drawerRevokeSeq === ex.seq;
+        const lbl = isOt ? (OT_LABEL[ex.period] || '加班') : (SWAP_LABEL[ex.period] || '调班');
+        const revokePanel = isRevoking ? `
+          <div class="drawer-inline-form" style="background:var(--danger-soft);">
+            <div style="font-size:12px;font-weight:600;color:var(--danger);">撤销 ${ex.date}「${lbl}」？（将生成红字冲销留痕）</div>
+            <input type="text" class="input input-sm" id="drawerRevokeReasonInput" placeholder="原因（选填）" style="width:100%;" />
+            <div class="drawer-form-actions">
+              <button type="button" class="btn btn-sm" data-drawer-act="cancel-revoke">取消</button>
+              <button type="button" class="btn btn-sm btn-danger" data-drawer-act="confirm-revoke" data-seq="${ex.seq}">确认撤销</button>
+            </div>
+          </div>` : '';
+        return `
+          <div class="drawer-leave-card ${isOt ? 'c-OT' : 'c-SWAP'}">
+            <div class="dl-row">
+              <div class="dl-info">
+                <div class="dl-top">
+                  <span class="dl-date mono">${ex.date}</span>
+                  <span class="tag ${isOt ? 'tag-ok' : 'tag-swap'}">${lbl}</span>
+                  ${ex.ts ? `<span class="dl-time mono">${ex.ts.slice(11, 16)}</span>` : ''}
+                </div>
+                ${ex.note ? `<div class="dl-note">${esc(ex.note)}</div>` : ''}
+              </div>
+              ${canEdit ? `<div class="dl-acts"><button type="button" class="dl-act-btn danger" data-drawer-act="open-revoke" data-seq="${ex.seq}">撤销</button></div>` : ''}
+            </div>
+            ${revokePanel}
+          </div>`;
+      }).join('') : '';
+
+      const addBtnsHtml = canEdit ? `
+        <div class="drawer-add-btns">
+          <button type="button" class="btn btn-sm ${drawerAddMode === 'LEAVE' ? 'btn-accent' : ''}" data-drawer-act="mode-leave">+ 休假</button>
+          <button type="button" class="btn btn-sm ${drawerAddMode === 'OVERTIME' ? 'btn-ok' : ''}" data-drawer-act="mode-ot">+ 加班</button>
+          <button type="button" class="btn btn-sm ${drawerAddMode === 'SWAP' ? 'btn-swap' : ''}" data-drawer-act="mode-swap">+ 调班</button>
+        </div>` : '';
 
       $('#drawerBody').innerHTML = `
         ${avatarBarHtml}
         ${profileGridHtml}
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="kpi-card" style="padding:10px 12px;">
-            <div class="kpi-label">${drawerMonth} 已休</div>
-            <div class="kpi-value" style="font-size:19px;color:${isOver ? 'var(--danger)' : 'var(--text)'};">${fmtCnDays(info.days, '满勤')}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div class="kpi-card" style="padding:9px 10px;">
+            <div class="kpi-label">${drawerMonth.slice(5)}月已休</div>
+            <div class="kpi-value" style="font-size:17px;color:${isOver ? 'var(--danger)' : 'var(--text)'};">${fmtCnDays(info.days, '满勤')}</div>
           </div>
-          <div class="kpi-card" style="padding:10px 12px;">
-            <div class="kpi-label">${isOver ? '超出额度' : '本月余假'}</div>
-            <div class="kpi-value" style="font-size:19px;color:${isOver ? 'var(--danger)' : 'var(--ok)'};">${isOver ? '超' + fmtCnDays(info.days - MONTHLY_QUOTA) : fmtCnDays(leftQuota, '已满两天')}</div>
+          <div class="kpi-card" style="padding:9px 10px;">
+            <div class="kpi-label">${isOver ? '超出额度' : '余假'}${info.compDays > 0 ? `(含调)` : ''}</div>
+            <div class="kpi-value" style="font-size:17px;color:${isOver ? 'var(--danger)' : 'var(--ok)'};">${isOver ? '超' + fmtCnDays(info.days - effQuota) : fmtCnDays(leftQuota, '已满')}</div>
+          </div>
+          <div class="kpi-card" style="padding:9px 10px;">
+            <div class="kpi-label">加班 / 调班</div>
+            <div class="kpi-value" style="font-size:15px;margin-top:6px;color:${info.otDays > 0 ? 'var(--ok)' : 'var(--text-2)'};">${fmtCnDays(info.otDays, '0天')}<span style="color:var(--text-3);font-weight:400;">/${info.swapItems.length}次</span></div>
           </div>
         </div>
 
@@ -4802,29 +5402,36 @@
           <div class="drawer-sec-head">
             <div class="drawer-month-nav">
               <button type="button" class="dm-btn" data-drawer-month="-1" title="上个月">◀</button>
-              <span class="dm-lbl mono">${drawerMonth} 休假明细</span>
+              <span class="dm-lbl mono">${drawerMonth} 考勤明细</span>
               <button type="button" class="dm-btn" data-drawer-month="1" title="下个月">▶</button>
             </div>
-            ${addToggleBtnHtml}
+            ${addBtnsHtml}
           </div>
           ${addFormHtml}
           ${leaveListHtml}
+          ${extrasListHtml ? `<div style="margin-top:8px;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px;">加班与调班记录</div>${extrasListHtml}` : ''}
         </div>
 
         <div>
           <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--text-2);">全部历史流水（共 ${empLedger.length} 笔）</div>
           ${empLedger.length ? empLedger.slice(0, 25).map((e) => {
             const dVal = getEntryDays(e);
+            const desc = e.type === 'REVERSAL'
+              ? `<span style="color:var(--danger);">红字冲销 #${String(e.refSeq).padStart(4,'0')}${dVal !== 0 ? ` (${fmtSignedCnDays(dVal)})` : ''}</span>`
+              : e.type === 'CARRYOVER'
+                ? `遗留假调整 ${fmtSignedCnDays(dVal)}`
+                : e.type === 'OVERTIME'
+                  ? `<span style="color:var(--ok);font-weight:600;">${OT_LABEL[e.period] || '加班'}</span>`
+                  : e.type === 'SWAP'
+                    ? `<span style="color:var(--swap);font-weight:600;">${SWAP_LABEL[e.period] || '调班'}</span>`
+                    : `${PERIOD_LABEL[e.period] || e.period}`;
             return `
             <div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;">
               <div style="display:flex;justify-content:space-between;">
                 <strong class="mono">#${String(e.seq).padStart(4,'0')} · ${e.date}</strong>
                 <span class="mono" style="color:var(--text-3);">${e.hash}</span>
               </div>
-              <div style="margin-top:2px;color:var(--text-2);">
-                ${e.type === 'REVERSAL' ? `<span style="color:var(--danger);">红字冲销 #${String(e.refSeq).padStart(4,'0')} (${fmtSignedCnDays(dVal)})</span>` : e.type === 'CARRYOVER' ? `遗留假调整 ${fmtSignedCnDays(dVal)}` : `${PERIOD_LABEL[e.period] || e.period}`}
-                ${e.note ? ` · ${esc(e.note)}` : ''}
-              </div>
+              <div style="margin-top:2px;color:var(--text-2);">${desc}${e.note ? ` · ${esc(e.note)}` : ''}</div>
               <div style="font-size:11px;color:var(--text-3);margin-top:1px;">${e.ts}</div>
             </div>`;
           }).join('') : `<div style="color:var(--text-3);font-size:12px;">暂无历史流水</div>`}
@@ -4837,12 +5444,42 @@
     function closeEmpDrawer() {
       openDrawerEmpId = null;
       drawerUnlocked = false;
-      drawerAdding = false;
+      drawerAddMode = '';
       drawerEditSeq = null;
       drawerRevokeSeq = null;
       $('#empDrawer')?.classList.remove('drawer-unlocked');
       $('#drawerBackdrop').classList.remove('open');
       $('#empDrawer').classList.remove('open');
+    }
+
+    function recordOvertimeEntry(emp, targetDate, durKey, compLeave, note) {
+      const period = durKey === 'FULL'
+        ? (compLeave ? 'OT_FULL_COMP' : 'OT_FULL')
+        : (compLeave ? 'OT_HALF_COMP' : 'OT_HALF');
+      const delta = durKey === 'FULL' ? 1 : 0.5;
+      appendLedgerEntry({
+        type: 'OVERTIME', date: targetDate, empId: emp.id, empName: emp.name,
+        period, delta, note: note || (compLeave ? '加班转调休' : '现场加班登记')
+      });
+    }
+
+    function recordSwapEntry(emp, targetDate, kind, partnerId, syncPartner, note) {
+      const partner = partnerId ? getStaffById(partnerId) : null;
+      const baseNote = partner
+        ? `与 ${partner.name} ${SWAP_LABEL[kind] || '调班'}${note ? ' · ' + note : ''}`
+        : (note || SWAP_LABEL[kind] || '调班');
+      appendLedgerEntry({
+        type: 'SWAP', date: targetDate, empId: emp.id, empName: emp.name,
+        period: kind, delta: 0, note: baseNote
+      });
+      if (partner && syncPartner) {
+        const partnerNote = `与 ${emp.name} ${SWAP_LABEL[kind] || '调班'}${note ? ' · ' + note : ''}`;
+        appendLedgerEntry({
+          type: 'SWAP', date: targetDate, empId: partner.id, empName: partner.name,
+          period: kind, delta: 0, note: partnerNote
+        });
+      }
+      return partner;
     }
 
     function drawerSaveNewLeave(emp) {
@@ -4852,7 +5489,7 @@
       const existingOnDate = getActiveLeavesForDate(targetDate)[emp.id];
       if (existingOnDate) {
         if (existingOnDate.period === drawerAddPeriod && (existingOnDate.note || '') === note) {
-          drawerAdding = false;
+          drawerAddMode = '';
           openEmpDrawer(emp.id, { preserveState: true });
           toast('该日已有相同休假记录');
           return;
@@ -4868,15 +5505,42 @@
         period: drawerAddPeriod, delta: PERIOD_DAYS[drawerAddPeriod],
         note: note || '档案直接登记'
       });
-      if (targetDate === patrolDate && stagedChanges[emp.id] !== undefined) {
-        delete stagedChanges[emp.id];
-      }
+      if (targetDate === patrolDate && stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
       drawerMonth = targetDate.slice(0, 7);
-      drawerAdding = false;
+      drawerAddMode = '';
       saveDB(true);
       renderAll();
       openEmpDrawer(emp.id, { preserveState: true });
       toast(`已登记「${emp.name}」${targetDate} ${PERIOD_LABEL[drawerAddPeriod]} ✓`);
+    }
+
+    function drawerSaveOvertime(emp) {
+      const targetDate = ($('#drawerOtDateInput')?.value || '').trim();
+      const comp = Boolean($('#drawerOtCompCheck')?.checked);
+      const note = ($('#drawerOtNoteInput')?.value || '').trim();
+      if (!targetDate) { toast('请选择加班日期'); return; }
+      recordOvertimeEntry(emp, targetDate, drawerOtDur, comp, note);
+      drawerMonth = targetDate.slice(0, 7);
+      drawerAddMode = '';
+      saveDB(true);
+      renderAll();
+      openEmpDrawer(emp.id, { preserveState: true });
+      toast(`已登记「${emp.name}」${drawerOtDur === 'FULL' ? '加班全天' : '加班半天'}${comp ? '(转调休)' : ''} ✓`);
+    }
+
+    function drawerSaveSwap(emp) {
+      const targetDate = ($('#drawerSwapDateInput')?.value || '').trim();
+      const partnerId = ($('#drawerSwapPartnerSelect')?.value || '').trim();
+      const syncPartner = Boolean($('#drawerSwapSyncPartner')?.checked);
+      const note = ($('#drawerSwapNoteInput')?.value || '').trim();
+      if (!targetDate) { toast('请选择调班日期'); return; }
+      const partner = recordSwapEntry(emp, targetDate, drawerSwapKind, partnerId, syncPartner, note);
+      drawerMonth = targetDate.slice(0, 7);
+      drawerAddMode = '';
+      saveDB(true);
+      renderAll();
+      openEmpDrawer(emp.id, { preserveState: true });
+      toast(partner && syncPartner ? `已登记「${emp.name} ↔ ${partner.name}」调班 ✓` : `已登记「${emp.name}」调班 ✓`);
     }
 
     function drawerSaveEditedLeave(emp, seq) {
@@ -4893,7 +5557,6 @@
         return;
       }
 
-      // 1. Reverse original entry cleanly
       const changeDesc = newDate !== orig.date
         ? `改期：${orig.date} ${PERIOD_LABEL[orig.period]} → ${newDate} ${PERIOD_LABEL[drawerEditPeriod]}`
         : `改时段：${PERIOD_LABEL[orig.period]} → ${PERIOD_LABEL[drawerEditPeriod]}`;
@@ -4903,7 +5566,6 @@
         refSeq: orig.seq, note: changeDesc
       });
 
-      // 2. If moving to another date that already has an active leave, reverse that conflict too
       if (newDate !== orig.date) {
         const conflict = getActiveLeavesForDate(newDate)[emp.id];
         if (conflict) {
@@ -4915,16 +5577,13 @@
         }
       }
 
-      // 3. Append new updated leave entry
       appendLedgerEntry({
         type: 'LEAVE', date: newDate, empId: emp.id, empName: emp.name,
         period: drawerEditPeriod, delta: PERIOD_DAYS[drawerEditPeriod],
         note: newNote || changeDesc
       });
 
-      if ((orig.date === patrolDate || newDate === patrolDate) && stagedChanges[emp.id] !== undefined) {
-        delete stagedChanges[emp.id];
-      }
+      if ((orig.date === patrolDate || newDate === patrolDate) && stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
       drawerMonth = newDate.slice(0, 7);
       drawerEditSeq = null;
       saveDB(true);
@@ -4934,22 +5593,130 @@
     }
 
     function drawerConfirmRevokeLeave(emp, seq) {
-      const orig = db.ledger.find((x) => x.seq === seq && x.type === 'LEAVE' && x.empId === emp.id);
+      const orig = db.ledger.find((x) => x.seq === seq && x.empId === emp.id && (x.type === 'LEAVE' || x.type === 'OVERTIME' || x.type === 'SWAP'));
       if (!orig || getReversedSet().has(orig.seq)) { toast('该记录已撤销'); return; }
       const reason = ($('#drawerRevokeReasonInput')?.value || '').trim() || '档案更正撤销';
+      const revDelta = orig.type === 'OVERTIME' ? -(OT_DAYS[orig.period] || 0) : orig.type === 'LEAVE' ? -(PERIOD_DAYS[orig.period] || 0) : 0;
       appendLedgerEntry({
         type: 'REVERSAL', date: orig.date, empId: emp.id, empName: emp.name,
-        period: orig.period, delta: -PERIOD_DAYS[orig.period],
+        period: orig.period, delta: revDelta,
         refSeq: orig.seq, note: reason
       });
-      if (orig.date === patrolDate && stagedChanges[emp.id] !== undefined) {
-        delete stagedChanges[emp.id];
-      }
+      if (orig.type === 'LEAVE' && orig.date === patrolDate && stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
       drawerRevokeSeq = null;
       saveDB(true);
       renderAll();
       openEmpDrawer(emp.id, { preserveState: true });
-      toast(`已撤销 ${orig.date} 休假记录 ✓`);
+      const kindTxt = orig.type === 'OVERTIME' ? '加班' : orig.type === 'SWAP' ? '调班' : '休假';
+      toast(`已撤销 ${orig.date} ${kindTxt}记录 ✓`);
+    }
+
+    // ---------- Quick Overtime / Shift-Swap Modal (From Patrol Unlocked Toolbar) ----------
+    let quickModalMode = ''; // 'OVERTIME' | 'SWAP'
+    let quickOtDur = 'HALF';
+    let quickSwapKind = 'SWAP_EXCHANGE';
+
+    function openQuickActionModal(mode) {
+      quickModalMode = mode;
+      quickOtDur = 'HALF';
+      quickSwapKind = 'SWAP_EXCHANGE';
+      const ordered = sortStaffByCategory(getActiveStaff());
+      const staffOpts = ordered.map((s) => `<option value="${s.id}">${esc(s.name)}${getEmpCategory(s) ? '（' + esc(getEmpCategory(s)) + '）' : ''}</option>`).join('');
+
+      if (mode === 'OVERTIME') {
+        $('#quickModalTitle').textContent = '快捷登记加班';
+        $('#quickModalSaveBtn').className = 'btn btn-sm btn-ok';
+        $('#quickModalSaveBtn').textContent = '保存加班';
+        $('#quickModalBody').innerHTML = `
+          <div class="field">
+            <label>加班员工</label>
+            <select class="select" id="qmEmpSelect">${staffOpts}</select>
+          </div>
+          <div class="field">
+            <label>加班日期</label>
+            <input type="date" class="input mono" id="qmDateInput" value="${patrolDate}" />
+          </div>
+          <div class="field">
+            <label>加班时长</label>
+            <div class="drawer-period-ctrl cols-2" data-qm-group="otdur">
+              <button type="button" class="dp-seg sel-OT" data-qm-val="HALF">加班半天</button>
+              <button type="button" class="dp-seg" data-qm-val="FULL">加班全天</button>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2);cursor:pointer;">
+            <input type="checkbox" id="qmOtCompCheck" style="width:16px;height:16px;" />
+            <span>计入本月调休额度（本月可休天数相应增加）</span>
+          </label>
+          <div class="field">
+            <label>备注（选填）</label>
+            <input type="text" class="input" id="qmNoteInput" placeholder="如：节假日加班 / 顶班" />
+          </div>`;
+      } else {
+        $('#quickModalTitle').textContent = '快捷登记调班';
+        $('#quickModalSaveBtn').className = 'btn btn-sm btn-swap';
+        $('#quickModalSaveBtn').textContent = '保存调班';
+        $('#quickModalBody').innerHTML = `
+          <div class="field">
+            <label>调班员工</label>
+            <select class="select" id="qmEmpSelect">${staffOpts}</select>
+          </div>
+          <div class="field">
+            <label>对调人员（选填）</label>
+            <select class="select" id="qmPartnerSelect"><option value="">不指定（单人调班）</option>${staffOpts}</select>
+          </div>
+          <div class="field">
+            <label>调班日期</label>
+            <input type="date" class="input mono" id="qmDateInput" value="${patrolDate}" />
+          </div>
+          <div class="field">
+            <label>调班方式</label>
+            <div class="drawer-period-ctrl" data-qm-group="swapkind">
+              <button type="button" class="dp-seg sel-SWAP" data-qm-val="SWAP_EXCHANGE">互换班</button>
+              <button type="button" class="dp-seg" data-qm-val="SWAP_SHIFT">调时段</button>
+              <button type="button" class="dp-seg" data-qm-val="SWAP_COVER">替班顶岗</button>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2);cursor:pointer;">
+            <input type="checkbox" id="qmSwapSyncPartner" checked style="width:16px;height:16px;" />
+            <span>同时在对方档案写入调班留痕</span>
+          </label>
+          <div class="field">
+            <label>说明（选填）</label>
+            <input type="text" class="input" id="qmNoteInput" placeholder="如：上午换下午 / 休息日互换" />
+          </div>`;
+      }
+      $('#quickActionModal').classList.add('open');
+    }
+
+    function closeQuickActionModal() {
+      quickModalMode = '';
+      $('#quickActionModal').classList.remove('open');
+    }
+
+    function submitQuickActionModal() {
+      const empId = $('#qmEmpSelect')?.value;
+      const targetDate = ($('#qmDateInput')?.value || '').trim();
+      const note = ($('#qmNoteInput')?.value || '').trim();
+      const emp = getStaffById(empId);
+      if (!emp || !targetDate) { toast('请选择员工与日期'); return; }
+
+      if (quickModalMode === 'OVERTIME') {
+        const comp = Boolean($('#qmOtCompCheck')?.checked);
+        recordOvertimeEntry(emp, targetDate, quickOtDur, comp, note);
+        saveDB(true);
+        closeQuickActionModal();
+        renderAll();
+        toast(`已登记「${emp.name}」${quickOtDur === 'FULL' ? '加班全天' : '加班半天'} ✓`);
+      } else if (quickModalMode === 'SWAP') {
+        let partnerId = ($('#qmPartnerSelect')?.value || '').trim();
+        if (partnerId === emp.id) partnerId = '';
+        const syncPartner = Boolean($('#qmSwapSyncPartner')?.checked);
+        const partner = recordSwapEntry(emp, targetDate, quickSwapKind, partnerId, syncPartner, note);
+        saveDB(true);
+        closeQuickActionModal();
+        renderAll();
+        toast(partner && syncPartner ? `已登记「${emp.name} ↔ ${partner.name}」调班 ✓` : `已登记「${emp.name}」调班 ✓`);
+      }
     }
 
     // ---------- HD PNG Export Engine ----------
@@ -5249,18 +6016,24 @@
     function exportMonthCsv(ym, includeCheck = false) {
       const stats = getMonthLeaveStats(ym), reports = db.chefReports[ym] || {}, staff = sortStaffByCategory(getActiveStaff());
       const lines = includeCheck
-        ? [['姓名', '岗位', '月休标准', '遗留假', '巡查实录', '对比上报', '核对结论', '休假明细(分上下午)']]
-        : [['姓名', '岗位', '月休标准', '遗留假', '本月已休', '余假/超额', '休假明细(分上下午)']];
+        ? [['姓名', '岗位', '月休标准', '遗留假', '巡查实录', '对比上报', '核对结论', '本月加班', '本月调班', '休假明细(分上下午)']]
+        : [['姓名', '岗位', '月休标准', '遗留假', '本月已休', '余假/超额', '本月加班', '本月调班', '休假与加调明细']];
       for (const s of staff) {
-        const info = stats.byEmp[s.id] || { days: 0, items: [] }, actual = info.days;
-        const dates = info.items.map((it) => `${it.date}(${PERIOD_LABEL[it.period]})`).join(' / ') || '全月满勤';
+        const info = stats.byEmp[s.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] }, actual = info.days;
+        const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
+        const leaveStr = info.items.map((it) => `${it.date}(${PERIOD_LABEL[it.period]})`).join(' / ');
+        const otStr = info.otItems.map((ot) => `${ot.date}(${OT_LABEL[ot.period] || '加班'})`).join(' / ');
+        const swStr = info.swapItems.map((sw) => `${sw.date}(${sw.note || SWAP_LABEL[sw.period] || '调班'})`).join(' / ');
+        const combined = [leaveStr, otStr, swStr].filter(Boolean).join('；') || '全月满勤';
+        const otSummary = info.otDays > 0 ? fmtCnDays(info.otDays) : '无';
+        const swSummary = info.swapItems.length > 0 ? `${info.swapItems.length}次` : '无';
         if (includeCheck) {
           const rep = reports[s.id], hasRep = rep !== undefined && rep !== '', diff = hasRep ? roundHalf(Number(rep) - actual) : null;
           const verdict = !hasRep ? '未填' : diff < 0 ? `少报${fmtCnDays(Math.abs(diff))}` : diff > 0 ? `多报${fmtCnDays(diff)}` : '一致';
-          lines.push([s.name, s.role || '', '两天整', s.carryOver ? fmtCnDays(s.carryOver) : '无', fmtCnDays(actual, '满勤'), hasRep ? fmtCnDays(rep, '满勤') : '', verdict, dates]);
+          lines.push([s.name, s.role || '', '两天整', s.carryOver ? fmtCnDays(s.carryOver) : '无', fmtCnDays(actual, '满勤'), hasRep ? fmtCnDays(rep, '满勤') : '', verdict, otSummary, swSummary, leaveStr || '全月满勤']);
         } else {
-          const stText = actual === 0 ? '满勤(余2天)' : actual < MONTHLY_QUOTA ? `余${fmtCnDays(MONTHLY_QUOTA - actual)}` : actual === MONTHLY_QUOTA ? '已满两天' : `超${fmtCnDays(actual - MONTHLY_QUOTA)}`;
-          lines.push([s.name, s.role || '', '两天整', s.carryOver ? fmtCnDays(s.carryOver) : '无', fmtCnDays(actual, '满勤'), stText, dates]);
+          const stText = actual === 0 ? `满勤(余${fmtCnDays(effQuota)})` : actual < effQuota ? `余${fmtCnDays(effQuota - actual)}` : actual === effQuota ? '已满额度' : `超${fmtCnDays(actual - effQuota)}`;
+          lines.push([s.name, s.role || '', '两天整', s.carryOver ? fmtCnDays(s.carryOver) : '无', fmtCnDays(actual, '满勤'), stText, otSummary, swSummary, combined]);
         }
       }
       const csv = '\uFEFF' + lines.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
@@ -5270,19 +6043,25 @@
 
     function copyWechatReport(ym) {
       const stats = getMonthLeaveStats(ym), staff = getActiveStaff();
-      let totalDays = 0, absentLines = [], overLines = [], fullQuotaNames = [];
+      let totalDays = 0, totalOt = 0, absentLines = [], overLines = [], fullQuotaNames = [], otLines = [], swapLines = [];
       for (const s of staff) {
-        const info = stats.byEmp[s.id] || { days: 0, items: [] };
+        const info = stats.byEmp[s.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
+        const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
         totalDays = roundHalf(totalDays + info.days);
+        totalOt = roundHalf(totalOt + info.otDays);
         if (info.days > 0) absentLines.push(`· ${s.name}：${fmtCnDays(info.days)}（${info.items.map((it) => `${it.date.slice(5)}${PERIOD_SHORT[it.period]}`).join('、')}）`);
-        if (info.days > MONTHLY_QUOTA) overLines.push(`· ${s.name}：已休${fmtCnDays(info.days)}（超${fmtCnDays(info.days - MONTHLY_QUOTA)}）`);
-        else if (info.days === MONTHLY_QUOTA) fullQuotaNames.push(s.name);
+        if (info.days > effQuota) overLines.push(`· ${s.name}：已休${fmtCnDays(info.days)}（超${fmtCnDays(info.days - effQuota)}）`);
+        else if (info.days === effQuota) fullQuotaNames.push(s.name);
+        if (info.otDays > 0) otLines.push(`· ${s.name}：${fmtCnDays(info.otDays)}（${info.otItems.map((x) => `${x.date.slice(5)}${OT_SHORT[x.period] || '加'}`).join('、')}）`);
+        if (info.swapItems.length) swapLines.push(`· ${s.name}：${info.swapItems.map((x) => `${x.date.slice(5)}${x.note || SWAP_LABEL[x.period] || '调班'}`).join('；')}`);
       }
       const text = [
         `【食堂考勤月度统计 · ${ym}】`,
-        `在职：${staff.length}人｜月休标准：两天整｜累计休假：${fmtCnDays(totalDays, '0天')}`,
-        fullQuotaNames.length ? `已满两天：${fullQuotaNames.join('、')}` : '已满两天：无',
-        overLines.length ? `\n【超两天预警】\n${overLines.join('\n')}` : '',
+        `在职：${staff.length}人｜月休标准：两天整｜累计休假：${fmtCnDays(totalDays, '0天')}${totalOt > 0 ? '｜加班：' + fmtCnDays(totalOt) : ''}`,
+        fullQuotaNames.length ? `已满额度：${fullQuotaNames.join('、')}` : '已满两天：无',
+        overLines.length ? `\n【超额预警】\n${overLines.join('\n')}` : '',
+        otLines.length ? `\n【本月加班】\n${otLines.join('\n')}` : '',
+        swapLines.length ? `\n【本月调班】\n${swapLines.join('\n')}` : '',
         '',
         absentLines.length ? `【休假明细】\n${absentLines.join('\n')}` : '【休假明细】全月满勤'
       ].filter((v) => v !== '').join('\n');
@@ -5776,19 +6555,39 @@
       $('#drawerBackdrop').addEventListener('click', closeEmpDrawer);
       $('#closeDrawerBtn').addEventListener('click', closeEmpDrawer);
 
+      $('#quickOtBtn').addEventListener('click', () => openQuickActionModal('OVERTIME'));
+      $('#quickSwapBtn').addEventListener('click', () => openQuickActionModal('SWAP'));
+      $('#quickModalCloseBtn').addEventListener('click', closeQuickActionModal);
+      $('#quickModalCancelBtn').addEventListener('click', closeQuickActionModal);
+      $('#quickActionModal').addEventListener('click', (e) => { if (e.target === $('#quickActionModal')) closeQuickActionModal(); });
+      $('#quickModalSaveBtn').addEventListener('click', submitQuickActionModal);
+      $('#quickModalBody').addEventListener('click', (e) => {
+        const seg = e.target.closest('[data-qm-val]');
+        if (!seg) return;
+        const grp = seg.closest('[data-qm-group]');
+        const val = seg.dataset.qmVal;
+        if (!grp) return;
+        if (grp.dataset.qmGroup === 'otdur') {
+          quickOtDur = val;
+          grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-OT' : ''); });
+        } else if (grp.dataset.qmGroup === 'swapkind') {
+          quickSwapKind = val;
+          grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-SWAP' : ''); });
+        }
+      });
+
       $('#drawerLockBtn').addEventListener('click', () => {
         if (!openDrawerEmpId) return;
         drawerUnlocked = !drawerUnlocked;
         if (!drawerUnlocked) {
-          drawerAdding = false;
+          drawerAddMode = '';
           drawerEditSeq = null;
           drawerRevokeSeq = null;
         }
         openEmpDrawer(openDrawerEmpId, { preserveState: true });
-        toast(drawerUnlocked ? '已开锁，可直接修改休假与资料' : '已重新锁定档案（防误触）');
+        toast(drawerUnlocked ? '已开锁，可修改休假、加班与调班' : '已重新锁定档案（防误触）');
       });
 
-      // Drawer Body Delegated Events (Month switching always allowed; all edits strictly require drawerUnlocked)
       $('#drawerBody').addEventListener('click', (e) => {
         const emp = openDrawerEmpId ? getStaffById(openDrawerEmpId) : null;
         if (!emp) return;
@@ -5802,7 +6601,6 @@
           return;
         }
 
-        // Strict lock guard: block any edit action while drawer is locked
         if (!drawerUnlocked) return;
 
         const cBtn = e.target.closest('[data-drawer-carry]');
@@ -5827,11 +6625,20 @@
           const grp = pBtn.closest('[data-period-group]');
           const val = pBtn.dataset.dpVal;
           if (grp) {
-            if (grp.dataset.periodGroup === 'add') drawerAddPeriod = val;
-            else if (grp.dataset.periodGroup === 'edit') drawerEditPeriod = val;
-            grp.querySelectorAll('.dp-seg').forEach((b) => {
-              b.className = 'dp-seg' + (b.dataset.dpVal === val ? ' sel-' + val : '');
-            });
+            const gName = grp.dataset.periodGroup;
+            if (gName === 'add') {
+              drawerAddPeriod = val;
+              grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.dpVal === val ? ' sel-' + val : ''); });
+            } else if (gName === 'edit') {
+              drawerEditPeriod = val;
+              grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.dpVal === val ? ' sel-' + val : ''); });
+            } else if (gName === 'otdur') {
+              drawerOtDur = val;
+              grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.dpVal === val ? ' sel-OT' : ''); });
+            } else if (gName === 'swapkind') {
+              drawerSwapKind = val;
+              grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.dpVal === val ? ' sel-SWAP' : ''); });
+            }
           }
           return;
         }
@@ -5841,21 +6648,26 @@
         const act = actBtn.dataset.drawerAct;
         const seq = Number(actBtn.dataset.seq || 0);
 
-        if (act === 'toggle-add') {
-          drawerAdding = !drawerAdding;
+        if (act === 'mode-leave' || act === 'mode-ot' || act === 'mode-swap') {
+          const targetMode = act === 'mode-leave' ? 'LEAVE' : act === 'mode-ot' ? 'OVERTIME' : 'SWAP';
+          drawerAddMode = (drawerAddMode === targetMode) ? '' : targetMode;
           drawerEditSeq = null;
           drawerRevokeSeq = null;
           openEmpDrawer(emp.id, { preserveState: true });
         } else if (act === 'cancel-add') {
-          drawerAdding = false;
+          drawerAddMode = '';
           openEmpDrawer(emp.id, { preserveState: true });
         } else if (act === 'confirm-add') {
           drawerSaveNewLeave(emp);
+        } else if (act === 'confirm-ot') {
+          drawerSaveOvertime(emp);
+        } else if (act === 'confirm-swap') {
+          drawerSaveSwap(emp);
         } else if (act === 'open-edit') {
           drawerEditSeq = (drawerEditSeq === seq) ? null : seq;
           drawerEditPeriod = actBtn.dataset.period || 'FULL';
           drawerRevokeSeq = null;
-          drawerAdding = false;
+          drawerAddMode = '';
           openEmpDrawer(emp.id, { preserveState: true });
         } else if (act === 'cancel-edit') {
           drawerEditSeq = null;
@@ -5865,7 +6677,7 @@
         } else if (act === 'open-revoke') {
           drawerRevokeSeq = (drawerRevokeSeq === seq) ? null : seq;
           drawerEditSeq = null;
-          drawerAdding = false;
+          drawerAddMode = '';
           openEmpDrawer(emp.id, { preserveState: true });
         } else if (act === 'cancel-revoke') {
           drawerRevokeSeq = null;
@@ -5877,6 +6689,10 @@
 
       $('#drawerBody').addEventListener('change', (e) => {
         if (!drawerUnlocked) return;
+        if (e.target.id === 'drawerOtCompCheck') {
+          drawerOtComp = Boolean(e.target.checked);
+          return;
+        }
         if (e.target.id === 'drawerRoleSelect' && openDrawerEmpId) {
           const emp = getStaffById(openDrawerEmpId);
           if (!emp) return;
@@ -5885,6 +6701,16 @@
           renderAll();
           openEmpDrawer(emp.id, { preserveState: true });
           toast(`「${emp.name}」已归入「${emp.role || '未分类'}」`);
+        }
+        if (e.target.id === 'drawerShiftSelect' && openDrawerEmpId) {
+          const emp = getStaffById(openDrawerEmpId);
+          if (!emp) return;
+          emp.shift = e.target.value.trim();
+          saveDB(true);
+          renderAll();
+          openEmpDrawer(emp.id, { preserveState: true });
+          const sh = getShiftPreset(emp);
+          toast(`「${emp.name}」班次已改为「${sh ? sh.label : '未排班'}」`);
         }
       });
 
@@ -5946,7 +6772,8 @@
           const reason = (panel?.querySelector('.rev-reason-input')?.value || '').trim();
           if (!reason) { toast('请填写红字冲销原因'); return; }
           if (orig) {
-            appendLedgerEntry({ type: 'REVERSAL', date: orig.date, empId: orig.empId, empName: orig.empName, period: orig.period, delta: -PERIOD_DAYS[orig.period], refSeq: orig.seq, note: reason });
+            const revDelta = orig.type === 'OVERTIME' ? -(OT_DAYS[orig.period] || 0) : orig.type === 'LEAVE' ? -(PERIOD_DAYS[orig.period] || 0) : 0;
+            appendLedgerEntry({ type: 'REVERSAL', date: orig.date, empId: orig.empId, empName: orig.empName, period: orig.period, delta: revDelta, refSeq: orig.seq, note: reason });
             openRevSeq = null; saveDB(true); renderAll(); toast(`已冲销 #${String(orig.seq).padStart(4,'0')}`);
           }
         }
@@ -5955,9 +6782,16 @@
       $('#addEmpBtn').addEventListener('click', () => {
         const name = $('#newEmpName').value.trim(), role = $('#newEmpRole').value.trim();
         if (!name) { toast('请输入新员工姓名'); return; }
-        db.staff.push({ id: 'emp_' + Date.now().toString(36), name, role, avatar: '', carryOver: 0, active: true });
+        db.staff.push({ id: 'emp_' + Date.now().toString(36), name, role, shift: DEFAULT_SHIFT_BY_ROLE[role] || '', avatar: '', carryOver: 0, active: true });
         $('#newEmpName').value = ''; $('#newEmpRole').value = '';
         saveDB(true); renderSettings(); toast(`已添加「${name}」`);
+      });
+
+      $('#staffModeGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-staff-mode]');
+        if (!btn) return;
+        staffManageMode = btn.dataset.staffMode;
+        renderSettings();
       });
 
       $('#staffManageList').addEventListener('change', (e) => {
@@ -5972,6 +6806,11 @@
           saveDB(true);
           renderSettings();
           toast(`「${emp.name}」已归入「${emp.role || '未分类'}」`);
+        } else if (el.classList.contains('emp-edit-shift')) {
+          emp.shift = el.value.trim();
+          saveDB(true);
+          const sh = getShiftPreset(emp);
+          toast(`「${emp.name}」班次已设为「${sh ? sh.label : '未排班'}」`);
         }
       });
 
@@ -6184,6 +7023,11 @@
     registerSW();
     renderAll();
     revealWhenGeometrySettled();
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && currentView === 'patrol' && patrolDate === todayStr() && !Object.keys(stagedChanges).length) {
+        renderPatrol();
+      }
+    }, 60000);
   })();
   </script>
 </body>
