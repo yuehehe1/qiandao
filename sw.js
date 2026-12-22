@@ -1,4 +1,4 @@
-const CACHE_NAME = 'canteen-ledger-v3.16';
+const CACHE_NAME = 'canteen-ledger-v3.18';
 
 const CORE_ASSETS = [
   './',
