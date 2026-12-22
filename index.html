@@ -13,6 +13,27 @@
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <script>
+    (function() {
+      var d = document.documentElement;
+      d.classList.add('booting');
+      try {
+        var t = localStorage.getItem('canteen_theme_v3');
+        if (t === 'dark') {
+          d.setAttribute('data-theme', 'dark');
+          var m = document.getElementById('metaThemeColor');
+          if (m) m.setAttribute('content', '#111317');
+        }
+      } catch (e) {}
+      try {
+        if (window.navigator.standalone === true ||
+            (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
+             window.matchMedia('(display-mode: fullscreen)').matches))) {
+          d.classList.add('is-standalone');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -135,14 +156,22 @@
       background: var(--bg);
     }
 
+    /* Hide #app cleanly until launch viewport geometry finishes settling (eliminates iPhone Duo narrow->wide jump) */
+    html.booting #app {
+      opacity: 0;
+      visibility: hidden;
+    }
+
     @media (display-mode: standalone), (display-mode: fullscreen) {
       html, body, #app {
+        width: 100vw;
         height: 100vh;
       }
     }
     html.is-standalone,
     html.is-standalone body,
     html.is-standalone #app {
+      width: 100vw;
       height: 100vh;
     }
 
@@ -333,9 +362,10 @@
     .status-dot.dirty { background: #E29B44; }
     .status-dot.err { background: #E66252; }
 
-    /* Main Container — Non-scrolling frame so Topbar NEVER floats or bounces */
+    /* Main Container — Explicit full remaining width so WebKit never miscomputes flex width on launch */
     .main {
-      flex: 1;
+      flex: 1 1 0%;
+      width: calc(100% - var(--rail-w));
       height: 100%;
       min-width: 0;
       overflow: hidden;
@@ -402,9 +432,7 @@
       flex-direction: column;
       height: 100%;
       overflow: hidden;
-      animation: viewEnter 0.12s var(--ease-out);
     }
-    @keyframes viewEnter { from { opacity: 0; } to { opacity: 1; } }
 
     /* Independent Inner Scroll Area per View (Zero Bounce, Compact Bottom) */
     .content {
@@ -715,7 +743,6 @@
       position: relative;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.13s var(--ease-out), box-shadow 0.13s var(--ease-out), transform 0.09s var(--ease-out);
-      contain: layout style;
     }
     .emp-card.clickable { cursor: pointer; }
     .emp-card.clickable:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
@@ -1272,6 +1299,7 @@
     /* 3. Outer Portrait (466x678pt) & Inner 1/2 Split Screen (381..540pt): Full-width bottom bar + 2-col cards */
     @media (max-width: 540px) {
       .icon-rail { display: none; }
+      .main { width: 100%; }
       .mobile-nav { display: block; }
       .topbar { padding: 8px 12px; gap: 6px; }
       html.is-standalone .topbar { padding-right: 70px; }
@@ -1357,7 +1385,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.11</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.12</button>
         </div>
       </aside>
 
@@ -1368,7 +1396,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.11</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.12</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -1546,7 +1574,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.11 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.12 · 归位/拉新</button>
             </div>
           </header>
 
@@ -1784,7 +1812,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.11';
+    const APP_VERSION = 'v3.12';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -2011,7 +2039,9 @@
           setTimeout(healViewportIfNeeded, 160);
         }
       });
-      window.addEventListener('pageshow', () => {
+      window.addEventListener('pageshow', (e) => {
+        // Only heal on bfcache restore (persisted === true), never cause a redundant cold-start reflow!
+        if (!e.persisted) return;
         detectStandaloneMode();
         scheduleViewportHeal();
         setTimeout(healViewportIfNeeded, 160);
@@ -4055,11 +4085,52 @@
     if ($('#topVersionBtn')) $('#topVersionBtn').textContent = APP_VERSION;
     if ($('#versionForceBtn')) $('#versionForceBtn').textContent = `${APP_VERSION} · 归位/拉新`;
 
+    function revealWhenGeometrySettled() {
+      const startedAt = Date.now();
+      let lastW = 0;
+      let lastMainW = 0;
+      let stableFrames = 0;
+
+      function finishReveal() {
+        recordExpectedHeight();
+        document.documentElement.classList.remove('booting');
+      }
+
+      function tick() {
+        const curW = Math.round(window.visualViewport ? window.visualViewport.width : window.innerWidth);
+        const mainEl = $('#mainScroll');
+        const curMainW = mainEl ? Math.round(mainEl.getBoundingClientRect().width) : curW;
+        const expectedMainW = curW > 540 ? (curW - 56) : curW;
+        const widthLooksConsistent = Math.abs(curMainW - expectedMainW) <= 4;
+
+        if (curW > 0 && curW === lastW && curMainW === lastMainW && widthLooksConsistent) {
+          stableFrames++;
+        } else {
+          stableFrames = 0;
+          lastW = curW;
+          lastMainW = curMainW;
+        }
+
+        // Wait until 2 stable frames after iOS finishes launch-size settle, capped tightly at 220ms
+        if (stableFrames >= 2 || (Date.now() - startedAt) >= 220) {
+          if (!widthLooksConsistent) {
+            reflowAppPreservingScroll();
+          }
+          finishReveal();
+        } else {
+          requestAnimationFrame(tick);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
     initViewportGuard();
     applyTheme(localStorage.getItem(THEME_KEY) || 'light');
     bindEvents();
     registerSW();
     renderAll();
+    revealWhenGeometrySettled();
   })();
   </script>
 </body>
