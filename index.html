@@ -1549,8 +1549,52 @@
       padding-right: 0;
     }
     .drawer.open { transform: translate3d(0, 0, 0); }
-    .drawer-head { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer.drawer-unlocked { border-left-color: var(--accent); }
+    .drawer-head { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .drawer.drawer-unlocked .drawer-head {
+      background: linear-gradient(90deg, var(--accent-soft), var(--surface) 60%);
+      border-bottom-color: var(--accent-border);
+    }
     html.is-standalone .drawer-head { padding-right: 78px; }
+    .drawer-head-acts {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .drawer-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 27px;
+      padding: 0 9px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.09s;
+    }
+    .drawer-lock-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .drawer-lock-btn:active { transform: scale(0.94); }
+    .drawer-lock-btn.unlocked {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .drawer-lock-btn.unlocked { color: #121418; }
+    .dp-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .dp-val.muted { color: var(--text-3); font-weight: 400; }
+    .drawer-avatar-box.locked { cursor: default; }
     .drawer-body { padding: 13px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex: 1; display: flex; flex-direction: column; gap: 13px; }
 
     /* Drawer Full-Parity Leave & Profile Editing Controls */
@@ -2186,7 +2230,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.18</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.19</button>
         </div>
       </aside>
 
@@ -2197,7 +2241,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.18</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.19</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -2386,7 +2430,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.18 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.19 · 归位/拉新</button>
             </div>
           </header>
 
@@ -2600,11 +2644,14 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="empDrawer">
     <div class="drawer-head">
-      <div>
-        <div style="font-size:15.5px;font-weight:650;" id="drawerEmpName">员工姓名</div>
-        <div style="font-size:11.5px;color:var(--text-3);" id="drawerEmpMeta">个人考勤档案</div>
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="drawerEmpName">员工姓名</div>
+        <div style="font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="drawerEmpMeta">个人考勤档案</div>
       </div>
-      <button type="button" class="btn btn-sm btn-ghost" id="closeDrawerBtn">关闭 ✕</button>
+      <div class="drawer-head-acts">
+        <button type="button" class="drawer-lock-btn" id="drawerLockBtn" title="点击开锁后才能修改休假与资料">🔒 开锁</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeDrawerBtn" style="padding:4px 7px;" title="关闭">✕</button>
+      </div>
     </div>
     <div class="drawer-body scroll-y" id="drawerBody"></div>
   </aside>
@@ -2680,7 +2727,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.18';
+    const APP_VERSION = 'v3.19';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -3858,7 +3905,7 @@
       emp.avatar = compressed;
       saveDB(true);
       renderAll();
-      if (openDrawerEmpId === emp.id) openEmpDrawer(emp.id);
+      if (openDrawerEmpId === emp.id) openEmpDrawer(emp.id, { preserveState: true });
 
       const kb = (Math.round((compressed.length * 0.75) / 102.4) / 10).toFixed(1);
 
@@ -4630,8 +4677,9 @@
       renderReconKpisOnly();
     }
 
-    // ---------- Employee Drawer (Full-Parity View & Leave/Profile Management) ----------
+    // ---------- Employee Drawer (Corner Lock Protected View & Leave/Profile Management) ----------
     let openDrawerEmpId = null;
+    let drawerUnlocked = false;
     let drawerMonth = '';
     let drawerAdding = false;
     let drawerAddPeriod = 'FULL';
@@ -4651,11 +4699,30 @@
       const isSameEmp = (openDrawerEmpId === empId && opts.preserveState);
       openDrawerEmpId = empId;
       if (!isSameEmp) {
+        // Inherit outer lock state: locked outside => opens safely locked; unlocked outside => ready to edit
+        drawerUnlocked = Boolean(patrolUnlocked);
         drawerMonth = opts.month || activeMonth;
         drawerAdding = false;
         drawerAddPeriod = 'FULL';
         drawerEditSeq = null;
         drawerRevokeSeq = null;
+      }
+
+      const canEdit = drawerUnlocked;
+      if (!canEdit) {
+        drawerAdding = false;
+        drawerEditSeq = null;
+        drawerRevokeSeq = null;
+      }
+
+      // Sync Corner Lock Button UI
+      const drawerEl = $('#empDrawer');
+      const lockBtn = $('#drawerLockBtn');
+      if (drawerEl) drawerEl.classList.toggle('drawer-unlocked', canEdit);
+      if (lockBtn) {
+        lockBtn.classList.toggle('unlocked', canEdit);
+        lockBtn.textContent = canEdit ? '🔓 锁定' : '🔒 开锁';
+        lockBtn.title = canEdit ? '点击重新锁定（防误触）' : '点击开锁后才能修改休假与资料';
       }
 
       const stats = getMonthLeaveStats(drawerMonth);
@@ -4677,8 +4744,53 @@
         `<option value="${esc(c)}" ${curCat === c ? 'selected' : ''}>${esc(c)}</option>`
       ).join('');
 
+      const avatarBarHtml = canEdit ? `
+        <div class="drawer-avatar-bar">
+          <div class="drawer-avatar-box" data-upload-avatar="${emp.id}" title="点击上传照片">${drawerAvInner}</div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:12px;color:var(--text-2);">${emp.avatar ? '已设置压缩头像（自动同步）' : '暂未上传照片，可框选裁剪压缩'}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" data-upload-avatar="${emp.id}">${emp.avatar ? '更换照片' : '上传照片'}</button>
+              ${emp.avatar ? `<button type="button" class="btn btn-sm btn-ghost" data-clear-avatar="${emp.id}">移除头像</button>` : ''}
+            </div>
+          </div>
+        </div>` : `
+        <div class="drawer-avatar-bar">
+          <div class="drawer-avatar-box locked">${drawerAvInner}</div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <div style="font-size:12.5px;font-weight:600;color:var(--text);">${esc(emp.name)} <span style="font-size:11.5px;font-weight:400;color:var(--text-3);">${esc(curCat || '未分类')}</span></div>
+            <div style="font-size:11.5px;color:var(--text-3);">🔒 只读查看中 · 点右上角「开锁」可修改休假与资料</div>
+          </div>
+        </div>`;
+
+      const profileGridHtml = canEdit ? `
+        <div class="drawer-profile-grid">
+          <div class="dp-item">
+            <span class="dp-lbl">部门</span>
+            <select class="select input-sm" id="drawerRoleSelect" style="flex:1;min-width:0;height:30px;padding:2px 6px;">${catOpts}</select>
+          </div>
+          <div class="dp-item">
+            <span class="dp-lbl">遗留假</span>
+            <div class="day-stepper">
+              <button type="button" class="step-btn" data-drawer-carry="-0.5">−</button>
+              <span class="step-val ${carryVal === 0 ? 'empty' : ''}">${carryVal === 0 ? '无' : fmtCnDays(carryVal)}</span>
+              <button type="button" class="step-btn" data-drawer-carry="0.5">+</button>
+            </div>
+          </div>
+        </div>` : `
+        <div class="drawer-profile-grid">
+          <div class="dp-item">
+            <span class="dp-lbl">部门</span>
+            <span class="dp-val ${!curCat ? 'muted' : ''}">${esc(curCat || '未分类')}</span>
+          </div>
+          <div class="dp-item">
+            <span class="dp-lbl">遗留假</span>
+            <span class="dp-val ${carryVal === 0 ? 'muted' : ''}">${carryVal === 0 ? '无' : fmtCnDays(carryVal)}</span>
+          </div>
+        </div>`;
+
       const defaultAddDate = patrolDate.startsWith(drawerMonth) ? patrolDate : `${drawerMonth}-01`;
-      const addFormHtml = drawerAdding ? `
+      const addFormHtml = (canEdit && drawerAdding) ? `
         <div class="drawer-add-box" id="drawerAddBox">
           <div style="font-size:12px;font-weight:650;color:var(--accent);">登记 / 补录休假（任意日期）</div>
           <div class="drawer-form-row">
@@ -4698,8 +4810,8 @@
         </div>` : '';
 
       const leaveListHtml = sortedItems.length ? sortedItems.map((it) => {
-        const isEditing = drawerEditSeq === it.seq;
-        const isRevoking = drawerRevokeSeq === it.seq;
+        const isEditing = canEdit && drawerEditSeq === it.seq;
+        const isRevoking = canEdit && drawerRevokeSeq === it.seq;
 
         const editPanel = isEditing ? `
           <div class="drawer-inline-form">
@@ -4729,6 +4841,12 @@
             </div>
           </div>` : '';
 
+        const actsHtml = canEdit ? `
+              <div class="dl-acts">
+                <button type="button" class="dl-act-btn" data-drawer-act="open-edit" data-seq="${it.seq}" data-period="${it.period}">修改</button>
+                <button type="button" class="dl-act-btn danger" data-drawer-act="open-revoke" data-seq="${it.seq}">撤销</button>
+              </div>` : '';
+
         return `
           <div class="drawer-leave-card c-${it.period}">
             <div class="dl-row">
@@ -4740,42 +4858,20 @@
                 </div>
                 ${it.note ? `<div class="dl-note">${esc(it.note)}</div>` : ''}
               </div>
-              <div class="dl-acts">
-                <button type="button" class="dl-act-btn" data-drawer-act="open-edit" data-seq="${it.seq}" data-period="${it.period}">修改</button>
-                <button type="button" class="dl-act-btn danger" data-drawer-act="open-revoke" data-seq="${it.seq}">撤销</button>
-              </div>
+              ${actsHtml}
             </div>
             ${editPanel}
             ${revokePanel}
           </div>`;
-      }).join('') : `<div class="notice-box">${drawerMonth} 暂无休假记录（满勤）。点上方「+ 登记休假」可直接补录。</div>`;
+      }).join('') : `<div class="notice-box">${drawerMonth} 暂无休假记录（满勤）。${canEdit ? '点上方「+ 登记休假」可直接补录。' : ''}</div>`;
+
+      const addToggleBtnHtml = canEdit
+        ? `<button type="button" class="btn btn-sm ${drawerAdding ? '' : 'btn-accent'}" data-drawer-act="toggle-add">${drawerAdding ? '收起' : '+ 登记休假'}</button>`
+        : '';
 
       $('#drawerBody').innerHTML = `
-        <div class="drawer-avatar-bar">
-          <div class="drawer-avatar-box" data-upload-avatar="${emp.id}" title="点击上传照片">${drawerAvInner}</div>
-          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
-            <div style="font-size:12px;color:var(--text-2);">${emp.avatar ? '已设置压缩头像（自动同步）' : '暂未上传照片，可框选裁剪压缩'}</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-primary" data-upload-avatar="${emp.id}">${emp.avatar ? '更换照片' : '上传照片'}</button>
-              ${emp.avatar ? `<button type="button" class="btn btn-sm btn-ghost" data-clear-avatar="${emp.id}">移除头像</button>` : ''}
-            </div>
-          </div>
-        </div>
-
-        <div class="drawer-profile-grid">
-          <div class="dp-item">
-            <span class="dp-lbl">部门</span>
-            <select class="select input-sm" id="drawerRoleSelect" style="flex:1;min-width:0;height:30px;padding:2px 6px;">${catOpts}</select>
-          </div>
-          <div class="dp-item">
-            <span class="dp-lbl">遗留假</span>
-            <div class="day-stepper">
-              <button type="button" class="step-btn" data-drawer-carry="-0.5">−</button>
-              <span class="step-val ${carryVal === 0 ? 'empty' : ''}">${carryVal === 0 ? '无' : fmtCnDays(carryVal)}</span>
-              <button type="button" class="step-btn" data-drawer-carry="0.5">+</button>
-            </div>
-          </div>
-        </div>
+        ${avatarBarHtml}
+        ${profileGridHtml}
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div class="kpi-card" style="padding:10px 12px;">
@@ -4795,7 +4891,7 @@
               <span class="dm-lbl mono">${drawerMonth} 休假明细</span>
               <button type="button" class="dm-btn" data-drawer-month="1" title="下个月">▶</button>
             </div>
-            <button type="button" class="btn btn-sm ${drawerAdding ? '' : 'btn-accent'}" data-drawer-act="toggle-add">${drawerAdding ? '收起' : '+ 登记休假'}</button>
+            ${addToggleBtnHtml}
           </div>
           ${addFormHtml}
           ${leaveListHtml}
@@ -4826,9 +4922,11 @@
 
     function closeEmpDrawer() {
       openDrawerEmpId = null;
+      drawerUnlocked = false;
       drawerAdding = false;
       drawerEditSeq = null;
       drawerRevokeSeq = null;
+      $('#empDrawer')?.classList.remove('drawer-unlocked');
       $('#drawerBackdrop').classList.remove('open');
       $('#empDrawer').classList.remove('open');
     }
@@ -5475,7 +5573,7 @@
             emp.avatar = '';
             saveDB(true);
             renderAll();
-            if (openDrawerEmpId === emp.id) openEmpDrawer(emp.id);
+            if (openDrawerEmpId === emp.id) openEmpDrawer(emp.id, { preserveState: true });
             toast(`已移除「${emp.name}」的头像`);
           }
           return;
@@ -5786,7 +5884,19 @@
       $('#drawerBackdrop').addEventListener('click', closeEmpDrawer);
       $('#closeDrawerBtn').addEventListener('click', closeEmpDrawer);
 
-      // Drawer Body Delegated Editing Events (Add / Edit Date & Period / Revoke / Month / CarryOver / Dept)
+      $('#drawerLockBtn').addEventListener('click', () => {
+        if (!openDrawerEmpId) return;
+        drawerUnlocked = !drawerUnlocked;
+        if (!drawerUnlocked) {
+          drawerAdding = false;
+          drawerEditSeq = null;
+          drawerRevokeSeq = null;
+        }
+        openEmpDrawer(openDrawerEmpId, { preserveState: true });
+        toast(drawerUnlocked ? '已开锁，可直接修改休假与资料' : '已重新锁定档案（防误触）');
+      });
+
+      // Drawer Body Delegated Events (Month switching always allowed; all edits strictly require drawerUnlocked)
       $('#drawerBody').addEventListener('click', (e) => {
         const emp = openDrawerEmpId ? getStaffById(openDrawerEmpId) : null;
         if (!emp) return;
@@ -5799,6 +5909,9 @@
           openEmpDrawer(emp.id, { preserveState: true });
           return;
         }
+
+        // Strict lock guard: block any edit action while drawer is locked
+        if (!drawerUnlocked) return;
 
         const cBtn = e.target.closest('[data-drawer-carry]');
         if (cBtn) {
@@ -5871,6 +5984,7 @@
       });
 
       $('#drawerBody').addEventListener('change', (e) => {
+        if (!drawerUnlocked) return;
         if (e.target.id === 'drawerRoleSelect' && openDrawerEmpId) {
           const emp = getStaffById(openDrawerEmpId);
           if (!emp) return;
