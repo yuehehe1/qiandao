@@ -1100,6 +1100,7 @@
     .emp-card.has-full { border-left: 3px solid var(--full); }
     .emp-card.has-ot { border-left: 3px solid var(--ok); }
     .emp-card.has-swap { border-left: 3px solid var(--swap); }
+    .emp-card.has-seen { border-left: 3px solid var(--ok); }
     .emp-card.staged { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 
     .emp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; }
@@ -2233,7 +2234,7 @@
       padding: 6px 8px calc(6px + min(var(--safe-bottom), 14px));
       touch-action: none;
     }
-    .mobile-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .mobile-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
     .m-nav-btn {
       position: relative;
       display: flex;
@@ -2279,6 +2280,249 @@
       #printSheet .p-sig-box { border-top: 1px solid #222; padding-top: 8px; }
     }
 
+    /* Dedicated Walk-Around Patrol Window (Tap-as-You-See Roll Call, Zero Capsules) */
+    .walk-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .walk-sum-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      flex-wrap: wrap;
+    }
+    .walk-sum-left {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .walk-sum-num {
+      font-size: 20px;
+      font-weight: 750;
+      color: var(--ok);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .walk-sum-den {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .walk-sum-rem {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--am);
+      margin-left: 2px;
+    }
+    .walk-sum-rem.done { color: var(--ok); }
+    .walk-prog-track {
+      height: 4px;
+      width: 100%;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .walk-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s var(--ease-out), background-color 0.2s;
+    }
+    .walk-prog-fill.done { background: var(--ok); }
+    .walk-sum-foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .walk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
+      gap: 8px;
+    }
+    .walk-card {
+      align-self: start;
+      height: auto;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 9px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.12s, background-color 0.12s, transform 0.08s;
+    }
+    .walk-card:active { transform: scale(0.975); }
+    .walk-card.is-seen {
+      border-color: rgba(29, 110, 82, 0.34);
+      border-left: 3.5px solid var(--ok);
+      background: var(--ok-soft);
+    }
+    .walk-card.is-leave {
+      border-left: 3px solid var(--full);
+      background: var(--surface-2);
+      opacity: 0.78;
+    }
+    .walk-card.is-leave.lv-AM { border-left-color: var(--am); }
+    .walk-card.is-leave.lv-PM { border-left-color: var(--pm); }
+    .walk-card.is-off {
+      background: var(--surface-2);
+      border-style: dashed;
+      opacity: 0.68;
+    }
+    .walk-card.is-seen.is-leave,
+    .walk-card.is-seen.is-off {
+      opacity: 1;
+      border-style: solid;
+      border-left: 3.5px solid var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .walk-av {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 13.5px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .walk-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .walk-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .walk-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      min-width: 0;
+    }
+    .walk-name {
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .walk-sub {
+      font-size: 11px;
+      color: var(--text-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .walk-card.is-seen .walk-sub { color: var(--ok); font-weight: 600; }
+    .walk-card.is-leave:not(.is-seen) .walk-sub { color: var(--full); font-weight: 600; }
+    .walk-card.is-leave.lv-AM:not(.is-seen) .walk-sub { color: var(--am); }
+    .walk-card.is-leave.lv-PM:not(.is-seen) .walk-sub { color: var(--pm); }
+
+    .walk-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .walk-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .walk-card.is-seen .walk-check {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFF;
+    }
+    .walk-more-btn {
+      width: 22px;
+      height: 24px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .walk-more-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .cat-sec-walk-ok { color: var(--ok); font-weight: 650; }
+    .cat-sec-walk-pend { color: var(--text-2); font-weight: 600; }
+    .walk-leave-btn {
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(188, 67, 50, 0.28);
+      background: var(--full-soft);
+      color: var(--full);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.12s, color 0.12s;
+    }
+    .walk-leave-btn:hover { background: var(--full); color: #FFF; border-color: var(--full); }
+    .cat-room-all-btn {
+      border: 1px solid rgba(29, 110, 82, 0.30);
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-radius: 4px;
+      padding: 1.5px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+      transition: background-color 0.12s, color 0.12s;
+    }
+    .cat-room-all-btn:hover { background: var(--ok); color: #FFF; }
+
+
     /* ===== iPhone Duo Precision Responsive Matrix (Inner / Outer / Split Screen) ===== */
     /* 1. Inner Landscape (951x669pt): 5-col today-leave hero + 4-col staff cards + slim left rail */
     @media (min-width: 860px) and (max-width: 1140px) {
@@ -2287,7 +2531,7 @@
       .sr-av { width: 28px; height: 28px; font-size: 12px; }
       .sr-p-name { font-size: 14px; }
       .sr-p-sub { font-size: 10.5px; }
-      .staff-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .staff-grid, .walk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     }
 
     /* 2. Inner Portrait (669x951pt): 4-col today-leave hero + 3-col staff cards + slim left rail */
@@ -2297,7 +2541,7 @@
       .sr-av { width: 26px; height: 26px; font-size: 11.5px; }
       .sr-p-name { font-size: 13.5px; }
       .sr-p-sub { font-size: 10.5px; }
-      .staff-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .staff-grid, .walk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
       .emp-card { padding: 8px 9px; }
       .emp-avatar { width: 26px; height: 26px; font-size: 11.5px; }
       .emp-name { font-size: 14px; }
@@ -2312,7 +2556,7 @@
       .mobile-nav { display: block; }
       .topbar { padding: 8px 10px; gap: 6px; }
       html.is-standalone .topbar { padding-right: 70px; }
-      html.is-standalone .sr-head { padding-right: 72px; }
+      html.is-standalone .sr-head, html.is-standalone .walk-sum-head { padding-right: 72px; }
       .sr-head { padding: 7px 10px; }
       .sr-count { font-size: 16.5px; }
       .sr-hero {
@@ -2327,7 +2571,10 @@
       .sr-foot { padding: 5px 10px; gap: 8px; }
       .content { padding: 9px 10px 16px; }
       .content.has-commit { padding-bottom: 108px; }
-      .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .staff-grid, .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .walk-card { padding: 7px 8px; gap: 7px; }
+      .walk-av { width: 30px; height: 30px; font-size: 12px; }
+      .walk-name { font-size: 14px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .charts-grid, .settings-grid, .form-grid { grid-template-columns: 1fr; }
       .commit-bar {
@@ -2350,7 +2597,11 @@
       .sr-p-name { font-size: 13px; }
       .sr-p-sub { font-size: 10px; }
       .content { padding: 8px 8px 16px; }
-      .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .staff-grid, .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .walk-card { padding: 6px 7px; gap: 6px; }
+      .walk-av { width: 26px; height: 26px; font-size: 11px; }
+      .walk-name { font-size: 13px; }
+      .walk-check { width: 21px; height: 21px; font-size: 12px; }
       .emp-card { padding: 7px 8px; gap: 5px; }
       .emp-avatar { width: 22px; height: 22px; font-size: 10px; }
       .emp-name { font-size: 13px; }
@@ -2363,8 +2614,8 @@
 
     /* 5. Ultra-Narrow Split (<= 300pt): 1-col crisp cards */
     @media (max-width: 300px) {
-      .sr-hero, .staff-grid { grid-template-columns: 1fr; }
-      html.is-standalone .topbar, html.is-standalone .sr-head { padding-right: 10px; }
+      .sr-hero, .staff-grid, .walk-grid { grid-template-columns: 1fr; }
+      html.is-standalone .topbar, html.is-standalone .sr-head, html.is-standalone .walk-sum-head { padding-right: 10px; }
     }
   </style>
 </head>
@@ -2403,6 +2654,9 @@
           <button type="button" class="rail-btn active" data-view="patrol" data-tip="每日签到" aria-label="每日签到">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg>
           </button>
+          <button type="button" class="rail-btn" data-view="walk" data-tip="现场巡查" aria-label="现场巡查">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg>
+          </button>
           <button type="button" class="rail-btn" data-view="report" data-tip="月度报表" aria-label="月度报表">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
           </button>
@@ -2426,7 +2680,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.23</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.25</button>
         </div>
       </aside>
 
@@ -2437,7 +2691,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.23</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.25</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -2509,6 +2763,60 @@
 
             <!-- High-Density Roster Grid with At-a-Glance Leave Date/Time Marks -->
             <div id="patrolGrid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 1B: WALK-AROUND ON-SITE PATROL CHECK-IN -->
+        <section class="view" id="view-walk">
+          <header class="topbar">
+            <div class="topbar-left">
+              <span class="page-title">现场巡查</span>
+              <div class="seg-group" id="walkRoundGroup">
+                <button type="button" class="seg-btn active" data-walk-round="AM">早中巡</button>
+                <button type="button" class="seg-btn" data-walk-round="PM">晚班巡</button>
+              </div>
+            </div>
+            <div class="topbar-right">
+              <button type="button" class="btn btn-sm" id="walkPrevDayBtn" title="前一天">◀</button>
+              <input type="date" class="input input-sm mono" id="walkDateInput" style="width:142px;" />
+              <button type="button" class="btn btn-sm" id="walkTodayBtn">今天</button>
+              <button type="button" class="btn btn-sm" id="walkNextDayBtn" title="后一天">▶</button>
+            </div>
+          </header>
+
+          <div class="content scroll-y">
+            <!-- Walk-Around Live Progress Card -->
+            <div class="walk-summary" id="walkSummaryCard">
+              <div class="walk-sum-head">
+                <div class="walk-sum-left" id="walkSumTitle"></div>
+                <div class="ribbon-right">
+                  <button type="button" class="btn btn-sm btn-ok" id="walkStampBtn">完成本轮签章</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="walkResetBtn">重设</button>
+                </div>
+              </div>
+              <div class="walk-prog-track"><div class="walk-prog-fill" id="walkProgFill"></div></div>
+              <div class="walk-sum-foot" id="walkSumFoot"></div>
+            </div>
+
+            <!-- Status Filter Tabs -->
+            <div class="toolbar">
+              <div class="seg-group" id="walkFilterGroup">
+                <button type="button" class="seg-btn active" data-walk-filter="expected">应到 <span id="cntWalkExpected">0</span></button>
+                <button type="button" class="seg-btn" data-walk-filter="unseen">未见到 <span id="cntWalkUnseen">0</span></button>
+                <button type="button" class="seg-btn" data-walk-filter="seen">已见到 <span id="cntWalkSeen">0</span></button>
+                <button type="button" class="seg-btn" data-walk-filter="leave">已请假 <span id="cntWalkLeave">0</span></button>
+                <button type="button" class="seg-btn" data-walk-filter="off" id="walkOffFilterBtn" style="display:none;">无班 <span id="cntWalkOff">0</span></button>
+              </div>
+              <span style="font-size:11.5px;color:var(--text-3);">点卡片即同步首页已到岗 · 未见可点「休」直接记假</span>
+            </div>
+
+            <!-- Single-Line Department Strip (Walk Room by Room) -->
+            <div class="cat-bar-row">
+              <div class="cat-strip" id="walkCatStrip"></div>
+            </div>
+
+            <!-- Walk-Around Face Cards Grid -->
+            <div id="walkGrid"></div>
           </div>
         </section>
 
@@ -2643,7 +2951,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.23 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.25 · 归位/拉新</button>
             </div>
           </header>
 
@@ -2824,6 +3132,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg>
           <span>签到</span>
         </button>
+        <button type="button" class="m-nav-btn" data-view="walk" aria-label="现场巡查">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg>
+          <span>巡查</span>
+        </button>
         <button type="button" class="m-nav-btn" data-view="report" aria-label="月度报表">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
           <span>报表</span>
@@ -2955,7 +3267,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.23';
+    const APP_VERSION = 'v3.25';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -3452,6 +3764,7 @@
           id, name, role, shift, avatar: '', carryOver: 0, active: true
         })),
         dutyRotation: createDefaultDutyRotation(),
+        walkChecks: {},
         ledger: [],
         chefReports: {}
       };
@@ -3485,6 +3798,9 @@
         }
         parsed.dutyRotation.overrides = parsed.dutyRotation.overrides || {};
       }
+      if (!parsed.walkChecks || typeof parsed.walkChecks !== 'object') {
+        parsed.walkChecks = {};
+      }
       return parsed;
     }
 
@@ -3514,6 +3830,9 @@
     let patrolGrouped = localStorage.getItem(GROUP_MODE_KEY) !== '0'; // default grouped by department!
     let reportCategory = '';
     let staffManageMode = 'profile';
+    let walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= 870 ? 'PM' : 'AM';
+    let walkFilter = 'expected'; // 'expected' | 'unseen' | 'seen' | 'leave' | 'off'
+    let walkCategory = '';
     let patrolSearch = '';
     let patrolLetter = '';
     let searchPanelOpen = false;
@@ -3750,10 +4069,37 @@
           slot.swapItems.push({ date: e.date, period: e.period, seq: e.seq, note: e.note, ts: e.ts });
         }
       }
+      if (db.walkChecks) {
+        for (const ds of Object.keys(db.walkChecks)) {
+          if (ds.startsWith(ym) && hasWalkChecksOnDate(ds)) patrolledDays.add(ds);
+        }
+      }
       return { byEmp, byDay, byWeekday, patrolledDays };
     }
 
+    function hasWalkChecksOnDate(dateStr) {
+      const dayObj = db.walkChecks && db.walkChecks[dateStr];
+      if (!dayObj) return false;
+      return Boolean((dayObj.AM && Object.keys(dayObj.AM).length) || (dayObj.PM && Object.keys(dayObj.PM).length));
+    }
+
+    function getEmpWalkSeenInfo(empId, dateStr) {
+      const dayObj = db.walkChecks && db.walkChecks[dateStr];
+      const am = (dayObj && dayObj.AM && dayObj.AM[empId]) || '';
+      const pm = (dayObj && dayObj.PM && dayObj.PM[empId]) || '';
+      const latest = pm || am || '';
+      return { am, pm, latest, any: Boolean(latest) };
+    }
+
+    function clearEmpWalkConflict(empId, dateStr, period) {
+      const dayObj = db.walkChecks && db.walkChecks[dateStr];
+      if (!dayObj) return;
+      if ((period === 'FULL' || period === 'AM') && dayObj.AM && dayObj.AM[empId]) delete dayObj.AM[empId];
+      if ((period === 'FULL' || period === 'PM') && dayObj.PM && dayObj.PM[empId]) delete dayObj.PM[empId];
+    }
+
     function isDatePatrolled(dateStr) {
+      if (hasWalkChecksOnDate(dateStr)) return true;
       const reversed = getReversedSet();
       return db.ledger.some((e) => e.date === dateStr && !reversed.has(e.seq) && (e.type === 'PATROL' || e.type === 'LEAVE' || e.type === 'OVERTIME' || e.type === 'SWAP'));
     }
@@ -3885,7 +4231,14 @@
         return `<span class="emp-status-txt st-SWAP">调班</span>`;
       }
       const emp = getStaffById(empId);
+      const seenInfo = getEmpWalkSeenInfo(empId, patrolDate);
       const liveShift = getLiveShiftState(emp, patrolDate);
+      if (seenInfo.any) {
+        if (liveShift && liveShift.code === 'OFF') {
+          return `<span class="emp-status-txt st-IDLE">✓已到·下班</span>`;
+        }
+        return `<span class="emp-status-txt st-ON">✓ 已到 ${seenInfo.latest}</span>`;
+      }
       if (liveShift) {
         if (liveShift.code === 'ON') return `<span class="emp-status-txt st-ON">${liveShift.label}</span>`;
         if (liveShift.isDuty && liveShift.code === 'BREAK') return `<span class="emp-status-txt st-DUTY">${liveShift.label}</span>`;
@@ -3903,7 +4256,7 @@
       let todayAbsentList = [], todayOtList = [], todaySwapList = [];
       let monthUsedPeople = 0, monthDaysTotal = 0;
       let monthOtPeople = 0, monthOtDays = 0, monthSwapCount = 0;
-      let cntOver = 0, cntFullQuota = 0, cntOtSwapPeople = 0, cntOnDuty = 0;
+      let cntOver = 0, cntFullQuota = 0, cntOtSwapPeople = 0, cntOnDuty = 0, cntWalkSeen = 0;
       const isViewingToday = (patrolDate === todayStr());
       const dutyInfo = getDutyInfoForDate(patrolDate);
 
@@ -3923,7 +4276,10 @@
         const liveShift = getLiveShiftState(emp, patrolDate);
         const onDutyNow = isEmpOnDutyRightNow(emp, effective, patrolDate);
         const isEveningDuty = Boolean(dutyInfo.emp && dutyInfo.emp.id === emp.id);
-        const shiftIdle = Boolean(liveShift && liveShift.code !== 'ON' && !(isEveningDuty && liveShift.code === 'BREAK') && effective === 'NONE' && !otToday.length && !swapToday.length);
+        const seenInfo = getEmpWalkSeenInfo(emp.id, patrolDate);
+        const hasSeenToday = seenInfo.any && effective === 'NONE';
+        if (hasSeenToday) cntWalkSeen++;
+        const shiftIdle = Boolean(liveShift && liveShift.code !== 'ON' && !(isEveningDuty && liveShift.code === 'BREAK') && !hasSeenToday && effective === 'NONE' && !otToday.length && !swapToday.length);
 
         monthDaysTotal = roundHalf(monthDaysTotal + previewDays);
         if (previewDays > 0) monthUsedPeople++;
@@ -3941,7 +4297,7 @@
         return {
           emp, idx, committed, effective, isStaged, previewDays, effQuota,
           isOver, isFullQuota, hasOtSwap, hasOtToday: otToday.length > 0, hasSwapToday: swapToday.length > 0,
-          onDutyNow, shiftIdle
+          onDutyNow, shiftIdle, hasSeenToday
         };
       });
 
@@ -3952,7 +4308,7 @@
         ym, isViewingToday, dutyInfo, activeStaff, empStates,
         todayAbsentList, todayOtList, todaySwapList,
         monthUsedPeople, monthDaysTotal, monthOtPeople, monthOtDays, monthSwapCount,
-        cntOver, cntFullQuota, cntOtSwapPeople, cntOnDuty
+        cntOver, cntFullQuota, cntOtSwapPeople, cntOnDuty, cntWalkSeen
       };
     }
 
@@ -4049,8 +4405,11 @@
       const onDutyFootHtml = snap.isViewingToday
         ? `<span class="ribbon-metric click" data-ribbon-filter="onduty">此刻应在岗 <strong style="color:var(--ok);">${snap.cntOnDuty}人</strong></span><span class="sr-foot-dot">·</span>`
         : '';
+      const walkFootHtml = snap.cntWalkSeen > 0
+        ? `<span class="ribbon-metric click" data-go-walk>已巡到 <strong style="color:var(--ok);">${snap.cntWalkSeen}人</strong> ›</span><span class="sr-foot-dot">·</span>`
+        : '';
       $('#srFootMeta').innerHTML = `
-        ${onDutyFootHtml}
+        ${onDutyFootHtml}${walkFootHtml}
         <span class="ribbon-metric click" data-ribbon-filter="used">本月已休 <strong>${snap.monthUsedPeople}人</strong>（${fmtCnDays(snap.monthDaysTotal, '0天')}）</span>
         <span class="sr-foot-dot">·</span>
         <span class="ribbon-metric click" data-ribbon-filter="fullquota">满两天 <strong>${snap.cntFullQuota}人</strong></span>
@@ -4446,7 +4805,8 @@
         : d.effective === 'PM' ? 'has-pm'
         : d.effective === 'FULL' ? 'has-full'
         : d.hasOtToday ? 'has-ot'
-        : d.hasSwapToday ? 'has-swap' : '';
+        : d.hasSwapToday ? 'has-swap'
+        : d.hasSeenToday ? 'has-seen' : '';
       const catName = getEmpCategory(d.emp);
       const ctrlHtml = patrolUnlocked ? `
         <div class="inline-ctrl">
@@ -4497,8 +4857,11 @@
       card.classList.toggle('has-full', effective === 'FULL');
       card.classList.toggle('has-ot', effective === 'NONE' && hasOtToday);
       card.classList.toggle('has-swap', effective === 'NONE' && !hasOtToday && hasSwapToday);
+      const seenInfo = getEmpWalkSeenInfo(empId, patrolDate);
+      const hasSeen = seenInfo.any && effective === 'NONE';
+      card.classList.toggle('has-seen', hasSeen && !hasOtToday && !hasSwapToday);
       const liveSt = getLiveShiftState(emp, patrolDate);
-      card.classList.toggle('shift-idle', Boolean(liveSt && liveSt.code !== 'ON' && effective === 'NONE' && !hasOtToday && !hasSwapToday));
+      card.classList.toggle('shift-idle', Boolean(liveSt && liveSt.code !== 'ON' && !hasSeen && effective === 'NONE' && !hasOtToday && !hasSwapToday));
       card.classList.toggle('staged', isStaged);
 
       let badge = card.querySelector('.staged-badge');
@@ -4749,6 +5112,290 @@
 
       const text = lines.join('\n');
       navigator.clipboard.writeText(text).then(() => toast('已复制今日播报 ✓')).catch(() => prompt('请复制今日播报：', text));
+    }
+
+    // ---------- Render: Walk-Around On-Site Patrol Check-In (Two-Way Linked with Daily Ledger) ----------
+    function getWalkRoundMap(dateStr, round) {
+      if (!db.walkChecks || typeof db.walkChecks !== 'object') db.walkChecks = {};
+      if (!db.walkChecks[dateStr]) db.walkChecks[dateStr] = {};
+      if (!db.walkChecks[dateStr][round]) db.walkChecks[dateStr][round] = {};
+      return db.walkChecks[dateStr][round];
+    }
+
+    function hasShiftInRound(emp, dateStr, round, hasOtToday) {
+      if (hasOtToday) return true;
+      const sh = getShiftPreset(emp);
+      if (!sh || !sh.ranges.length) return true;
+      if (round === 'AM') return sh.ranges.some(([s]) => s < 870);
+      if (isEmpEveningDuty(emp.id, dateStr)) return true;
+      return sh.ranges.some(([, e]) => e > 900);
+    }
+
+    function getWalkSnapshot() {
+      const activeStaff = getActiveStaff();
+      const dayLeaves = getActiveLeavesForDate(patrolDate);
+      const dayExtras = getActiveExtrasForDate(patrolDate);
+      const dutyInfo = getDutyInfoForDate(patrolDate);
+      const seenMap = getWalkRoundMap(patrolDate, walkRound);
+
+      const items = activeStaff.map((emp) => {
+        const lvEntry = dayLeaves[emp.id];
+        const lvPeriod = lvEntry ? lvEntry.period : 'NONE';
+        const onLeaveThisRound = (lvPeriod === 'FULL')
+          || (walkRound === 'AM' && lvPeriod === 'AM')
+          || (walkRound === 'PM' && lvPeriod === 'PM');
+        const hasOt = Boolean(dayExtras.otByEmp[emp.id]?.length);
+        const hasSwap = Boolean(dayExtras.swapByEmp[emp.id]?.length);
+        const isDuty = Boolean(dutyInfo.emp && dutyInfo.emp.id === emp.id);
+        const scheduledThisRound = hasShiftInRound(emp, patrolDate, walkRound, hasOt);
+        const seenTime = seenMap[emp.id] || '';
+        const isSeen = Boolean(seenTime);
+
+        let bucket = 'expected';
+        if (onLeaveThisRound) bucket = 'leave';
+        else if (!scheduledThisRound) bucket = 'off';
+
+        return { emp, lvEntry, lvPeriod, hasOt, hasSwap, isDuty, scheduledThisRound, seenTime, isSeen, bucket };
+      });
+
+      const expectedItems = items.filter((x) => x.bucket === 'expected');
+      const seenExpected = expectedItems.filter((x) => x.isSeen);
+      const unseenExpected = expectedItems.filter((x) => !x.isSeen);
+      const allSeen = items.filter((x) => x.isSeen);
+      const leaveItems = items.filter((x) => x.bucket === 'leave');
+      const offItems = items.filter((x) => x.bucket === 'off');
+
+      return { items, expectedItems, seenExpected, unseenExpected, allSeen, leaveItems, offItems, dutyInfo };
+    }
+
+    function renderWalkCardHtml(x, showCatMini) {
+      const avInner = x.emp.avatar ? `<img src="${x.emp.avatar}" alt="" />` : esc(getAvatarChar(x.emp));
+      const cat = getEmpCategory(x.emp);
+      const clsList = ['walk-card'];
+      if (x.isSeen) clsList.push('is-seen');
+      if (x.bucket === 'leave') clsList.push('is-leave', 'lv-' + x.lvPeriod);
+      else if (x.bucket === 'off') clsList.push('is-off');
+
+      let subText = '';
+      if (x.isSeen) {
+        const extraNote = x.bucket === 'off' ? '（非本班仍见）' : ' · 已同步到岗';
+        subText = `✓ 已见 ${x.seenTime}${extraNote}`;
+      } else if (x.bucket === 'leave') {
+        subText = `已请${PERIOD_LABEL[x.lvPeriod]} · 见到可点此销假`;
+      } else if (x.bucket === 'off') {
+        const sh = getShiftPreset(x.emp);
+        subText = sh && sh.id === 'S_0500' ? '14:30已下班' : '14:00已下班';
+      } else {
+        const hints = [];
+        if (x.isDuty && walkRound === 'PM') hints.push('今晚值班');
+        if (x.hasOt) hints.push('加班');
+        if (x.hasSwap) hints.push('调班');
+        if (x.lvPeriod === 'AM' && walkRound === 'PM') hints.push('上午休·晚在岗');
+        if (x.lvPeriod === 'PM' && walkRound === 'AM') hints.push('下午休·早在岗');
+        subText = hints.length ? `未见 · ${hints.join('·')}` : '未见到 · 点此签在岗';
+      }
+
+      const quickLeaveBtn = (x.bucket === 'expected' && !x.isSeen)
+        ? `<button type="button" class="walk-leave-btn" data-walk-leave="${x.emp.id}" title="未见到，直接记休假并同步台账">休</button>`
+        : '';
+
+      return `
+        <div class="${clsList.join(' ')}" data-walk-emp="${x.emp.id}">
+          <span class="walk-av">${avInner}</span>
+          <div class="walk-info">
+            <div class="walk-name-row">
+              <span class="walk-name">${esc(x.emp.name)}</span>
+              ${showCatMini && cat ? `<span class="emp-cat-mini">${esc(cat)}</span>` : ''}
+            </div>
+            <div class="walk-sub">${esc(subText)}</div>
+          </div>
+          <div class="walk-right">
+            ${quickLeaveBtn}
+            <span class="walk-check">${x.isSeen ? '✓' : ''}</span>
+            <button type="button" class="walk-more-btn" data-open-drawer="${x.emp.id}" title="查看或修改档案">⋮</button>
+          </div>
+        </div>`;
+    }
+
+    function renderWalk() {
+      $('#walkDateInput').value = patrolDate;
+      $$('#walkRoundGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.walkRound === walkRound));
+
+      const snap = getWalkSnapshot();
+      const roundLabel = walkRound === 'AM' ? '早中巡' : '晚班巡';
+      const expTotal = snap.expectedItems.length;
+      const seenCnt = snap.seenExpected.length;
+      const remCnt = snap.unseenExpected.length;
+      const pct = expTotal > 0 ? Math.min(100, Math.round((seenCnt / expTotal) * 100)) : 0;
+      const isAllDone = expTotal > 0 && remCnt === 0;
+
+      $('#walkSumTitle').innerHTML = `
+        <span class="sr-title">${roundLabel} · 已见</span>
+        <span class="walk-sum-num">${seenCnt}</span>
+        <span class="walk-sum-den">/ ${expTotal}人</span>
+        <span class="walk-sum-rem ${isAllDone ? 'done' : ''}">${isAllDone ? '✓ 全员到齐' : `还差 ${remCnt} 人未见`}</span>`;
+      const fillEl = $('#walkProgFill');
+      fillEl.style.width = `${pct}%`;
+      fillEl.classList.toggle('done', isAllDone);
+
+      $('#walkSumFoot').innerHTML = `
+        <span class="ribbon-metric click" data-walk-jump="unseen">未见到 <strong style="color:${remCnt ? 'var(--am)' : 'var(--ok)'};">${remCnt}人</strong></span>
+        <span class="sr-foot-dot">·</span>
+        <span class="ribbon-metric click" data-walk-jump="leave">已请假 <strong>${snap.leaveItems.length}人</strong></span>
+        ${snap.offItems.length ? `<span class="sr-foot-dot">·</span><span class="ribbon-metric click" data-walk-jump="off">本时段无班 <strong>${snap.offItems.length}人</strong></span>` : ''}
+        ${walkRound === 'PM' && snap.dutyInfo && snap.dutyInfo.emp ? `<span class="sr-foot-dot">·</span><span class="ribbon-metric">晚值班 <strong style="color:var(--pm);">${esc(snap.dutyInfo.emp.name)}</strong></span>` : ''}`;
+
+      $('#cntWalkExpected').textContent = expTotal;
+      $('#cntWalkUnseen').textContent = remCnt;
+      $('#cntWalkSeen').textContent = snap.allSeen.length;
+      $('#cntWalkLeave').textContent = snap.leaveItems.length;
+      $('#cntWalkOff').textContent = snap.offItems.length;
+      $('#walkOffFilterBtn').style.display = snap.offItems.length ? '' : 'none';
+      if (walkFilter === 'off' && !snap.offItems.length) walkFilter = 'expected';
+      $$('#walkFilterGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.walkFilter === walkFilter));
+
+      const cats = getCategories();
+      const poolForCats = walkFilter === 'expected' ? snap.expectedItems
+        : walkFilter === 'unseen' ? snap.unseenExpected
+        : walkFilter === 'seen' ? snap.allSeen
+        : walkFilter === 'leave' ? snap.leaveItems
+        : snap.offItems;
+
+      const catTabs = [
+        `<button type="button" class="cat-tab ${walkCategory === '' ? 'active' : ''}" data-walk-cat="">全部 <span class="cat-tab-cnt">${poolForCats.length}</span></button>`
+      ];
+      for (const c of cats) {
+        const cnt = poolForCats.filter((x) => getEmpCategory(x.emp) === c).length;
+        if (cnt === 0 && walkCategory !== c) continue;
+        catTabs.push(`<button type="button" class="cat-tab ${walkCategory === c ? 'active' : ''}" data-walk-cat="${esc(c)}">${esc(c)} <span class="cat-tab-cnt">${cnt}</span></button>`);
+      }
+      const uncatCnt = poolForCats.filter((x) => !getEmpCategory(x.emp)).length;
+      if (uncatCnt > 0 || walkCategory === '__NONE__') {
+        catTabs.push(`<button type="button" class="cat-tab ${walkCategory === '__NONE__' ? 'active' : ''}" data-walk-cat="__NONE__">未分类 <span class="cat-tab-cnt">${uncatCnt}</span></button>`);
+      }
+      $('#walkCatStrip').innerHTML = catTabs.join('');
+
+      const list = poolForCats.filter((x) => {
+        const c = getEmpCategory(x.emp);
+        if (walkCategory === '__NONE__') return !c;
+        if (walkCategory) return c === walkCategory;
+        return true;
+      });
+
+      const container = $('#walkGrid');
+      if (!list.length) {
+        container.className = '';
+        const emptyMsg = walkFilter === 'unseen'
+          ? '✓ 当前范围全员均已见到在岗！'
+          : '当前筛选下暂无人员。';
+        container.innerHTML = `<div class="notice-box" style="text-align:center;padding:24px;">${emptyMsg}</div>`;
+        return;
+      }
+
+      if (!walkCategory) {
+        const groups = [];
+        for (const c of cats) {
+          const gItems = list.filter((x) => getEmpCategory(x.emp) === c);
+          if (gItems.length) groups.push({ name: c, items: gItems, key: c });
+        }
+        const uncatItems = list.filter((x) => !getEmpCategory(x.emp));
+        if (uncatItems.length) groups.push({ name: '未分类', items: uncatItems, key: '__NONE__' });
+
+        container.className = 'roster-groups';
+        container.innerHTML = groups.map((g) => {
+          const gSeen = g.items.filter((x) => x.isSeen).length;
+          const gTotal = g.items.length;
+          const hasUnseenExp = (walkFilter === 'expected' || walkFilter === 'unseen') && g.items.some((x) => x.bucket === 'expected' && !x.isSeen);
+          const roomAllBtn = hasUnseenExp
+            ? `<button type="button" class="cat-room-all-btn" data-walk-room-all="${esc(g.key)}">本组全到</button>`
+            : '';
+          const rightMeta = walkFilter === 'expected'
+            ? (gSeen === gTotal
+                ? `<span class="cat-sec-walk-ok">✓ ${gSeen}/${gTotal} 齐</span>`
+                : `<span class="cat-sec-walk-pend">${gSeen}/${gTotal} 已见</span>`)
+            : `<span class="cat-sec-cnt">${gTotal}人</span>`;
+          return `
+            <div class="cat-section">
+              <div class="cat-sec-head">
+                <div class="cat-sec-left">
+                  <span class="cat-sec-bar"></span>
+                  <span class="cat-sec-name">${esc(g.name)}</span>
+                  <span class="cat-sec-cnt">${gTotal}人</span>
+                </div>
+                <span style="display:inline-flex;align-items:center;">${rightMeta}${roomAllBtn}</span>
+              </div>
+              <div class="walk-grid">
+                ${g.items.map((x) => renderWalkCardHtml(x, false)).join('')}
+              </div>
+            </div>`;
+        }).join('');
+      } else {
+        container.className = 'walk-grid';
+        container.innerHTML = list.map((x) => renderWalkCardHtml(x, false)).join('');
+      }
+    }
+
+    function toggleWalkCheck(empId) {
+      const emp = getStaffById(empId);
+      if (!emp) return;
+      const scrollBox = $('#view-walk .scroll-y');
+      const savedScroll = scrollBox ? scrollBox.scrollTop : 0;
+
+      const map = getWalkRoundMap(patrolDate, walkRound);
+      if (map[empId]) {
+        delete map[empId];
+        saveDB(true);
+        renderWalk();
+        if (scrollBox) scrollBox.scrollTop = savedScroll;
+        return;
+      }
+
+      // If this employee is currently marked on leave for this round, offer 1-tap auto-reversal to on-duty!
+      const lvEntry = getActiveLeavesForDate(patrolDate)[empId];
+      const conflictsRound = lvEntry && (
+        lvEntry.period === 'FULL'
+        || (walkRound === 'AM' && lvEntry.period === 'AM')
+        || (walkRound === 'PM' && lvEntry.period === 'PM')
+      );
+      if (conflictsRound) {
+        if (!confirm(`「${emp.name}」今日已登记「${PERIOD_LABEL[lvEntry.period]}」，确认本人已到岗并自动撤销该休假？`)) return;
+        appendLedgerEntry({
+          type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
+          period: lvEntry.period, delta: -PERIOD_DAYS[lvEntry.period],
+          refSeq: lvEntry.seq, note: '现场巡查见本人到岗，撤销休假'
+        });
+        if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+      }
+
+      const now = new Date();
+      map[empId] = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      saveDB(true);
+      renderWalk();
+      if (scrollBox) scrollBox.scrollTop = savedScroll;
+      if (conflictsRound) toast(`已撤销「${emp.name}」休假并同步为到岗 ✓`);
+    }
+
+    function markWalkRoomAllSeen(catKey) {
+      const scrollBox = $('#view-walk .scroll-y');
+      const savedScroll = scrollBox ? scrollBox.scrollTop : 0;
+      const snap = getWalkSnapshot();
+      const map = getWalkRoundMap(patrolDate, walkRound);
+      const now = new Date();
+      const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      let cnt = 0;
+      for (const x of snap.expectedItems) {
+        const c = getEmpCategory(x.emp);
+        const match = (catKey === '__NONE__') ? !c : (c === catKey);
+        if (match && !map[x.emp.id]) {
+          map[x.emp.id] = hhmm;
+          cnt++;
+        }
+      }
+      if (!cnt) return;
+      saveDB(true);
+      renderWalk();
+      if (scrollBox) scrollBox.scrollTop = savedScroll;
+      toast(`「${catKey === '__NONE__' ? '未分类' : catKey}」${cnt}人已全部同步到岗 ✓`);
     }
 
     // ---------- Render: Monthly Report ----------
@@ -5394,6 +6041,13 @@
       ).join('');
       const onDutyMark = isEmpEveningDuty(emp.id, patrolDate) ? `（${patrolDate === todayStr() ? '今日' : patrolDate.slice(5)}晚值班）` : '';
       const shiftReadText = (curShift ? `${curShift.label} · ${curShift.time}` : '未排班') + onDutyMark;
+      const dSeen = getEmpWalkSeenInfo(emp.id, patrolDate);
+      const dSeenParts = [];
+      if (dSeen.am) dSeenParts.push(`早中 ${dSeen.am}`);
+      if (dSeen.pm) dSeenParts.push(`晚班 ${dSeen.pm}`);
+      const drawerSeenRowHtml = dSeenParts.length
+        ? `<div class="dp-shift-row"><span class="dp-lbl">巡查</span><span class="dp-val" style="color:var(--ok);font-size:12px;">✓ ${patrolDate === todayStr() ? '今日' : patrolDate.slice(5)}已到岗（${dSeenParts.join(' · ')}）</span></div>`
+        : '';
 
       const profileGridHtml = canEdit ? `
         <div class="drawer-profile-grid">
@@ -5413,6 +6067,7 @@
             <span class="dp-lbl">班次</span>
             <select class="select input-sm" id="drawerShiftSelect" style="flex:1;min-width:0;height:30px;padding:2px 6px;font-size:13.5px;">${shiftOpts}</select>
           </div>
+          ${drawerSeenRowHtml}
         </div>` : `
         <div class="drawer-profile-grid">
           <div class="dp-item">
@@ -5427,6 +6082,7 @@
             <span class="dp-lbl">班次</span>
             <span class="dp-val ${!curShift ? 'muted' : ''}" style="font-size:12px;overflow:hidden;text-overflow:ellipsis;">${esc(shiftReadText)}</span>
           </div>
+          ${drawerSeenRowHtml}
         </div>`;
 
       const defaultAddDate = patrolDate.startsWith(drawerMonth) ? patrolDate : `${drawerMonth}-01`;
@@ -5720,6 +6376,7 @@
         period: drawerAddPeriod, delta: PERIOD_DAYS[drawerAddPeriod],
         note: note || '档案直接登记'
       });
+      clearEmpWalkConflict(emp.id, targetDate, drawerAddPeriod);
       if (targetDate === patrolDate && stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
       drawerMonth = targetDate.slice(0, 7);
       drawerAddMode = '';
@@ -5831,8 +6488,10 @@
     let quickOtDur = 'HALF';
     let quickSwapKind = 'SWAP_EXCHANGE';
     let quickDutyScope = 'ANCHOR';
+    let quickWalkLeaveEmpId = '';
+    let quickWalkLeavePeriod = 'FULL';
 
-    function openQuickActionModal(mode) {
+    function openQuickActionModal(mode, targetEmpId = '') {
       quickModalMode = mode;
       quickOtDur = 'HALF';
       quickSwapKind = 'SWAP_EXCHANGE';
@@ -5866,6 +6525,34 @@
           <div class="field">
             <label>备注（选填）</label>
             <input type="text" class="input" id="qmNoteInput" placeholder="如：节假日加班 / 顶班" />
+          </div>`;
+      } else if (mode === 'WALK_LEAVE') {
+        const emp = getStaffById(targetEmpId);
+        if (!emp) return;
+        quickWalkLeaveEmpId = emp.id;
+        quickWalkLeavePeriod = walkRound === 'AM' ? 'AM' : 'PM';
+        const stats = getMonthLeaveStats(patrolDate.slice(0, 7));
+        const info = stats.byEmp[emp.id] || { days: 0, compDays: 0 };
+        const effQ = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
+        const rem = Math.max(0, roundHalf(effQ - info.days));
+        $('#quickModalTitle').textContent = `未见到 · 记休假（${emp.name}）`;
+        $('#quickModalSaveBtn').className = 'btn btn-sm btn-accent';
+        $('#quickModalSaveBtn').textContent = '确认记休并同步';
+        $('#quickModalBody').innerHTML = `
+          <div style="font-size:12.5px;color:var(--text-2);background:var(--surface-2);padding:8px 10px;border-radius:var(--radius-xs);border:1px solid var(--border);">
+            日期：<strong class="mono">${patrolDate}</strong> · 本月已休 <strong>${fmtCnDays(info.days, '满勤')}</strong> · 余 <strong>${fmtCnDays(rem, '0天')}</strong>
+          </div>
+          <div class="field">
+            <label>休假时段</label>
+            <div class="drawer-period-ctrl" data-qm-group="walkleave">
+              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'AM' ? 'sel-AM' : ''}" data-qm-val="AM">上午休</button>
+              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'PM' ? 'sel-PM' : ''}" data-qm-val="PM">下午休</button>
+              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'FULL' ? 'sel-FULL' : ''}" data-qm-val="FULL">全天休</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>备注（选填）</label>
+            <input type="text" class="input" id="qmNoteInput" placeholder="默认：现场巡查未见记休" />
           </div>`;
       } else if (mode === 'DUTY') {
         const di = getDutyInfoForDate(patrolDate);
@@ -5952,6 +6639,31 @@
     }
 
     function submitQuickActionModal() {
+      if (quickModalMode === 'WALK_LEAVE') {
+        const emp = getStaffById(quickWalkLeaveEmpId);
+        if (!emp) return;
+        const note = ($('#qmNoteInput')?.value || '').trim() || '现场巡查未见记休';
+        const existing = getActiveLeavesForDate(patrolDate)[emp.id];
+        if (existing) {
+          appendLedgerEntry({
+            type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
+            period: existing.period, delta: -PERIOD_DAYS[existing.period],
+            refSeq: existing.seq, note: `巡查改记为「${PERIOD_LABEL[quickWalkLeavePeriod]}」`
+          });
+        }
+        appendLedgerEntry({
+          type: 'LEAVE', date: patrolDate, empId: emp.id, empName: emp.name,
+          period: quickWalkLeavePeriod, delta: PERIOD_DAYS[quickWalkLeavePeriod], note
+        });
+        clearEmpWalkConflict(emp.id, patrolDate, quickWalkLeavePeriod);
+        if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+        saveDB(true);
+        closeQuickActionModal();
+        renderAll();
+        toast(`已记「${emp.name}」${PERIOD_LABEL[quickWalkLeavePeriod]}，已同步台账 ✓`);
+        return;
+      }
+
       const empId = $('#qmEmpSelect')?.value;
       const emp = getStaffById(empId);
       if (!emp) { toast('请选择员工'); return; }
@@ -6505,6 +7217,7 @@
     function renderAll() {
       updateSyncStatusUI();
       if (currentView === 'patrol') renderPatrol();
+      else if (currentView === 'walk') renderWalk();
       else if (currentView === 'report') renderReport();
       else if (currentView === 'ledger') renderLedger();
       else if (currentView === 'settings') renderSettings();
@@ -6688,9 +7401,89 @@
         }
         patrolDate = nextDate;
         activeMonth = patrolDate.slice(0, 7);
-        renderPatrol();
+        if (currentView === 'walk') renderWalk();
+        else renderPatrol();
       };
-      $('#prevDayBtn').addEventListener('click', () => changePatrolDate(addDays(patrolDate, -1)));
+      // Walk-Around Patrol Check-in Events
+      $('#walkRoundGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-walk-round]');
+        if (!btn) return;
+        walkRound = btn.dataset.walkRound;
+        renderWalk();
+      });
+      $('#walkPrevDayBtn').addEventListener('click', () => { changePatrolDate(addDays(patrolDate, -1)); });
+      $('#walkNextDayBtn').addEventListener('click', () => { changePatrolDate(addDays(patrolDate, 1)); });
+      $('#walkTodayBtn').addEventListener('click', () => {
+        walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= 870 ? 'PM' : 'AM';
+        changePatrolDate(todayStr());
+      });
+      $('#walkDateInput').addEventListener('change', (e) => { if (e.target.value) changePatrolDate(e.target.value); });
+
+      $('#walkFilterGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-walk-filter]');
+        if (!btn) return;
+        walkFilter = btn.dataset.walkFilter;
+        renderWalk();
+      });
+
+      $('#walkSummaryCard').addEventListener('click', (e) => {
+        const jmp = e.target.closest('[data-walk-jump]');
+        if (!jmp) return;
+        walkFilter = jmp.dataset.walkJump;
+        renderWalk();
+      });
+
+      $('#walkCatStrip').addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-walk-cat]');
+        if (!tab) return;
+        const picked = tab.dataset.walkCat;
+        walkCategory = (walkCategory === picked && picked !== '') ? '' : picked;
+        renderWalk();
+      });
+
+      $('#walkGrid').addEventListener('click', (e) => {
+        const roomAll = e.target.closest('[data-walk-room-all]');
+        if (roomAll) {
+          e.stopPropagation();
+          markWalkRoomAllSeen(roomAll.dataset.walkRoomAll);
+          return;
+        }
+        const lvBtn = e.target.closest('[data-walk-leave]');
+        if (lvBtn) {
+          e.stopPropagation();
+          openQuickActionModal('WALK_LEAVE', lvBtn.dataset.walkLeave);
+          return;
+        }
+        if (e.target.closest('[data-open-drawer]')) return;
+        const card = e.target.closest('[data-walk-emp]');
+        if (card) toggleWalkCheck(card.dataset.walkEmp);
+      });
+
+      $('#walkStampBtn').addEventListener('click', () => {
+        const snap = getWalkSnapshot();
+        const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
+        const unseenNames = snap.unseenExpected.map((x) => x.emp.name);
+        const note = unseenNames.length
+          ? `${rName}查岗：实见 ${snap.seenExpected.length}/${snap.expectedItems.length}人，未见：${unseenNames.join('、')}`
+          : `${rName}查岗完成：应到 ${snap.expectedItems.length}人全部在岗（已休 ${snap.leaveItems.length}人）`;
+        appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note });
+        saveDB(true);
+        renderAll();
+        toast(`${rName}已签章留痕（实见 ${snap.seenExpected.length}/${snap.expectedItems.length}人）✓`);
+      });
+
+      $('#walkResetBtn').addEventListener('click', () => {
+        const map = getWalkRoundMap(patrolDate, walkRound);
+        if (!Object.keys(map).length) { toast('本轮暂无已点记录'); return; }
+        const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
+        if (!confirm(`确认清空 ${patrolDate}「${rName}」的已见签到记录？`)) return;
+        db.walkChecks[patrolDate][walkRound] = {};
+        saveDB(true);
+        renderWalk();
+        toast(`已重设${rName}签到`);
+      });
+
+            $('#prevDayBtn').addEventListener('click', () => changePatrolDate(addDays(patrolDate, -1)));
       $('#nextDayBtn').addEventListener('click', () => changePatrolDate(addDays(patrolDate, 1)));
       $('#todayBtn').addEventListener('click', () => changePatrolDate(todayStr()));
       $('#patrolDateInput').addEventListener('change', (e) => { if (e.target.value) changePatrolDate(e.target.value); });
@@ -6713,6 +7506,7 @@
       $('#copyDailyReportBtn').addEventListener('click', copyDailyBroadcast);
 
       $('#summaryRibbon').addEventListener('click', (e) => {
+        if (e.target.closest('[data-go-walk]')) { switchView('walk'); return; }
         const filt = e.target.closest('[data-ribbon-filter]');
         if (filt) {
           const next = patrolFilter === filt.dataset.ribbonFilter ? 'all' : filt.dataset.ribbonFilter;
@@ -6868,6 +7662,9 @@
         } else if (grp.dataset.qmGroup === 'dutyscope') {
           quickDutyScope = val;
           grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-PM' : ''); });
+        } else if (grp.dataset.qmGroup === 'walkleave') {
+          quickWalkLeavePeriod = val;
+          grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-' + val : ''); });
         }
       });
 
