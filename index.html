@@ -520,59 +520,187 @@
     .tag-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(184,53,39,0.3); }
     .tag-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 
-    /* Ultra-Compact Single-Line Summary Ribbon */
+    /* Redesigned Executive Today-Leave Hero Card (Clear Primary/Secondary Hierarchy, Zero Capsules) */
     .summary-ribbon {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 8px 12px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .summary-ribbon.unlocked {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Tier 1: Compact Header Row */
+    .sr-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      padding: 8px 12px;
       flex-wrap: wrap;
-      transition: border-color 0.15s, background-color 0.15s;
     }
-    .summary-ribbon.unlocked {
-      border-color: var(--accent);
-      background: linear-gradient(90deg, var(--accent-soft), var(--surface) 42%);
+    .sr-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
     }
-    .ribbon-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; flex: 1; }
-    .ribbon-sep { width: 1px; height: 15px; background: var(--border); flex-shrink: 0; }
+    .sr-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .sr-count {
+      font-size: 18px;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .sr-count-unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+    .sr-all-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ok);
+    }
+    .sr-all-ok small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-3);
+    }
+    .ribbon-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Tier 2: HERO Resting People Area (Enlarged Names + Avatar + Full vs Half Priority) */
+    .sr-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 2px 12px 11px;
+    }
+    .sr-hero:empty { display: none; }
+
+    .sr-person {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px 7px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      min-width: 128px;
+      transition: border-color 0.12s, background-color 0.12s, transform 0.09s;
+    }
+    .sr-person:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .sr-person:active { transform: scale(0.97); }
+
+    /* Primary Weight: Full-Day Leave (stronger warm accent tint & vermilion bar) */
+    .sr-person.p-FULL {
+      border-left: 3.5px solid var(--full);
+      border-color: rgba(188, 67, 50, 0.26);
+      border-left-color: var(--full);
+      background: rgba(188, 67, 50, 0.055);
+    }
+    [data-theme="dark"] .sr-person.p-FULL {
+      background: rgba(224, 92, 75, 0.11);
+      border-color: rgba(224, 92, 75, 0.30);
+      border-left-color: var(--full);
+    }
+
+    /* Secondary Weight: Half-Day Leave (clean crisp amber / indigo bar) */
+    .sr-person.p-AM {
+      border-left: 3px solid var(--am);
+    }
+    .sr-person.p-PM {
+      border-left: 3px solid var(--pm);
+    }
+
+    .sr-av {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sr-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .sr-p-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .sr-p-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .sr-p-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .sr-p-period { font-weight: 650; }
+    .sr-person.p-FULL .sr-p-period { color: var(--full); }
+    .sr-person.p-AM .sr-p-period { color: var(--am); }
+    .sr-person.p-PM .sr-p-period { color: var(--pm); }
+    .sr-p-cat { color: var(--text-3); font-weight: 400; }
+
+    /* Tier 3: Quiet Secondary Monthly Meta Strip */
+    .sr-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
     .ribbon-metric {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 12px;
-      color: var(--text-2);
+      font-size: 11.5px;
+      color: var(--text-3);
       white-space: nowrap;
     }
-    .ribbon-metric strong { color: var(--text); font-weight: 650; }
-    .ribbon-metric.click { cursor: pointer; padding: 2px 5px; border-radius: var(--radius-xs); transition: background 0.12s; }
-    .ribbon-metric.click:hover { background: var(--surface-hover); }
-
-    .abs-mini-list { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .abs-link {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 3px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      padding: 1px 2px;
-      border-bottom: 1.5px solid transparent;
-      transition: opacity 0.12s;
-    }
-    .abs-link:hover { opacity: 0.78; }
-    .abs-link.c-AM { border-bottom-color: var(--am); }
-    .abs-link.c-PM { border-bottom-color: var(--pm); }
-    .abs-link.c-FULL { border-bottom-color: var(--full); }
-    .abs-link small { font-weight: 500; font-size: 11px; color: var(--text-3); }
-
-    .ribbon-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ribbon-metric strong { color: var(--text-2); font-weight: 650; }
+    .ribbon-metric.click { cursor: pointer; padding: 1px 4px; margin: -1px -4px; border-radius: var(--radius-xs); transition: background 0.12s, color 0.12s; }
+    .ribbon-metric.click:hover { background: var(--surface-hover); color: var(--text); }
+    .sr-foot-dot { color: var(--border-strong); font-size: 11px; }
 
     /* Compact Filter & Search Toolbar */
     .toolbar {
@@ -1755,7 +1883,7 @@
       .mobile-nav { display: block; }
       .topbar { padding: 8px 12px; gap: 6px; }
       html.is-standalone .topbar { padding-right: 70px; }
-      html.is-standalone .summary-ribbon { padding-right: 70px; }
+      html.is-standalone .sr-head, html.is-standalone .sr-hero { padding-right: 74px; }
       .content { padding: 9px 10px 16px; }
       .content.has-commit { padding-bottom: 108px; }
       .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
@@ -1838,7 +1966,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.15</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.16</button>
         </div>
       </aside>
 
@@ -1849,7 +1977,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.15</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.16</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -1862,13 +1990,17 @@
           </header>
 
           <div class="content scroll-y">
-            <!-- Ultra-Compact 1-Line Summary Ribbon -->
+            <!-- Executive Today-Leave Hero Card -->
             <div class="summary-ribbon" id="summaryRibbon">
-              <div class="ribbon-left" id="ribbonLeft"></div>
-              <div class="ribbon-right">
-                <button type="button" class="btn btn-sm btn-ok" id="allPresentStampBtn">全员在岗签章</button>
-                <button type="button" class="btn btn-sm" id="copyDailyReportBtn">今日播报</button>
+              <div class="sr-head">
+                <div class="sr-title-group" id="srTitleGroup"></div>
+                <div class="ribbon-right">
+                  <button type="button" class="btn btn-sm btn-ok" id="allPresentStampBtn">全员在岗签章</button>
+                  <button type="button" class="btn btn-sm" id="copyDailyReportBtn">今日播报</button>
+                </div>
               </div>
+              <div class="sr-hero" id="srHeroList"></div>
+              <div class="sr-foot" id="srFootMeta"></div>
             </div>
 
             <!-- Filter Toolbar -->
@@ -2034,7 +2166,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.15 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.16 · 归位/拉新</button>
             </div>
           </header>
 
@@ -2328,7 +2460,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.15';
+    const APP_VERSION = 'v3.16';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -3131,20 +3263,54 @@
       stampBtn.className = patrolled ? 'btn btn-sm btn-ghost' : 'btn btn-sm btn-ok';
       stampBtn.textContent = patrolled ? '✓ 已签章' : '全员在岗签章';
 
-      const absHtml = snap.todayAbsentList.length
-        ? `<span class="ribbon-metric"><strong>今日休 ${snap.todayAbsentList.length}人：</strong></span>
-           <div class="abs-mini-list">` + snap.todayAbsentList.map((x) => `
-             <span class="abs-link c-${x.period}" data-open-drawer="${x.emp.id}">
-               ${esc(x.emp.name)}<small>${PERIOD_SHORT[x.period]}</small>
-             </span>`).join('') + `</div>`
-        : `<span class="ribbon-metric" style="color:var(--ok);font-weight:600;">✓ 今日全员在岗 (${snap.activeStaff.length}人)</span>`;
+      // Tier 1: Header Title
+      if (snap.todayAbsentList.length) {
+        const fullCnt = snap.todayAbsentList.filter((x) => x.period === 'FULL').length;
+        const halfCnt = snap.todayAbsentList.length - fullCnt;
+        const splitHint = (fullCnt && halfCnt)
+          ? `全天${fullCnt} · 半天${halfCnt}`
+          : (fullCnt ? `全天${fullCnt}` : `半天${halfCnt}`);
+        $('#srTitleGroup').innerHTML = `
+          <span class="sr-title">今日休假</span>
+          <span class="sr-count">${snap.todayAbsentList.length}</span>
+          <span class="sr-count-unit">人（${splitHint}）</span>`;
+      } else {
+        $('#srTitleGroup').innerHTML = `
+          <span class="sr-all-ok">✓ 今日全员在岗 <small>${snap.activeStaff.length}人满编</small></span>`;
+      }
 
-      $('#ribbonLeft').innerHTML = `
-        ${absHtml}
-        <span class="ribbon-sep"></span>
+      // Tier 2: Hero Resting People Tiles (Enlarged 16px Bold Name + Avatar + Full vs Half Visual Weight)
+      if (snap.todayAbsentList.length) {
+        $('#srHeroList').innerHTML = snap.todayAbsentList.map((x) => {
+          const avInner = x.emp.avatar
+            ? `<img src="${x.emp.avatar}" alt="" />`
+            : esc(getAvatarChar(x.emp));
+          const cat = getEmpCategory(x.emp);
+          return `
+            <div class="sr-person p-${x.period}" data-open-drawer="${x.emp.id}" title="查看 ${esc(x.emp.name)} 个人考勤档案">
+              <span class="sr-av">${avInner}</span>
+              <span class="sr-p-info">
+                <span class="sr-p-name">${esc(x.emp.name)}</span>
+                <span class="sr-p-sub">
+                  <span class="sr-p-period">${PERIOD_LABEL[x.period]}</span>
+                  ${cat ? `<span class="sr-p-cat">· ${esc(cat)}</span>` : ''}
+                </span>
+              </span>
+            </div>`;
+        }).join('');
+      } else {
+        $('#srHeroList').innerHTML = '';
+      }
+
+      // Tier 3: Quiet Secondary Monthly Progress Footer
+      const overHtml = snap.cntOver
+        ? `<span class="sr-foot-dot">·</span><span class="ribbon-metric click" data-ribbon-filter="over" style="color:var(--danger);">超额 <strong style="color:var(--danger);">${snap.cntOver}人</strong></span>`
+        : '';
+      $('#srFootMeta').innerHTML = `
         <span class="ribbon-metric click" data-ribbon-filter="used">本月已休 <strong>${snap.monthUsedPeople}人</strong>（${fmtCnDays(snap.monthDaysTotal, '0天')}）</span>
+        <span class="sr-foot-dot">·</span>
         <span class="ribbon-metric click" data-ribbon-filter="fullquota">满两天 <strong>${snap.cntFullQuota}人</strong></span>
-        ${snap.cntOver ? `<span class="ribbon-metric click" data-ribbon-filter="over" style="color:var(--danger);">超额 <strong style="color:var(--danger);">${snap.cntOver}人</strong></span>` : ''}`;
+        ${overHtml}`;
     }
 
     // ---------- Corner Avatar Renderer & Interactive Group-Photo Cropper ----------
