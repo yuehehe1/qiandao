@@ -717,6 +717,10 @@
     .sr-ex-item small { font-size: 11px; font-weight: 600; }
     .sr-ex-item.ex-ot small { color: var(--ok); }
     .sr-ex-item.ex-swap small { color: var(--swap); }
+    .sr-ex-item.ex-duty { border-left: 3px solid var(--pm); }
+    .sr-ex-item.ex-duty small { color: var(--pm); }
+    .sr-ex-item.ex-duty-warn { border-left: 3px solid var(--danger); background: var(--danger-soft); border-color: rgba(184,53,39,0.28); }
+    .sr-ex-item.ex-duty-warn small { color: var(--danger); }
 
     /* Tier 3: Quiet Secondary Monthly Meta Strip */
     .sr-foot {
@@ -890,6 +894,14 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--am);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-sec-duty {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pm);
     }
     .emp-cat-mini {
       font-size: 10.5px;
@@ -1223,6 +1235,7 @@
     .emp-card.shift-idle { background: var(--surface-2); border-color: var(--border); }
     .emp-status-txt.st-ON { color: var(--ok); font-weight: 600; }
     .emp-status-txt.st-IDLE { color: var(--text-3); font-weight: 400; }
+    .emp-status-txt.st-DUTY { color: var(--pm); font-weight: 600; }
 
     .card-dates-line {
       display: flex;
@@ -1487,6 +1500,56 @@
     .ss-name-col { display: flex; flex-direction: column; min-width: 0; }
     .ss-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ss-cat { font-size: 10.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .duty-mgr-box {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .duty-order-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .duty-order-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .duty-ord-idx {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+    .duty-mv-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 11px;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .duty-mv-btn:hover { color: var(--accent); }
+    .duty-time-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+
     .dp-shift-row {
       grid-column: 1 / -1;
       display: flex;
@@ -2363,7 +2426,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.22</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.23</button>
         </div>
       </aside>
 
@@ -2374,7 +2437,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.22</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.23</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -2580,7 +2643,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.22 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.23 · 归位/拉新</button>
             </div>
           </header>
 
@@ -2694,6 +2757,7 @@
                     <button type="button" class="btn btn-sm btn-primary" id="addEmpBtn">添加员工</button>
                   </div>
                   <div>
+                    <div id="staffShiftDutyPanel"></div>
                     <div id="staffManageHead" class="staff-list-head"></div>
                     <div id="staffManageList"></div>
                   </div>
@@ -2891,7 +2955,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.22';
+    const APP_VERSION = 'v3.23';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -3258,27 +3322,105 @@
       '膳食': 'S_0630_1600'
     };
 
+    const DEFAULT_DUTY_ORDER = ['emp_13', 'emp_20', 'emp_21', 'emp_22']; // 孔文娟、雒巧英、马天花、胡海平
+
+    function parseTimeToMin(hhmm, fallbackMin) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || '').trim());
+      if (!m) return fallbackMin;
+      return Math.max(0, Math.min(1439, parseInt(m[1], 10) * 60 + parseInt(m[2], 10)));
+    }
+
+    function diffDaysUTC(fromDate, toDate) {
+      const [y1, m1, d1] = fromDate.split('-').map(Number);
+      const [y2, m2, d2] = toDate.split('-').map(Number);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+    }
+
     function getShiftPreset(emp) {
       return (emp && emp.shift && SHIFT_MAP[emp.shift]) ? SHIFT_MAP[emp.shift] : null;
     }
 
-    // Live shift state for TODAY only (returns null on non-today dates or unscheduled staff)
+    function getDutyRotationPool() {
+      const rot = db.dutyRotation || {};
+      const activeIds = new Set(getActiveStaff().map((s) => s.id));
+      let order = Array.isArray(rot.order) ? rot.order.filter((id) => activeIds.has(id)) : [];
+      // Auto-include any active 职工打饭 staff who isn't in order yet
+      const roleStaff = getActiveStaff().filter((s) => getEmpCategory(s) === '职工打饭').map((s) => s.id);
+      for (const id of roleStaff) {
+        if (!order.includes(id)) order.push(id);
+      }
+      if (!order.length) order = DEFAULT_DUTY_ORDER.filter((id) => activeIds.has(id));
+      return order;
+    }
+
+    function getDutyInfoForDate(dateStr) {
+      const rot = db.dutyRotation || {};
+      const start = rot.start || '17:00';
+      const end = rot.end || '19:30';
+      const startMin = parseTimeToMin(start, 1020);
+      const endMin = parseTimeToMin(end, 1170);
+      const timeText = `${start}-${end}`;
+      const order = getDutyRotationPool();
+
+      if (rot.overrides && rot.overrides[dateStr]) {
+        const ovEmp = getStaffById(rot.overrides[dateStr]);
+        if (ovEmp && ovEmp.active !== false) {
+          return { emp: ovEmp, source: 'override', start, end, startMin, endMin, timeText, order };
+        }
+      }
+      if (rot.anchorDate && order.length) {
+        const baseIdx = Math.max(0, Math.min(order.length - 1, Number(rot.anchorIdx) || 0));
+        const delta = diffDaysUTC(rot.anchorDate, dateStr);
+        const idx = ((baseIdx + delta) % order.length + order.length) % order.length;
+        const emp = getStaffById(order[idx]);
+        if (emp) {
+          return { emp, source: 'auto', start, end, startMin, endMin, timeText, order };
+        }
+      }
+      return { emp: null, source: 'unset', start, end, startMin, endMin, timeText, order };
+    }
+
+    function isEmpEveningDuty(empId, dateStr) {
+      const info = getDutyInfoForDate(dateStr);
+      return Boolean(info.emp && info.emp.id === empId);
+    }
+
+    // Live shift state for TODAY only (automatically merges rotating evening duty for 职工打饭!)
     function getLiveShiftState(emp, dateStr) {
       if (dateStr !== todayStr()) return null;
       const sh = getShiftPreset(emp);
-      if (!sh || !sh.ranges.length) return null;
+      const dutyInfo = getDutyInfoForDate(dateStr);
+      const onDutyTonight = Boolean(emp && dutyInfo.emp && dutyInfo.emp.id === emp.id);
+      if (!sh && !onDutyTonight) return null;
+
+      const ranges = sh ? sh.ranges.map((r) => [...r]) : [];
+      if (onDutyTonight && dutyInfo.endMin > dutyInfo.startMin) {
+        ranges.push([dutyInfo.startMin, dutyInfo.endMin]);
+        ranges.sort((a, b) => a[0] - b[0]);
+      }
+      if (!ranges.length) return null;
+
       const now = new Date();
       const nowMin = now.getHours() * 60 + now.getMinutes();
-      for (const [s, e] of sh.ranges) {
-        if (nowMin >= s && nowMin < e) return { code: 'ON', label: '应在岗' };
+
+      if (onDutyTonight && nowMin >= dutyInfo.startMin && nowMin < dutyInfo.endMin) {
+        return { code: 'ON', label: '晚值班', isDuty: true };
       }
-      if (nowMin < sh.ranges[0][0]) return { code: 'WAIT', label: '未到班' };
-      const lastRange = sh.ranges[sh.ranges.length - 1];
-      if (nowMin >= lastRange[1]) return { code: 'OFF', label: '已下班' };
-      return { code: 'BREAK', label: '午休中' };
+      for (const [s, e] of ranges) {
+        if (nowMin >= s && nowMin < e) {
+          return { code: 'ON', label: onDutyTonight ? '应在岗·晚值' : '应在岗', isDuty: onDutyTonight };
+        }
+      }
+      if (nowMin < ranges[0][0]) {
+        return { code: 'WAIT', label: onDutyTonight ? '未到班·晚值' : '未到班', isDuty: onDutyTonight };
+      }
+      const lastRange = ranges[ranges.length - 1];
+      if (nowMin >= lastRange[1]) {
+        return { code: 'OFF', label: onDutyTonight ? '已下班·晚值' : '已下班', isDuty: onDutyTonight };
+      }
+      return { code: 'BREAK', label: onDutyTonight ? '午休·晚值' : '午休中', isDuty: onDutyTonight };
     }
 
-    // True if employee should physically be on duty RIGHT NOW (inside shift AND not excused by current-period leave)
     function isEmpOnDutyRightNow(emp, effectivePeriod, dateStr) {
       const st = getLiveShiftState(emp, dateStr);
       if (!st || st.code !== 'ON') return false;
@@ -3290,14 +3432,26 @@
       return true;
     }
 
+    function createDefaultDutyRotation() {
+      return {
+        start: '17:00',
+        end: '19:30',
+        order: [...DEFAULT_DUTY_ORDER],
+        anchorDate: '',
+        anchorIdx: 0,
+        overrides: {}
+      };
+    }
+
     function createDefaultData() {
       return {
-        version: 7,
+        version: 8,
         updatedAt: nowFmt(),
         categories: [...DEFAULT_CATEGORIES],
         staff: DEFAULT_STAFF.map(([id, name, role, shift]) => ({
           id, name, role, shift, avatar: '', carryOver: 0, active: true
         })),
+        dutyRotation: createDefaultDutyRotation(),
         ledger: [],
         chefReports: {}
       };
@@ -3313,7 +3467,6 @@
         if (s.role && s.role.trim() && !parsed.categories.includes(s.role.trim())) {
           parsed.categories.push(s.role.trim());
         }
-        // Only fill missing shift once — NEVER overwrite a shift the user has manually edited!
         if (s.shift === undefined) {
           const defShift = DEFAULT_SHIFT_BY_ID[s.id]
             || DEFAULT_SHIFT_BY_NAME[(s.name || '').trim()]
@@ -3321,6 +3474,16 @@
             || '';
           s.shift = defShift;
         }
+      }
+      if (!parsed.dutyRotation || typeof parsed.dutyRotation !== 'object') {
+        parsed.dutyRotation = createDefaultDutyRotation();
+      } else {
+        parsed.dutyRotation.start = parsed.dutyRotation.start || '17:00';
+        parsed.dutyRotation.end = parsed.dutyRotation.end || '19:30';
+        if (!Array.isArray(parsed.dutyRotation.order) || !parsed.dutyRotation.order.length) {
+          parsed.dutyRotation.order = [...DEFAULT_DUTY_ORDER];
+        }
+        parsed.dutyRotation.overrides = parsed.dutyRotation.overrides || {};
       }
       return parsed;
     }
@@ -3457,7 +3620,7 @@
     let autoPushTimer = null;
 
     function saveDB(markDirty = true) {
-      db.version = 7;
+      db.version = 8;
       db.updatedAt = nowFmt();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       if (markDirty) {
@@ -3724,8 +3887,12 @@
       const emp = getStaffById(empId);
       const liveShift = getLiveShiftState(emp, patrolDate);
       if (liveShift) {
-        if (liveShift.code === 'ON') return `<span class="emp-status-txt st-ON">应在岗</span>`;
+        if (liveShift.code === 'ON') return `<span class="emp-status-txt st-ON">${liveShift.label}</span>`;
+        if (liveShift.isDuty && liveShift.code === 'BREAK') return `<span class="emp-status-txt st-DUTY">${liveShift.label}</span>`;
         return `<span class="emp-status-txt st-IDLE">${liveShift.label}</span>`;
+      }
+      if (isEmpEveningDuty(empId, patrolDate)) {
+        return `<span class="emp-status-txt st-DUTY">在岗·晚值</span>`;
       }
       return `<span class="emp-status-txt">在岗</span>`;
     }
@@ -3738,6 +3905,7 @@
       let monthOtPeople = 0, monthOtDays = 0, monthSwapCount = 0;
       let cntOver = 0, cntFullQuota = 0, cntOtSwapPeople = 0, cntOnDuty = 0;
       const isViewingToday = (patrolDate === todayStr());
+      const dutyInfo = getDutyInfoForDate(patrolDate);
 
       const empStates = activeStaff.map((emp, idx) => {
         const empStat = cachedPatrolMonthStats.byEmp[emp.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
@@ -3754,7 +3922,8 @@
         const swapToday = cachedActiveExtras.swapByEmp[emp.id] || [];
         const liveShift = getLiveShiftState(emp, patrolDate);
         const onDutyNow = isEmpOnDutyRightNow(emp, effective, patrolDate);
-        const shiftIdle = Boolean(liveShift && liveShift.code !== 'ON' && effective === 'NONE' && !otToday.length && !swapToday.length);
+        const isEveningDuty = Boolean(dutyInfo.emp && dutyInfo.emp.id === emp.id);
+        const shiftIdle = Boolean(liveShift && liveShift.code !== 'ON' && !(isEveningDuty && liveShift.code === 'BREAK') && effective === 'NONE' && !otToday.length && !swapToday.length);
 
         monthDaysTotal = roundHalf(monthDaysTotal + previewDays);
         if (previewDays > 0) monthUsedPeople++;
@@ -3780,7 +3949,7 @@
       todayAbsentList.sort((a, b) => pOrder[a.period] - pOrder[b.period]);
 
       return {
-        ym, isViewingToday, activeStaff, empStates,
+        ym, isViewingToday, dutyInfo, activeStaff, empStates,
         todayAbsentList, todayOtList, todaySwapList,
         monthUsedPeople, monthDaysTotal, monthOtPeople, monthOtDays, monthSwapCount,
         cntOver, cntFullQuota, cntOtSwapPeople, cntOnDuty
@@ -3844,8 +4013,22 @@
         $('#srHeroList').innerHTML = '';
       }
 
-      // Tier 2b: Today's Overtime & Shift Swap Compact Strip (only shown if any exist today)
+      // Tier 2b: Rotating Evening Duty (职工打饭) + Today's Overtime & Shift Swap Compact Strip
       const exItems = [];
+      const di = snap.dutyInfo;
+      if (di && di.emp) {
+        const dutyLeave = snap.todayAbsentList.find((x) => x.emp.id === di.emp.id && (x.period === 'FULL' || x.period === 'PM'));
+        const clickAttr = (patrolUnlocked || dutyLeave) ? 'data-open-duty-picker' : `data-open-drawer="${di.emp.id}"`;
+        if (dutyLeave) {
+          exItems.push(`<span class="sr-ex-item ex-duty-warn" ${clickAttr} title="点击指定今日替值人员"><strong>晚值班·${esc(di.emp.name)}</strong><small>已休·点此替值</small></span>`);
+        } else {
+          const editCue = patrolUnlocked ? ' · 改' : '';
+          exItems.push(`<span class="sr-ex-item ex-duty" ${clickAttr} title="职工打饭晚班轮值 ${di.timeText}"><strong>晚值班·${esc(di.emp.name)}</strong><small>${di.timeText}${editCue}</small></span>`);
+        }
+      } else if (di) {
+        exItems.push(`<span class="sr-ex-item ex-duty" data-open-duty-picker title="设置今日职工打饭晚值班人，次日起自动轮班"><strong>职工打饭晚值班</strong><small>点此指定今日值班人</small></span>`);
+      }
+
       snap.todayOtList.forEach((x) => {
         const lbl = OT_LABEL[x.entry.period] || '加班';
         exItems.push(`<span class="sr-ex-item ex-ot" data-open-drawer="${x.emp.id}"><strong>${esc(x.emp.name)}</strong><small>${lbl}</small></span>`);
@@ -4465,7 +4648,7 @@
                   <span class="cat-sec-name">${esc(g.name)}</span>
                   <span class="cat-sec-cnt">${g.items.length}人</span>
                 </div>
-                <span class="cat-sec-off">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span>
+                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo && snap.dutyInfo.emp ? `<span class="cat-sec-duty">晚值：${esc(snap.dutyInfo.emp.name)}</span>` : ''}${offCnt > 0 ? `<span>今日休 ${offCnt}人</span>` : ''}</span>
               </div>
               <div class="staff-grid">
                 ${g.items.map((d) => renderEmpCardHtml(d, false)).join('')}
@@ -4557,6 +4740,7 @@
         if (amNames.length) lines.push(`· 上午休：${amNames.join('、')}`);
         if (pmNames.length) lines.push(`· 下午休：${pmNames.join('、')}`);
       }
+      if (snap.dutyInfo && snap.dutyInfo.emp) lines.push(`· 职工打饭晚值班：${snap.dutyInfo.emp.name}（${snap.dutyInfo.timeText}）`);
       if (snap.todayOtList.length) lines.push(`· 今日加班：${snap.todayOtList.map((x) => `${x.emp.name}(${OT_LABEL[x.entry.period] || '加班'})`).join('、')}`);
       if (snap.todaySwapList.length) lines.push(`· 今日调班：${snap.todaySwapList.map((x) => `${x.emp.name}(${x.entry.note || SWAP_LABEL[x.entry.period] || '调班'})`).join('、')}`);
       const otSummary = snap.monthOtDays > 0 ? `，加班${fmtCnDays(snap.monthOtDays)}` : '';
@@ -4935,7 +5119,36 @@
       $$('#staffModeGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.staffMode === staffManageMode));
       const headEl = $('#staffManageHead');
 
+      const dutyPanelEl = $('#staffShiftDutyPanel');
       if (staffManageMode === 'shift') {
+        const di = getDutyInfoForDate(todayStr());
+        const rotOrder = di.order;
+        const rotListHtml = rotOrder.map((id, i) => {
+          const e = getStaffById(id);
+          if (!e) return '';
+          return `
+            <span class="duty-order-item">
+              <span class="duty-ord-idx">${i + 1}</span>
+              <span>${esc(e.name)}</span>
+              ${i > 0 ? `<button type="button" class="duty-mv-btn" data-duty-mv="${i}" data-dir="-1" title="前移">◀</button>` : ''}
+              ${i < rotOrder.length - 1 ? `<button type="button" class="duty-mv-btn" data-duty-mv="${i}" data-dir="1" title="后移">▶</button>` : ''}
+            </span>`;
+        }).join('');
+        dutyPanelEl.innerHTML = `
+          <div class="duty-mgr-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:12px;font-weight:650;color:var(--text);">职工打饭 · 晚班轮值（今日：${di.emp ? esc(di.emp.name) : '未指定'}）</span>
+              <button type="button" class="btn btn-sm btn-primary" data-open-duty-picker>指定今日值班</button>
+            </div>
+            <div class="duty-time-row">
+              <span>晚值时间</span>
+              <input type="time" class="input input-sm mono" id="dutyStartInput" value="${esc(di.start)}" style="width:106px;" />
+              <span>至</span>
+              <input type="time" class="input input-sm mono" id="dutyEndInput" value="${esc(di.end)}" style="width:106px;" />
+            </div>
+            <div class="duty-order-list">${rotListHtml}</div>
+          </div>`;
+
         headEl.className = 'staff-shift-head';
         headEl.innerHTML = `<span style="text-align:center;">头像</span><span>姓名 / 部门</span><span>上班班次时间</span>`;
         $('#staffManageList').innerHTML = orderedStaff.map((emp) => {
@@ -4955,6 +5168,7 @@
           </div>`;
         }).join('');
       } else {
+        dutyPanelEl.innerHTML = '';
         headEl.className = 'staff-list-head';
         headEl.innerHTML = `<span style="text-align:center;">头像</span><span>姓名</span><span>分类</span><span style="text-align:center;">遗留假</span><span style="text-align:right;">状态</span>`;
         $('#staffManageList').innerHTML = orderedStaff.map((emp) => {
@@ -5178,7 +5392,8 @@
       const shiftOpts = `<option value="" ${!curShift ? 'selected' : ''}>未排班</option>` + SHIFT_PRESETS.map((sh) =>
         `<option value="${sh.id}" ${curShift && curShift.id === sh.id ? 'selected' : ''}>${sh.label} (${sh.time})</option>`
       ).join('');
-      const shiftReadText = curShift ? `${curShift.label} · ${curShift.time}` : '未排班';
+      const onDutyMark = isEmpEveningDuty(emp.id, patrolDate) ? `（${patrolDate === todayStr() ? '今日' : patrolDate.slice(5)}晚值班）` : '';
+      const shiftReadText = (curShift ? `${curShift.label} · ${curShift.time}` : '未排班') + onDutyMark;
 
       const profileGridHtml = canEdit ? `
         <div class="drawer-profile-grid">
@@ -5615,6 +5830,7 @@
     let quickModalMode = ''; // 'OVERTIME' | 'SWAP'
     let quickOtDur = 'HALF';
     let quickSwapKind = 'SWAP_EXCHANGE';
+    let quickDutyScope = 'ANCHOR';
 
     function openQuickActionModal(mode) {
       quickModalMode = mode;
@@ -5650,6 +5866,48 @@
           <div class="field">
             <label>备注（选填）</label>
             <input type="text" class="input" id="qmNoteInput" placeholder="如：节假日加班 / 顶班" />
+          </div>`;
+      } else if (mode === 'DUTY') {
+        const di = getDutyInfoForDate(patrolDate);
+        const dutyOrder = di.order;
+        const dutyStaff = dutyOrder.map((id) => getStaffById(id)).filter(Boolean);
+        const others = ordered.filter((s) => !dutyOrder.includes(s.id));
+        const curEmpId = di.emp ? di.emp.id : (dutyOrder[0] || '');
+        const dutyOpts = `<optgroup label="职工打饭轮值组（4人）">` + dutyStaff.map((s) =>
+          `<option value="${s.id}" ${s.id === curEmpId ? 'selected' : ''}>${esc(s.name)}</option>`
+        ).join('') + `</optgroup>` + (others.length ? `<optgroup label="其他部门临时顶班">` + others.map((s) =>
+          `<option value="${s.id}" ${s.id === curEmpId ? 'selected' : ''}>${esc(s.name)}${getEmpCategory(s) ? '（' + esc(getEmpCategory(s)) + '）' : ''}</option>`
+        ).join('') + `</optgroup>` : '');
+
+        const orderPreview = dutyStaff.map((s) => s.name).join(' → ');
+        const defaultScope = di.source === 'unset' ? 'ANCHOR' : 'OVERRIDE';
+        quickDutyScope = defaultScope;
+
+        $('#quickModalTitle').textContent = `职工打饭晚值班（${patrolDate}）`;
+        $('#quickModalSaveBtn').className = 'btn btn-sm btn-primary';
+        $('#quickModalSaveBtn').textContent = '确认保存';
+        $('#quickModalBody').innerHTML = `
+          <div class="field">
+            <label>当日晚值班人员</label>
+            <select class="select" id="qmEmpSelect">${dutyOpts}</select>
+          </div>
+          <div class="field">
+            <label>晚值时间段</label>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="time" class="input mono" id="qmDutyStart" value="${esc(di.start)}" style="flex:1;" />
+              <span style="color:var(--text-3);">至</span>
+              <input type="time" class="input mono" id="qmDutyEnd" value="${esc(di.end)}" style="flex:1;" />
+            </div>
+          </div>
+          <div class="field">
+            <label>轮班方式</label>
+            <div class="drawer-period-ctrl cols-2" data-qm-group="dutyscope">
+              <button type="button" class="dp-seg ${defaultScope === 'ANCHOR' ? 'sel-PM' : ''}" data-qm-val="ANCHOR">从此日起自动轮班</button>
+              <button type="button" class="dp-seg ${defaultScope === 'OVERRIDE' ? 'sel-PM' : ''}" data-qm-val="OVERRIDE">仅改今天(临时替值)</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-3);line-height:1.45;">
+            轮值顺序：${esc(orderPreview)}（可在「名册与同步 → 班次」调整顺序）
           </div>`;
       } else {
         $('#quickModalTitle').textContent = '快捷登记调班';
@@ -5695,10 +5953,39 @@
 
     function submitQuickActionModal() {
       const empId = $('#qmEmpSelect')?.value;
+      const emp = getStaffById(empId);
+      if (!emp) { toast('请选择员工'); return; }
+
+      if (quickModalMode === 'DUTY') {
+        const rot = db.dutyRotation || (db.dutyRotation = createDefaultDutyRotation());
+        const st = ($('#qmDutyStart')?.value || '').trim() || '17:00';
+        const ed = ($('#qmDutyEnd')?.value || '').trim() || '19:30';
+        rot.start = st;
+        rot.end = ed;
+        rot.order = getDutyRotationPool();
+
+        if (quickDutyScope === 'ANCHOR' && rot.order.includes(emp.id)) {
+          rot.anchorDate = patrolDate;
+          rot.anchorIdx = rot.order.indexOf(emp.id);
+          if (rot.overrides && rot.overrides[patrolDate]) delete rot.overrides[patrolDate];
+          saveDB(true);
+          closeQuickActionModal();
+          renderAll();
+          toast(`已设「${emp.name}」今日晚值班，明日起自动轮转 ✓`);
+        } else {
+          rot.overrides = rot.overrides || {};
+          rot.overrides[patrolDate] = emp.id;
+          saveDB(true);
+          closeQuickActionModal();
+          renderAll();
+          toast(`已指定 ${patrolDate.slice(5)} 晚值班：${emp.name} ✓`);
+        }
+        return;
+      }
+
       const targetDate = ($('#qmDateInput')?.value || '').trim();
       const note = ($('#qmNoteInput')?.value || '').trim();
-      const emp = getStaffById(empId);
-      if (!emp || !targetDate) { toast('请选择员工与日期'); return; }
+      if (!targetDate) { toast('请选择日期'); return; }
 
       if (quickModalMode === 'OVERTIME') {
         const comp = Boolean($('#qmOtCompCheck')?.checked);
@@ -6249,6 +6536,11 @@
           }
           return;
         }
+        if (e.target.closest('[data-open-duty-picker]')) {
+          e.stopPropagation();
+          openQuickActionModal('DUTY');
+          return;
+        }
         if (e.target.closest('[data-open-private-check]')) { switchView('reconcile'); return; }
         const drawerTrig = e.target.closest('[data-open-drawer]');
         if (drawerTrig) openEmpDrawer(drawerTrig.dataset.openDrawer);
@@ -6573,6 +6865,9 @@
         } else if (grp.dataset.qmGroup === 'swapkind') {
           quickSwapKind = val;
           grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-SWAP' : ''); });
+        } else if (grp.dataset.qmGroup === 'dutyscope') {
+          quickDutyScope = val;
+          grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-PM' : ''); });
         }
       });
 
@@ -6792,6 +7087,42 @@
         if (!btn) return;
         staffManageMode = btn.dataset.staffMode;
         renderSettings();
+      });
+
+      $('#staffShiftDutyPanel').addEventListener('click', (e) => {
+        const mvBtn = e.target.closest('[data-duty-mv]');
+        if (!mvBtn) return;
+        const idx = parseInt(mvBtn.dataset.dutyMv, 10);
+        const dir = parseInt(mvBtn.dataset.dir, 10);
+        const order = getDutyRotationPool();
+        const target = idx + dir;
+        if (target < 0 || target >= order.length) return;
+        const rot = db.dutyRotation || (db.dutyRotation = createDefaultDutyRotation());
+        const todayDutyBefore = getDutyInfoForDate(todayStr()).emp;
+        const tmp = order[idx];
+        order[idx] = order[target];
+        order[target] = tmp;
+        rot.order = order;
+        if (rot.anchorDate && todayDutyBefore && order.includes(todayDutyBefore.id)) {
+          rot.anchorDate = todayStr();
+          rot.anchorIdx = order.indexOf(todayDutyBefore.id);
+        }
+        saveDB(true);
+        renderSettings();
+        toast('已更新晚班轮值顺序 ✓');
+      });
+
+      $('#staffShiftDutyPanel').addEventListener('change', (e) => {
+        const rot = db.dutyRotation || (db.dutyRotation = createDefaultDutyRotation());
+        if (e.target.id === 'dutyStartInput' && e.target.value) {
+          rot.start = e.target.value;
+          saveDB(true);
+          toast(`晚值班开始时间已改为 ${rot.start}`);
+        } else if (e.target.id === 'dutyEndInput' && e.target.value) {
+          rot.end = e.target.value;
+          saveDB(true);
+          toast(`晚值班结束时间已改为 ${rot.end}`);
+        }
       });
 
       $('#staffManageList').addEventListener('change', (e) => {
