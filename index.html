@@ -2433,7 +2433,7 @@
       stroke-linecap: round;
       transition: stroke-dashoffset 0.25s var(--ease-out), stroke 0.2s;
     }
-    .walk-ring-fg.done { stroke: var(--ok); }
+    .walk-ring-fg.done { stroke: var(--accent); }
     .walk-ring-pct {
       position: absolute;
       font-family: var(--font-mono);
@@ -2441,7 +2441,7 @@
       font-weight: 700;
       color: var(--text-2);
     }
-    .walk-ring-pct.done { color: var(--ok); }
+    .walk-ring-pct.done { color: var(--accent); }
 
     .walk-hero-info {
       display: flex;
@@ -2463,7 +2463,7 @@
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
-    .walk-hero-num.done { color: var(--ok); }
+    .walk-hero-num.done { color: var(--accent); }
     .walk-hero-den {
       font-size: 13px;
       font-weight: 500;
@@ -2476,7 +2476,7 @@
       font-weight: 600;
       color: var(--accent);
     }
-    .walk-hero-rem.done { color: var(--ok); }
+    .walk-hero-rem.done { color: var(--accent); }
     .walk-hero-eyebrow {
       display: flex;
       align-items: center;
@@ -2628,7 +2628,7 @@
       font-size: 12px;
       color: var(--text-3);
     }
-    .walk-sec-frac.done { color: var(--ok); font-weight: 600; }
+    .walk-sec-frac.done { color: var(--accent); font-weight: 600; }
     .walk-room-all {
       border: none;
       background: transparent;
@@ -2672,22 +2672,21 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
     .walk-card:hover {
-      border-color: rgba(29, 158, 114, 0.36);
+      border-color: var(--accent-border);
       box-shadow: 0 4px 14px rgba(17, 20, 26, 0.06);
     }
     .walk-card:active { transform: scale(0.962); }
 
-    /* Luminous Aurora-Jade & Warm Champagne-Pearl Illuminated Card (Light, Airy & Radiant) */
+    /* Pure Warm Champagne-Gold & Silk-Pearl Illuminated Card (Zero Green, Harmonizes with Ivory Canvas) */
     .walk-card.is-seen {
       background:
-        radial-gradient(125% 155% at 96% -18%, rgba(242, 206, 128, 0.34) 0%, rgba(242, 206, 128, 0.06) 44%, transparent 66%),
-        radial-gradient(115% 145% at 4% 112%, rgba(45, 196, 142, 0.22) 0%, rgba(45, 196, 142, 0.04) 48%, transparent 72%),
-        linear-gradient(135deg, #F4FDF9 0%, #E7F9F0 52%, #FDF7E7 100%);
-      border-color: rgba(26, 154, 110, 0.44);
+        radial-gradient(125% 155% at 96% -18%, rgba(226, 186, 110, 0.30) 0%, rgba(212, 175, 106, 0.08) 44%, transparent 66%),
+        linear-gradient(135deg, #FFFEFB 0%, #FDF8EB 56%, #F7EBCE 100%);
+      border-color: rgba(176, 134, 58, 0.50);
       box-shadow:
-        0 7px 18px -5px rgba(20, 148, 104, 0.18),
-        0 2px 6px rgba(212, 175, 106, 0.13),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        0 7px 18px -6px rgba(158, 120, 52, 0.22),
+        0 2px 6px rgba(158, 120, 52, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
     .walk-card.is-seen::before {
       content: '';
@@ -2697,62 +2696,61 @@
       bottom: 8px;
       width: 3px;
       border-radius: 0 3px 3px 0;
-      background: linear-gradient(180deg, #34D399 0%, #10B981 55%, #D4AF6A 100%);
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, #F4DC9F 0%, #C89B42 52%, #9E7834 100%);
+      box-shadow: 0 0 9px rgba(200, 155, 66, 0.45);
     }
     .walk-card.is-seen:hover {
-      border-color: rgba(20, 148, 104, 0.64);
+      border-color: rgba(158, 120, 52, 0.72);
       box-shadow:
-        0 10px 24px -5px rgba(20, 148, 104, 0.24),
-        0 2px 8px rgba(212, 175, 106, 0.18),
+        0 10px 24px -6px rgba(158, 120, 52, 0.28),
+        0 2px 8px rgba(158, 120, 52, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 1);
     }
     [data-theme="dark"] .walk-card.is-seen {
       background:
-        radial-gradient(125% 155% at 96% -18%, rgba(229, 193, 123, 0.24) 0%, transparent 62%),
-        radial-gradient(115% 145% at 4% 112%, rgba(52, 211, 153, 0.24) 0%, transparent 68%),
-        linear-gradient(135deg, rgba(25, 62, 52, 0.94) 0%, rgba(20, 40, 38, 0.96) 58%, rgba(44, 38, 26, 0.94) 100%);
-      border-color: rgba(62, 201, 150, 0.56);
+        radial-gradient(125% 155% at 96% -18%, rgba(235, 198, 124, 0.26) 0%, transparent 62%),
+        linear-gradient(135deg, rgba(54, 43, 24, 0.94) 0%, rgba(34, 29, 22, 0.96) 58%, rgba(26, 23, 18, 0.96) 100%);
+      border-color: rgba(229, 193, 123, 0.56);
       box-shadow:
-        0 8px 22px -5px rgba(0, 0, 0, 0.45),
-        0 0 16px rgba(52, 211, 153, 0.16),
-        inset 0 1px 0 rgba(167, 243, 208, 0.22);
+        0 8px 22px -5px rgba(0, 0, 0, 0.48),
+        0 0 14px rgba(212, 175, 106, 0.15),
+        inset 0 1px 0 rgba(246, 226, 178, 0.24);
     }
     .walk-card.is-seen .walk-av {
-      border-color: rgba(16, 185, 129, 0.55);
-      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.20), 0 4px 10px rgba(16, 158, 112, 0.16);
+      border-color: rgba(186, 144, 66, 0.62);
+      box-shadow: 0 0 0 2px rgba(212, 175, 106, 0.20), 0 3px 8px rgba(158, 120, 52, 0.14);
     }
     [data-theme="dark"] .walk-card.is-seen .walk-av {
-      border-color: rgba(110, 231, 183, 0.65);
-      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.22), 0 0 12px rgba(52, 211, 153, 0.24);
+      border-color: rgba(229, 193, 123, 0.68);
+      box-shadow: 0 0 0 2px rgba(212, 175, 106, 0.22), 0 0 12px rgba(212, 175, 106, 0.22);
     }
-    .walk-card.is-seen .walk-name { color: #0F3B2D; }
-    [data-theme="dark"] .walk-card.is-seen .walk-name { color: #EFFBF6; }
+    .walk-card.is-seen .walk-name { color: #2A2012; }
+    [data-theme="dark"] .walk-card.is-seen .walk-name { color: #FAF4E6; }
     .walk-card.is-seen .walk-sub.s-seen {
-      color: #137856;
+      color: #8F6824;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    [data-theme="dark"] .walk-card.is-seen .walk-sub.s-seen { color: #6EE7B7; }
+    [data-theme="dark"] .walk-card.is-seen .walk-sub.s-seen { color: #E5C17B; }
 
-    /* Living Breathing Jade Star-Dot */
+    /* Living Breathing Champagne-Gold Star-Dot */
     .walk-lit-dot {
       position: relative;
       width: 6px;
       height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #10B981;
-      box-shadow: 0 0 6px rgba(16, 185, 129, 0.65);
+      background: #C89A3C;
+      box-shadow: 0 0 6px rgba(200, 154, 60, 0.65);
     }
     .walk-lit-dot::after {
       content: '';
       position: absolute;
       inset: -3px;
       border-radius: 50%;
-      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      border: 1.5px solid rgba(200, 154, 60, 0.55);
       animation: walkDotPulse 2.4s ease-out infinite;
     }
     @keyframes walkDotPulse {
@@ -2761,7 +2759,7 @@
       100% { transform: scale(1.9); opacity: 0; }
     }
 
-    /* Borderless Self-Drawing Checkmark (Appears ONLY on Checked-In Cards — ZERO Empty Circles!) */
+    /* Borderless Self-Drawing Champagne-Gold Checkmark (Appears ONLY on Checked-In Cards) */
     .walk-chk-fx {
       width: 20px;
       height: 20px;
@@ -2769,10 +2767,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #138A63;
-      filter: drop-shadow(0 1px 4px rgba(16, 185, 129, 0.30));
+      color: #9E762A;
+      filter: drop-shadow(0 1px 4px rgba(176, 134, 58, 0.32));
     }
-    [data-theme="dark"] .walk-chk-fx { color: #6EE7B7; }
+    [data-theme="dark"] .walk-chk-fx { color: #E5C17B; }
     .walk-chk-fx svg { width: 17px; height: 17px; }
     .walk-chk-fx path {
       stroke-dasharray: 26;
@@ -2787,9 +2785,9 @@
       100% { stroke-dashoffset: 0; opacity: 1; }
     }
 
-    /* Tactile Spring Lift + Prismatic Aurora Light-Sweep */
+    /* Tactile Spring Lift + Silk-Pearl & Champagne-Gold Diagonal Sheen Sweep */
     .walk-card.just-lit {
-      animation: walkAuraPop 0.52s var(--ease-out) var(--lit-delay, 0ms) both;
+      animation: walkGoldPop 0.52s var(--ease-out) var(--lit-delay, 0ms) both;
     }
     .walk-card.just-lit::after {
       content: '';
@@ -2802,34 +2800,34 @@
       background: linear-gradient(
         106deg,
         transparent 0%,
-        rgba(52, 211, 153, 0.14) 24%,
-        rgba(255, 255, 255, 0.78) 48%,
-        rgba(242, 206, 128, 0.36) 66%,
+        rgba(226, 186, 110, 0.16) 24%,
+        rgba(255, 253, 246, 0.85) 48%,
+        rgba(212, 175, 106, 0.34) 68%,
         transparent 100%
       );
       transform: skewX(-24deg);
-      animation: walkAuroraSweep 0.68s var(--ease-out) var(--lit-delay, 0ms) both;
+      animation: walkGoldSweep 0.68s var(--ease-out) var(--lit-delay, 0ms) both;
     }
     [data-theme="dark"] .walk-card.just-lit::after {
       background: linear-gradient(
         106deg,
         transparent 0%,
-        rgba(52, 211, 153, 0.18) 26%,
-        rgba(255, 255, 255, 0.38) 50%,
-        rgba(242, 206, 128, 0.24) 68%,
+        rgba(229, 193, 123, 0.16) 26%,
+        rgba(255, 246, 224, 0.40) 50%,
+        rgba(212, 175, 106, 0.22) 68%,
         transparent 100%
       );
     }
-    @keyframes walkAuraPop {
+    @keyframes walkGoldPop {
       0% {
         transform: scale(0.945) translateY(1px);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.48), 0 0 0 0 rgba(212, 175, 106, 0.32);
+        box-shadow: 0 0 0 0 rgba(200, 154, 60, 0.48), 0 0 0 0 rgba(244, 220, 159, 0.36);
       }
       44% {
         transform: scale(1.024) translateY(-2px);
         box-shadow:
-          0 12px 26px -4px rgba(16, 163, 117, 0.28),
-          0 0 0 5px rgba(52, 211, 153, 0.18),
+          0 12px 26px -4px rgba(158, 120, 52, 0.30),
+          0 0 0 5px rgba(212, 175, 106, 0.20),
           inset 0 1px 0 rgba(255, 255, 255, 1);
       }
       76% {
@@ -2838,18 +2836,18 @@
       100% {
         transform: scale(1) translateY(0);
         box-shadow:
-          0 7px 18px -5px rgba(20, 148, 104, 0.18),
-          0 2px 6px rgba(212, 175, 106, 0.13),
-          inset 0 1px 0 rgba(255, 255, 255, 0.96);
+          0 7px 18px -6px rgba(158, 120, 52, 0.22),
+          0 2px 6px rgba(158, 120, 52, 0.10),
+          inset 0 1px 0 rgba(255, 255, 255, 0.98);
       }
     }
-    @keyframes walkAuroraSweep {
+    @keyframes walkGoldSweep {
       0% { left: -72%; opacity: 0; }
       18% { opacity: 1; }
       100% { left: 150%; opacity: 0; }
     }
 
-    /* Fingertip Radial Ripple Wave + Starlight Particle Burst Overlay (GPU 60fps) */
+    /* Fingertip Radial Pearl-Gold Ripple + Champagne Starlight Burst (GPU 60fps) */
     .walk-fx-ripple {
       position: absolute;
       left: var(--rx, 50%);
@@ -2859,8 +2857,8 @@
       border-radius: 50%;
       pointer-events: none;
       transform: translate(-50%, -50%) scale(0);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(52, 211, 153, 0.34) 48%, rgba(229, 193, 123, 0.22) 78%, transparent 100%);
-      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      background: radial-gradient(circle, rgba(255, 252, 242, 0.80) 0%, rgba(226, 186, 110, 0.34) 48%, rgba(186, 144, 66, 0.18) 78%, transparent 100%);
+      border: 1.5px solid rgba(196, 150, 62, 0.48);
       animation: walkRippleOut 0.56s var(--ease-out) forwards;
     }
     @keyframes walkRippleOut {
@@ -2882,9 +2880,9 @@
       width: var(--sz, 9px);
       height: var(--sz, 9px);
       pointer-events: none;
-      background: var(--col, #34D399);
+      background: var(--col, #D4AF6A);
       clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
-      filter: drop-shadow(0 0 4px var(--col, #34D399));
+      filter: drop-shadow(0 0 4px var(--col, #D4AF6A));
       will-change: transform, opacity;
       animation: walkSparkFly 0.64s var(--ease-out) var(--sp-delay, 0ms) forwards;
     }
@@ -2934,13 +2932,13 @@
     .walk-card.is-locked:active { transform: none; }
     .walk-card.is-seen.is-locked {
       opacity: 0.86;
-      background: linear-gradient(135deg, #F4FDF9 0%, #E7F9F0 52%, #FDF7E7 100%);
-      border-color: rgba(26, 154, 110, 0.34);
+      background: linear-gradient(135deg, #FFFEFB 0%, #FDF8EB 56%, #F7EBCE 100%);
+      border-color: rgba(176, 134, 58, 0.36);
       box-shadow: none;
     }
     [data-theme="dark"] .walk-card.is-seen.is-locked {
-      background: linear-gradient(135deg, rgba(25, 62, 52, 0.84) 0%, rgba(20, 40, 38, 0.88) 60%, rgba(44, 38, 26, 0.84) 100%);
-      border-color: rgba(62, 201, 150, 0.38);
+      background: linear-gradient(135deg, rgba(54, 43, 24, 0.84) 0%, rgba(34, 29, 22, 0.88) 60%, rgba(26, 23, 18, 0.88) 100%);
+      border-color: rgba(229, 193, 123, 0.38);
     }
     .walk-card.is-seen.is-off {
       opacity: 0.90;
@@ -2996,7 +2994,7 @@
       line-height: 1.25;
       transition: color 0.18s;
     }
-    .walk-sub.s-seen { color: #137856; font-weight: 600; font-family: var(--font-mono); }
+    .walk-sub.s-seen { color: #8F6824; font-weight: 600; font-family: var(--font-mono); }
     .walk-sub.s-duty { color: var(--pm); font-weight: 600; }
     .walk-sub.s-ot { color: var(--ok); font-weight: 600; }
     .walk-sub.s-swap { color: var(--swap); font-weight: 600; }
@@ -3174,7 +3172,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.33</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.34</button>
         </div>
       </aside>
 
@@ -3185,7 +3183,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.33</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.34</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3421,7 +3419,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.33 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.34 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3740,7 +3738,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.33';
+    const APP_VERSION = 'v3.34';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -6045,7 +6043,7 @@
     function spawnWalkSparkles(x, y, count = 8, delayMs = 0) {
       const layer = $('#walkFxLayer');
       if (!layer) return;
-      const palette = ['#34D399', '#10B981', '#E5C17B', '#F5D88A', '#6EE7B7'];
+      const palette = ['#E5C17B', '#D4AF6A', '#F6E2B2', '#C69538', '#FFF2CC'];
       const frag = document.createDocumentFragment();
       const created = [];
       for (let i = 0; i < count; i++) {
