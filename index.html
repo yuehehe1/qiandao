@@ -2665,21 +2665,57 @@
       -webkit-user-select: none;
       touch-action: manipulation;
       box-shadow: 0 1px 2px rgba(17, 20, 26, 0.03);
-      transition: border-color 0.14s, background-color 0.14s, transform 0.09s, box-shadow 0.14s;
+      transition: border-color 0.15s, background-color 0.15s, transform 0.09s, box-shadow 0.15s, opacity 0.15s;
     }
     .walk-card:hover { border-color: var(--border-strong); box-shadow: 0 3px 10px rgba(17, 20, 26, 0.05); }
-    .walk-card:active { transform: scale(0.98); }
+    .walk-card:active { transform: scale(0.975); }
 
+    /* Full-Card Illuminated State on Check-In (Tap to Light Up) */
     .walk-card.is-seen {
-      border-color: rgba(29, 110, 82, 0.34);
-      background: linear-gradient(135deg, var(--surface) 0%, var(--ok-soft) 100%);
+      background: linear-gradient(135deg, #217A5A 0%, #186248 100%);
+      border-color: #186248;
+      box-shadow: 0 4px 12px rgba(29, 110, 82, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
+    .walk-card.is-seen:hover {
+      border-color: #14543D;
+      box-shadow: 0 5px 15px rgba(29, 110, 82, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    [data-theme="dark"] .walk-card.is-seen {
+      background: linear-gradient(135deg, #268462 0%, #1C664C 100%);
+      border-color: #3EB088;
+      box-shadow: 0 4px 14px rgba(62, 176, 136, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .walk-card.is-seen .walk-av {
+      border-color: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .walk-card.is-seen .walk-name { color: #FFFFFF; }
+    .walk-card.is-seen .walk-sub.s-seen {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 500;
+    }
+
+    @keyframes walkLitPop {
+      0% { transform: scale(0.965); }
+      55% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .walk-card.just-lit {
+      animation: walkLitPop 0.22s var(--ease-out);
+    }
+
     .walk-card.is-leave-pick {
-      border-color: rgba(188, 67, 50, 0.30);
+      border-color: rgba(188, 67, 50, 0.36);
+      background: rgba(188, 67, 50, 0.045);
     }
     .walk-card.is-leave-pick:hover {
       border-color: var(--full);
-      background: rgba(188, 67, 50, 0.04);
+      background: rgba(188, 67, 50, 0.09);
+    }
+    [data-theme="dark"] .walk-card.is-leave-pick {
+      background: rgba(224, 92, 75, 0.10);
+      border-color: rgba(224, 92, 75, 0.40);
     }
     .walk-card.is-leave {
       background: var(--surface-2);
@@ -2689,25 +2725,30 @@
     .walk-card.is-off {
       background: var(--surface-2);
       border-style: dashed;
-      opacity: 0.62;
+      opacity: 0.58;
       cursor: not-allowed;
     }
     .walk-card.is-locked {
       background: var(--surface-2);
       border-color: var(--border);
-      opacity: 0.66;
+      opacity: 0.62;
       cursor: not-allowed;
       box-shadow: none;
     }
     .walk-card.is-locked:hover { border-color: var(--border); box-shadow: none; }
     .walk-card.is-locked:active { transform: none; }
     .walk-card.is-seen.is-locked {
-      opacity: 0.88;
-      background: linear-gradient(135deg, var(--surface) 0%, var(--ok-soft) 100%);
-      border-color: rgba(29, 110, 82, 0.28);
+      opacity: 0.84;
+      background: linear-gradient(135deg, #217A5A 0%, #186248 100%);
+      border-color: rgba(24, 98, 72, 0.72);
+      box-shadow: none;
+    }
+    [data-theme="dark"] .walk-card.is-seen.is-locked {
+      background: linear-gradient(135deg, #268462 0%, #1C664C 100%);
+      border-color: rgba(62, 176, 136, 0.55);
     }
     .walk-card.is-seen.is-off {
-      opacity: 0.92;
+      opacity: 0.90;
       border-style: solid;
     }
 
@@ -2729,6 +2770,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      transition: border-color 0.15s, background-color 0.15s;
     }
     .walk-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -2748,6 +2790,7 @@
       text-overflow: ellipsis;
       line-height: 1.25;
       letter-spacing: -0.01em;
+      transition: color 0.15s;
     }
     .walk-sub {
       font-size: 11.5px;
@@ -2756,6 +2799,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       line-height: 1.25;
+      transition: color 0.15s;
     }
     .walk-sub.s-seen { color: var(--ok); font-weight: 600; font-family: var(--font-mono); }
     .walk-sub.s-duty { color: var(--pm); font-weight: 600; }
@@ -2765,39 +2809,6 @@
     .walk-sub.s-lv-PM { color: var(--pm); font-weight: 600; }
     .walk-sub.s-lv-FULL { color: var(--full); font-weight: 600; }
 
-    /* Minimalist Hairline Status Indicator (ZERO repeated text buttons!) */
-    .walk-ind {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-strong);
-      background: transparent;
-      color: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.1s;
-    }
-    .walk-ind svg { width: 12px; height: 12px; stroke-width: 2.6; }
-    .walk-card:hover .walk-ind { border-color: var(--text-3); }
-    .walk-card.is-seen .walk-ind {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #FFF;
-    }
-    .walk-ind.ind-leave {
-      border-color: rgba(188, 67, 50, 0.55);
-      background: var(--full-soft);
-      color: var(--full);
-    }
-    .walk-ind.ind-lock {
-      border-color: transparent;
-      background: transparent;
-      color: var(--text-3);
-      opacity: 0.72;
-    }
-    .walk-ind.ind-lock svg { width: 13px; height: 13px; stroke-width: 2; }
     .walk-hero-closed {
       color: var(--text-3);
       font-weight: 600;
@@ -2863,7 +2874,6 @@
       .walk-av-wrap { width: 34px; height: 34px; }
       .walk-av { font-size: 13px; }
       .walk-name { font-size: 14.5px; }
-      .walk-ind { width: 20px; height: 20px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .charts-grid, .settings-grid, .form-grid { grid-template-columns: 1fr; }
       .commit-bar {
@@ -2969,7 +2979,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.30</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.31</button>
         </div>
       </aside>
 
@@ -2980,7 +2990,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.30</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.31</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3216,7 +3226,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.30 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.31 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3532,7 +3542,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.30';
+    const APP_VERSION = 'v3.31';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4143,6 +4153,7 @@
     let walkFilter = 'expected'; // 'expected' | 'unseen' | 'seen' | 'leave' | 'off'
     let walkCategory = '';
     let walkLeaveMode = false;
+    let lastLitWalkEmpId = '';
     let patrolSearch = '';
     let patrolLetter = '';
     let searchPanelOpen = false;
@@ -5569,12 +5580,13 @@
 
       const clsList = ['walk-card'];
       if (x.isSeen) clsList.push('is-seen');
+      if (x.isSeen && x.emp.id === lastLitWalkEmpId) clsList.push('just-lit');
       if (inLeavePick) clsList.push('is-leave-pick');
       if (x.bucket === 'leave') clsList.push('is-leave');
       else if (x.bucket === 'off') clsList.push('is-off');
       else if (isTimeLocked) clsList.push('is-locked');
 
-      // Preserve rich context (shift / duty / OT / swap / half-day leave) even when locked or viewing history!
+      // Preserve rich context (shift / duty / OT / swap / half-day leave) even when locked or viewing history
       const sh = getShiftPreset(x.emp);
       let baseText = sh ? sh.label : (getEmpCategory(x.emp) || '未排班');
       let baseCls = '';
@@ -5598,7 +5610,7 @@
       let subCls = baseCls;
       if (x.isSeen) {
         const endHint = x.gate.code === 'ENDED' ? ' · 已下班' : '';
-        subText = `已到 ${x.seenTime}${endHint}`;
+        subText = `✓ 已到 ${x.seenTime}${endHint}`;
         subCls = 's-seen';
       } else if (x.bucket === 'leave') {
         subText = x.gate.canCheck ? `${PERIOD_LABEL[x.lvPeriod]} · 点此销假` : PERIOD_LABEL[x.lvPeriod];
@@ -5619,18 +5631,6 @@
         subText = `${baseText} · ${x.gate.label}`;
       }
 
-      const lockSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
-      let indHtml = '';
-      if (x.isSeen) {
-        indHtml = `<span class="walk-ind" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>`;
-      } else if (inLeavePick) {
-        indHtml = `<span class="walk-ind ind-leave" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 12h12"/></svg></span>`;
-      } else if (x.gate.canCheck && x.bucket === 'expected') {
-        indHtml = `<span class="walk-ind" aria-hidden="true"></span>`;
-      } else {
-        indHtml = `<span class="walk-ind ind-lock" aria-hidden="true">${lockSvg}</span>`;
-      }
-
       return `
         <div class="${clsList.join(' ')}" data-walk-emp="${x.emp.id}">
           <div class="walk-av-wrap" data-open-drawer="${x.emp.id}" title="点头像查看个人档案">
@@ -5640,7 +5640,6 @@
             <div class="walk-name">${esc(x.emp.name)}</div>
             <div class="walk-sub ${subCls}">${esc(subText)}</div>
           </div>
-          ${indHtml}
         </div>`;
     }
 
@@ -5834,6 +5833,7 @@
         container.className = 'walk-grid';
         container.innerHTML = list.map((x) => renderWalkCardHtml(x)).join('');
       }
+      lastLitWalkEmpId = '';
     }
 
     function toggleWalkCheck(empId) {
@@ -5880,6 +5880,7 @@
 
       const now = new Date();
       map[empId] = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      lastLitWalkEmpId = empId;
       saveDB(true);
       renderWalk();
       if (scrollBox) scrollBox.scrollTop = savedScroll;
