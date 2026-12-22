@@ -392,9 +392,11 @@
       touch-action: none;
     }
 
-    /* Only give topbar gentle right clearance for top-right status badge; content & bottom bar stay 100% edge-to-edge */
-    html.is-standalone .topbar {
-      padding-right: 74px;
+    /* Global right clearance for iPhone Duo top-right floating status badge (Inner Landscape, Inner Portrait & Outer) */
+    html.is-standalone .topbar,
+    html.is-standalone .sr-head,
+    html.is-standalone .walk-hero {
+      padding-right: 84px;
     }
 
     .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
@@ -2738,8 +2740,9 @@
       .main { width: 100%; }
       .mobile-nav { display: block; }
       .topbar { padding: 8px 10px; gap: 6px; }
-      html.is-standalone .topbar { padding-right: 70px; }
-      html.is-standalone .sr-head, html.is-standalone .walk-hero { padding-right: 76px; }
+      html.is-standalone .topbar,
+      html.is-standalone .sr-head,
+      html.is-standalone .walk-hero { padding-right: 76px; }
       .sr-head { padding: 7px 10px; }
       .sr-count { font-size: 16.5px; }
       .sr-hero {
@@ -2869,7 +2872,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.28</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.29</button>
         </div>
       </aside>
 
@@ -2880,7 +2883,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.28</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.29</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3132,7 +3135,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.28 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.29 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3448,36 +3451,60 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.28';
+    const APP_VERSION = 'v3.29';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
     const THEME_KEY = 'canteen_theme_v3';
     const MONTHLY_QUOTA = 2; // 全员月休两天整
+    const DAY_SPLIT_MIN = 870; // 14:30 早中 / 晚班统一分界
 
     const PERIOD_LABEL = { NONE: '在岗', AM: '上午休', PM: '下午休', FULL: '全天休' };
     const PERIOD_SHORT = { NONE: '在岗', AM: '上午', PM: '下午', FULL: '全天' };
     const PERIOD_DAYS = { NONE: 0, AM: 0.5, PM: 0.5, FULL: 1 };
 
     const OT_LABEL = {
+      OT_AM: '早中加班',
+      OT_PM: '晚班加班',
+      OT_FULL: '全天加班',
+      OT_AM_COMP: '早中加班(转调休)',
+      OT_PM_COMP: '晚班加班(转调休)',
+      OT_FULL_COMP: '全天加班(转调休)',
       OT_HALF: '加班半天',
-      OT_FULL: '加班全天',
-      OT_HALF_COMP: '加班半天(转调休)',
-      OT_FULL_COMP: '加班全天(转调休)'
+      OT_HALF_COMP: '加班半天(转调休)'
     };
     const OT_SHORT = {
+      OT_AM: '早加',
+      OT_PM: '晚加',
+      OT_FULL: '全加',
+      OT_AM_COMP: '早加',
+      OT_PM_COMP: '晚加',
+      OT_FULL_COMP: '全加',
       OT_HALF: '加半',
-      OT_FULL: '加全',
-      OT_HALF_COMP: '加半',
-      OT_FULL_COMP: '加全'
+      OT_HALF_COMP: '加半'
     };
-    const OT_DAYS = { OT_HALF: 0.5, OT_FULL: 1, OT_HALF_COMP: 0.5, OT_FULL_COMP: 1 };
+    const OT_DAYS = {
+      OT_AM: 0.5, OT_PM: 0.5, OT_FULL: 1,
+      OT_AM_COMP: 0.5, OT_PM_COMP: 0.5, OT_FULL_COMP: 1,
+      OT_HALF: 0.5, OT_HALF_COMP: 0.5
+    };
     const SWAP_LABEL = {
       SWAP_EXCHANGE: '互换班',
       SWAP_SHIFT: '调时段',
       SWAP_COVER: '替班顶岗'
     };
-    function isCompOvertime(p) { return p === 'OT_HALF_COMP' || p === 'OT_FULL_COMP'; }
+    function isCompOvertime(p) {
+      return p === 'OT_AM_COMP' || p === 'OT_PM_COMP' || p === 'OT_FULL_COMP' || p === 'OT_HALF_COMP';
+    }
+    function hasOvertimeInRound(otEntries, round) {
+      if (!Array.isArray(otEntries) || !otEntries.length) return false;
+      return otEntries.some((e) => {
+        const p = e.period || '';
+        if (p === 'OT_FULL' || p === 'OT_FULL_COMP' || p === 'OT_HALF' || p === 'OT_HALF_COMP') return true;
+        if (round === 'AM') return p === 'OT_AM' || p === 'OT_AM_COMP';
+        return p === 'OT_PM' || p === 'OT_PM_COMP';
+      });
+    }
 
     const $ = (sel) => document.querySelector(sel);
     const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -3862,7 +3889,9 @@
         }
       }
       if (rot.anchorDate && order.length) {
-        const baseIdx = Math.max(0, Math.min(order.length - 1, Number(rot.anchorIdx) || 0));
+        let baseIdx = (rot.anchorEmpId && order.includes(rot.anchorEmpId))
+          ? order.indexOf(rot.anchorEmpId)
+          : Math.max(0, Math.min(order.length - 1, Number(rot.anchorIdx) || 0));
         const delta = diffDaysUTC(rot.anchorDate, dateStr);
         const idx = ((baseIdx + delta) % order.length + order.length) % order.length;
         const emp = getStaffById(order[idx]);
@@ -3871,6 +3900,22 @@
         }
       }
       return { emp: null, source: 'unset', start, end, startMin, endMin, timeText, order };
+    }
+
+    function reanchorDutyRotationOnToday(prevTodayEmpId) {
+      const rot = db.dutyRotation;
+      if (!rot || !rot.anchorDate) return;
+      const order = getDutyRotationPool();
+      rot.order = order;
+      if (prevTodayEmpId && order.includes(prevTodayEmpId)) {
+        rot.anchorDate = todayStr();
+        rot.anchorIdx = order.indexOf(prevTodayEmpId);
+        rot.anchorEmpId = prevTodayEmpId;
+      } else if (order.length) {
+        rot.anchorDate = todayStr();
+        rot.anchorIdx = Math.min(Number(rot.anchorIdx) || 0, order.length - 1);
+        rot.anchorEmpId = order[rot.anchorIdx];
+      }
     }
 
     function isEmpEveningDuty(empId, dateStr) {
@@ -3920,8 +3965,8 @@
       if (effectivePeriod === 'FULL') return false;
       const now = new Date();
       const nowMin = now.getHours() * 60 + now.getMinutes();
-      if (effectivePeriod === 'AM' && nowMin < 840) return false;
-      if (effectivePeriod === 'PM' && nowMin >= 840) return false;
+      if (effectivePeriod === 'AM' && nowMin < DAY_SPLIT_MIN) return false;
+      if (effectivePeriod === 'PM' && nowMin >= DAY_SPLIT_MIN) return false;
       return true;
     }
 
@@ -3932,6 +3977,7 @@
         order: [...DEFAULT_DUTY_ORDER],
         anchorDate: '',
         anchorIdx: 0,
+        anchorEmpId: '',
         overrides: {}
       };
     }
@@ -4002,7 +4048,8 @@
     let ghCfg = loadGhCfg();
     let currentView = 'patrol';
     let lastMainView = 'report';
-    let patrolDate = todayStr();
+    let lastKnownToday = todayStr();
+    let patrolDate = lastKnownToday;
     let activeMonth = patrolDate.slice(0, 7);
     let patrolUnlocked = false;
     const GROUP_MODE_KEY = 'canteen_group_mode_v3';
@@ -4011,7 +4058,7 @@
     let patrolGrouped = localStorage.getItem(GROUP_MODE_KEY) !== '0'; // default grouped by department!
     let reportCategory = '';
     let staffManageMode = 'profile';
-    let walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= 870 ? 'PM' : 'AM';
+    let walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
     let walkFilter = 'expected'; // 'expected' | 'unseen' | 'seen' | 'leave' | 'off'
     let walkCategory = '';
     let walkLeaveMode = false;
@@ -4406,8 +4453,8 @@
       }
       if (hasOtToday) {
         const otEntry = cachedActiveExtras.otByEmp[empId][0];
-        const txt = (OT_DAYS[otEntry.period] || 0) >= 1 ? '加班全天' : '加班半天';
-        return `<span class="emp-status-txt st-OT">${txt}${hasSwapToday ? '·调' : ''}</span>`;
+        const baseLbl = (OT_LABEL[otEntry.period] || '加班').replace('(转调休)', '');
+        return `<span class="emp-status-txt st-OT">${baseLbl}${hasSwapToday ? '·调' : ''}</span>`;
       }
       if (hasSwapToday) {
         return `<span class="emp-status-txt st-SWAP">调班</span>`;
@@ -5070,13 +5117,13 @@
         btn.className = 'ic-btn' + (p === effective ? ' sel-' + p : '');
       });
 
-      // Live-update section off-duty count if inside a grouped category section
+      // Live-update section off-duty count without erasing sibling 晚值 label
       const sec = card.closest('.cat-section');
       if (sec) {
-        const offSlot = sec.querySelector('.cat-sec-off');
-        if (offSlot) {
+        const offCntEl = sec.querySelector('.cat-sec-off-cnt');
+        if (offCntEl) {
           const offCount = sec.querySelectorAll('.emp-card.has-am, .emp-card.has-pm, .emp-card.has-full').length;
-          offSlot.textContent = offCount > 0 ? `今日休 ${offCount}人` : '';
+          offCntEl.textContent = offCount > 0 ? `今日休 ${offCount}人` : '';
         }
       }
 
@@ -5193,7 +5240,7 @@
                   <span class="cat-sec-name">${esc(g.name)}</span>
                   <span class="cat-sec-cnt">${g.items.length}人</span>
                 </div>
-                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo && snap.dutyInfo.emp ? `<span class="cat-sec-duty">晚值：${esc(snap.dutyInfo.emp.name)}</span>` : ''}${offCnt > 0 ? `<span>今日休 ${offCnt}人</span>` : ''}</span>
+                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo && snap.dutyInfo.emp ? `<span class="cat-sec-duty">晚值：${esc(snap.dutyInfo.emp.name)}</span>` : ''}<span class="cat-sec-off-cnt">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span></span>
               </div>
               <div class="staff-grid">
                 ${g.items.map((d) => renderEmpCardHtml(d, false)).join('')}
@@ -5256,6 +5303,7 @@
             period: nextPeriod, delta: PERIOD_DAYS[nextPeriod],
             note: note || '现场巡查登记'
           });
+          clearEmpWalkConflict(empId, patrolDate, nextPeriod);
         }
       }
 
@@ -5310,43 +5358,55 @@
     }
 
     // Exact [startMin, endMin] window for an employee in a given round ('AM' | 'PM'), or null if off this round
-    function getRoundWindowForEmp(emp, dateStr, round, hasOt, dutyInfo) {
+    function getRoundWindowForEmp(emp, dateStr, round, hasOtInRound, dutyInfo) {
       const sh = getShiftPreset(emp);
-      if (!sh || !sh.ranges.length) {
-        return round === 'AM' ? [300, 870] : [960, 1170];
-      }
-      if (round === 'AM') {
-        const amRange = sh.ranges.find(([s]) => s < 870);
-        if (amRange) return [amRange[0], amRange[1]];
-        return hasOt ? [390, 840] : null;
-      }
-      // PM round
-      if (dutyInfo && dutyInfo.emp && dutyInfo.emp.id === emp.id && dutyInfo.endMin > dutyInfo.startMin) {
+      if (round === 'PM' && dutyInfo && dutyInfo.emp && dutyInfo.emp.id === emp.id && dutyInfo.endMin > dutyInfo.startMin) {
         return [dutyInfo.startMin, dutyInfo.endMin];
       }
-      const pmRange = sh.ranges.find(([, e]) => e > 900);
+      if (!sh || !sh.ranges.length) {
+        if (!hasOtInRound) return null;
+        return round === 'AM' ? [390, 840] : [960, 1170];
+      }
+      if (round === 'AM') {
+        const amRange = sh.ranges.find(([s]) => s < DAY_SPLIT_MIN);
+        if (amRange) return [amRange[0], amRange[1]];
+        return hasOtInRound ? [390, 840] : null;
+      }
+      const pmRange = sh.ranges.find(([, e]) => e > DAY_SPLIT_MIN);
       if (pmRange) return [pmRange[0], pmRange[1]];
-      return hasOt ? [960, 1170] : null;
+      return hasOtInRound ? [960, 1170] : null;
     }
 
-    // Strict Shift-Time Gate: blocks live walk check-in before shift starts, after shift ends, or on non-today dates
-    function getWalkGateStatus(emp, dateStr, round, hasOt, dutyInfo) {
-      const win = getRoundWindowForEmp(emp, dateStr, round, hasOt, dutyInfo);
+    // Strict Shift-Time Gate with accurate contextual labels (no false "14:00已下班" at 8 AM or on past/future dates!)
+    function getWalkGateStatus(emp, dateStr, round, hasOtInRound, dutyInfo) {
+      const win = getRoundWindowForEmp(emp, dateStr, round, hasOtInRound, dutyInfo);
+      const tStr = todayStr();
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
       if (!win) {
         const sh = getShiftPreset(emp);
-        const endLbl = sh && sh.id === 'S_0500' ? '14:30 已下班' : '14:00 已下班';
-        return { code: 'NO_SHIFT', canCheck: false, label: endLbl, toast: `「${emp.name}」本时段无排班（${endLbl}），不可点到`, startMin: 0, endMin: 0 };
+        if (!sh || !sh.ranges.length) {
+          return { code: 'NO_SHIFT', canCheck: false, label: '未排班', toast: `「${emp.name}」尚未设置班次，请先在档案或班次页排班`, startMin: 0, endMin: 0 };
+        }
+        const amRange = sh.ranges.find(([s]) => s < DAY_SPLIT_MIN);
+        if (round === 'PM' && amRange) {
+          const endTxt = fmtMinHHMM(amRange[1]);
+          if (dateStr === tStr && nowMin >= amRange[1]) {
+            return { code: 'NO_SHIFT', canCheck: false, label: `${endTxt} 已下班`, toast: `「${emp.name}」${endTxt} 已下班，晚班无排班`, startMin: 0, endMin: 0 };
+          }
+          return { code: 'NO_SHIFT', canCheck: false, label: `仅${sh.label} (${sh.time})`, toast: `「${emp.name}」仅上${sh.label}，晚班无排班`, startMin: 0, endMin: 0 };
+        }
+        return { code: 'NO_SHIFT', canCheck: false, label: '本时段无排班', toast: `「${emp.name}」本时段无排班，不可点到`, startMin: 0, endMin: 0 };
       }
+
       const [startMin, endMin] = win;
-      const tStr = todayStr();
       if (dateStr > tStr) {
         return { code: 'FUTURE', canCheck: false, label: '未到日期', toast: '未到该巡查日期，不可提前点到', startMin, endMin };
       }
       if (dateStr < tStr) {
-        return { code: 'PAST', canCheck: false, label: '历史已归档', toast: '历史巡查已结束，不可点到', startMin, endMin };
+        return { code: 'PAST', canCheck: false, label: '历史只读', toast: '历史巡查已结束，仅支持查看或补记休假', startMin, endMin };
       }
-      const now = new Date();
-      const nowMin = now.getHours() * 60 + now.getMinutes();
       if (nowMin < startMin) {
         const sTxt = fmtMinHHMM(startMin);
         return { code: 'BEFORE', canCheck: false, label: `${sTxt} 上班`, toast: `「${emp.name}」${sTxt} 才上班，未到时间不可点到`, startMin, endMin };
@@ -5371,10 +5431,11 @@
         const onLeaveThisRound = (lvPeriod === 'FULL')
           || (walkRound === 'AM' && lvPeriod === 'AM')
           || (walkRound === 'PM' && lvPeriod === 'PM');
-        const hasOt = Boolean(dayExtras.otByEmp[emp.id]?.length);
+        const otEntries = dayExtras.otByEmp[emp.id] || [];
+        const hasOtInRound = hasOvertimeInRound(otEntries, walkRound);
         const hasSwap = Boolean(dayExtras.swapByEmp[emp.id]?.length);
         const isDuty = Boolean(dutyInfo.emp && dutyInfo.emp.id === emp.id);
-        const gate = getWalkGateStatus(emp, patrolDate, walkRound, hasOt, dutyInfo);
+        const gate = getWalkGateStatus(emp, patrolDate, walkRound, hasOtInRound, dutyInfo);
         const seenTime = seenMap[emp.id] || '';
         const isSeen = Boolean(seenTime);
 
@@ -5382,18 +5443,17 @@
         if (onLeaveThisRound) bucket = 'leave';
         else if (gate.code === 'NO_SHIFT') bucket = 'off';
 
-        return { emp, lvEntry, lvPeriod, hasOt, hasSwap, isDuty, gate, seenTime, isSeen, bucket };
+        return { emp, lvEntry, lvPeriod, otEntries, hasOtInRound, hasSwap, isDuty, gate, seenTime, isSeen, bucket };
       });
 
       const expectedItems = items.filter((x) => x.bucket === 'expected');
       const openExpected = expectedItems.filter((x) => x.gate.canCheck);
       const seenExpected = expectedItems.filter((x) => x.isSeen);
       const unseenExpected = expectedItems.filter((x) => !x.isSeen);
-      const allSeen = items.filter((x) => x.isSeen);
       const leaveItems = items.filter((x) => x.bucket === 'leave');
       const offItems = items.filter((x) => x.bucket === 'off');
 
-      return { items, expectedItems, openExpected, seenExpected, unseenExpected, allSeen, leaveItems, offItems, dutyInfo };
+      return { items, expectedItems, openExpected, seenExpected, unseenExpected, leaveItems, offItems, dutyInfo };
     }
 
     function renderWalkCardHtml(x) {
@@ -5408,8 +5468,28 @@
       else if (x.bucket === 'off') clsList.push('is-off');
       else if (isTimeLocked) clsList.push('is-locked');
 
+      // Preserve rich context (shift / duty / OT / swap / half-day leave) even when locked or viewing history!
+      const sh = getShiftPreset(x.emp);
+      let baseText = sh ? sh.label : (getEmpCategory(x.emp) || '未排班');
+      let baseCls = '';
+      if (x.isDuty && walkRound === 'PM') {
+        baseText = '晚值班';
+        baseCls = 's-duty';
+      } else if (x.hasOtInRound) {
+        const otLabel = (OT_LABEL[x.otEntries[0]?.period] || '加班').replace('(转调休)', '');
+        baseText = otLabel;
+        baseCls = 's-ot';
+      } else if (x.hasSwap) {
+        baseText = '调班';
+        baseCls = 's-swap';
+      } else if (x.lvPeriod === 'AM' && walkRound === 'PM') {
+        baseText = '上午休·晚在岗';
+      } else if (x.lvPeriod === 'PM' && walkRound === 'AM') {
+        baseText = '下午休·早在岗';
+      }
+
       let subText = '';
-      let subCls = '';
+      let subCls = baseCls;
       if (x.isSeen) {
         const endHint = x.gate.code === 'ENDED' ? ' · 已下班' : '';
         subText = `已到 ${x.seenTime}${endHint}`;
@@ -5419,27 +5499,18 @@
         subCls = `s-lv-${x.lvPeriod}`;
       } else if (x.bucket === 'off') {
         subText = x.gate.label;
+        subCls = '';
       } else if (inLeavePick) {
-        subText = '点此登记休假';
+        subText = `点此记休 · ${baseText}`;
         subCls = 's-lv-FULL';
-      } else if (!x.gate.canCheck) {
-        subText = x.gate.label;
-      } else if (x.isDuty && walkRound === 'PM') {
-        subText = '今晚值班';
-        subCls = 's-duty';
-      } else if (x.hasOt) {
-        subText = '今日加班';
-        subCls = 's-ot';
-      } else if (x.hasSwap) {
-        subText = '今日调班';
-        subCls = 's-swap';
-      } else if (x.lvPeriod === 'AM' && walkRound === 'PM') {
-        subText = '上午休 · 晚在岗';
-      } else if (x.lvPeriod === 'PM' && walkRound === 'AM') {
-        subText = '下午休 · 早在岗';
+      } else if (x.gate.code === 'BEFORE') {
+        subText = `${baseText} · ${fmtMinHHMM(x.gate.startMin)}上班`;
+      } else if (x.gate.code === 'ENDED') {
+        subText = `${baseText} · ${fmtMinHHMM(x.gate.endMin)}下班`;
+      } else if (x.gate.code === 'PAST' || x.gate.code === 'FUTURE') {
+        subText = `${baseText} · ${fmtMinHHMM(x.gate.startMin)}-${fmtMinHHMM(x.gate.endMin)}`;
       } else {
-        const sh = getShiftPreset(x.emp);
-        subText = sh ? `${sh.label} · ${x.gate.label}` : x.gate.label;
+        subText = `${baseText} · ${x.gate.label}`;
       }
 
       const lockSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
@@ -5479,55 +5550,80 @@
       const remCnt = snap.unseenExpected.length;
       const pct = expTotal > 0 ? Math.min(100, Math.round((seenCnt / expTotal) * 100)) : 0;
       const isAllDone = expTotal > 0 && remCnt === 0;
+      const tStr = todayStr();
+      const isPast = patrolDate < tStr;
+      const isFuture = patrolDate > tStr;
+      const isToday = patrolDate === tStr;
 
-      if (walkLeaveMode && remCnt === 0) walkLeaveMode = false;
+      if (walkLeaveMode && (remCnt === 0 || isFuture)) walkLeaveMode = false;
 
       const cardEl = $('#walkSummaryCard');
       cardEl.classList.toggle('leave-mode', walkLeaveMode);
 
+      // Button permissions strictly aligned with date & shift state
       const lvBtn = $('#walkLeaveModeBtn');
       lvBtn.classList.toggle('active', walkLeaveMode);
-      lvBtn.textContent = walkLeaveMode ? '完成记休' : '未见记休';
-      lvBtn.style.display = (remCnt > 0 || walkLeaveMode) ? '' : 'none';
+      lvBtn.textContent = walkLeaveMode ? (isPast ? '完成补记' : '完成记休') : (isPast ? '补记休假' : '未见记休');
+      lvBtn.style.display = (!isFuture && (remCnt > 0 || walkLeaveMode)) ? '' : 'none';
 
-      // Show Reset button only when there are active check-ins AND currently inside working hours
-      $('#walkResetBtn').style.display = (snap.allSeen.length > 0 && openCnt > 0) ? '' : 'none';
+      // History & Future dates disable Stamp & Reset so zero fake 0/19 patrol stamps can pollute the audit ledger!
+      $('#walkStampBtn').style.display = isToday ? '' : 'none';
+      $('#walkResetBtn').style.display = (isToday && seenCnt > 0 && openCnt > 0) ? '' : 'none';
 
       const r = 18;
       const circ = 2 * Math.PI * r;
       const dashOff = circ * (1 - pct / 100);
-      const tStr = todayStr();
+      const dutyPart = (walkRound === 'PM' && snap.dutyInfo && snap.dutyInfo.emp)
+        ? `<span class="walk-hero-duty">· 晚值班 ${esc(snap.dutyInfo.emp.name)}</span>`
+        : '';
 
       let statusNote = '';
       if (walkLeaveMode) {
         statusNote = `<span style="color:var(--full);font-weight:600;">· 点下方卡片登记休假</span>`;
-      } else if (patrolDate > tStr) {
-        statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>`;
-      } else if (patrolDate < tStr) {
-        statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看</span>`;
+      } else if (isFuture) {
+        statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>${dutyPart}`;
+      } else if (isPast) {
+        statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看或补记假</span>${dutyPart}`;
       } else if (expTotal > 0 && openCnt === 0) {
         const allEnded = snap.expectedItems.every((x) => x.gate.code === 'ENDED');
         const beforeItems = snap.expectedItems.filter((x) => x.gate.code === 'BEFORE');
         if (allEnded) {
-          statusNote = `<span class="walk-hero-closed">· 全员已下班，停止点到</span>`;
+          statusNote = `<span class="walk-hero-closed">· 全员已下班，停止点到</span>${dutyPart}`;
         } else if (beforeItems.length === expTotal) {
           const minStart = Math.min(...beforeItems.map((x) => x.gate.startMin));
-          statusNote = `<span class="walk-hero-closed">· 未到班，${fmtMinHHMM(minStart)} 开启点到</span>`;
+          statusNote = `<span class="walk-hero-closed">· 未到班，${fmtMinHHMM(minStart)} 开启点到</span>${dutyPart}`;
         } else {
-          statusNote = `<span class="walk-hero-closed">· 当前非在班时段，暂不可点到</span>`;
+          statusNote = `<span class="walk-hero-closed">· 当前非在班时段，暂不可点到</span>${dutyPart}`;
         }
       } else {
-        const dutyPart = (walkRound === 'PM' && snap.dutyInfo && snap.dutyInfo.emp)
-          ? `<span class="walk-hero-duty">· 晚值班 ${esc(snap.dutyInfo.emp.name)}</span>`
-          : '';
         statusNote = `<span>· 当前在班 ${openCnt} 人</span>${dutyPart}`;
       }
 
-      const headlineTail = isAllDone
-        ? `<span class="walk-hero-rem done">· 全员到齐</span>`
-        : (openCnt === 0 && patrolDate === tStr && expTotal > 0)
-          ? `<span class="walk-hero-closed">· 已截止</span>`
+      // Honest headline: never label an unpatrolled day or pre-shift day as "未见 19人"!
+      let headlineTail = '';
+      if (isAllDone) {
+        headlineTail = `<span class="walk-hero-rem done">· 全员到齐</span>`;
+      } else if (isFuture) {
+        headlineTail = `<span class="walk-hero-closed">· 未到日期</span>`;
+      } else if (isPast) {
+        headlineTail = seenCnt === 0
+          ? `<span class="walk-hero-closed">· 当日未巡查</span>`
           : `<span class="walk-hero-rem">· 未见 ${remCnt}人</span>`;
+      } else if (openCnt === 0 && expTotal > 0) {
+        const allEnded = snap.expectedItems.every((x) => x.gate.code === 'ENDED');
+        const allBefore = snap.expectedItems.every((x) => x.gate.code === 'BEFORE');
+        if (seenCnt === 0) {
+          headlineTail = allEnded
+            ? `<span class="walk-hero-closed">· 本轮未巡查</span>`
+            : allBefore
+              ? `<span class="walk-hero-closed">· 未到班</span>`
+              : `<span class="walk-hero-closed">· 暂未开巡</span>`;
+        } else {
+          headlineTail = `<span class="walk-hero-closed">· 已截止 · 未见 ${remCnt}人</span>`;
+        }
+      } else {
+        headlineTail = `<span class="walk-hero-rem">· 未见 ${remCnt}人</span>`;
+      }
 
       $('#walkHeroLeft').innerHTML = `
         <div class="walk-ring-box">
@@ -5549,9 +5645,10 @@
           </div>
         </div>`;
 
+      // Consistent counts: 已见 === seenExpected.length (matches progress ring 100%!)
       $('#cntWalkExpected').textContent = expTotal;
       $('#cntWalkUnseen').textContent = remCnt;
-      $('#cntWalkSeen').textContent = snap.allSeen.length;
+      $('#cntWalkSeen').textContent = seenCnt;
       $('#cntWalkLeave').textContent = snap.leaveItems.length;
       $('#cntWalkOff').textContent = snap.offItems.length;
       $('#walkOffFilterBtn').style.display = snap.offItems.length ? '' : 'none';
@@ -5561,7 +5658,7 @@
       const cats = getCategories();
       const poolForCats = walkFilter === 'expected' ? snap.expectedItems
         : walkFilter === 'unseen' ? snap.unseenExpected
-        : walkFilter === 'seen' ? snap.allSeen
+        : walkFilter === 'seen' ? snap.seenExpected
         : walkFilter === 'leave' ? snap.leaveItems
         : snap.offItems;
 
@@ -5609,7 +5706,6 @@
         container.innerHTML = groups.map((g) => {
           const gSeen = g.items.filter((x) => x.isSeen).length;
           const gTotal = g.items.length;
-          // Only show "本组全到" if at least 1 unchecked person in this room is CURRENTLY IN WORKING HOURS!
           const hasOpenUnseen = !walkLeaveMode
             && (walkFilter === 'expected' || walkFilter === 'unseen')
             && g.items.some((x) => x.bucket === 'expected' && !x.isSeen && x.gate.canCheck);
@@ -5644,10 +5740,9 @@
 
       const dayExtras = getActiveExtrasForDate(patrolDate);
       const dutyInfo = getDutyInfoForDate(patrolDate);
-      const hasOt = Boolean(dayExtras.otByEmp[empId]?.length);
-      const gate = getWalkGateStatus(emp, patrolDate, walkRound, hasOt, dutyInfo);
+      const hasOtInRound = hasOvertimeInRound(dayExtras.otByEmp[empId], walkRound);
+      const gate = getWalkGateStatus(emp, patrolDate, walkRound, hasOtInRound, dutyInfo);
 
-      // Strict working-hours gate: block check-in / uncheck outside shift hours!
       if (!gate.canCheck) {
         toast(gate.toast);
         return;
@@ -5665,7 +5760,6 @@
         return;
       }
 
-      // If this employee is currently marked on leave for this round (and currently inside shift hours), offer 1-tap auto-reversal!
       const lvEntry = getActiveLeavesForDate(patrolDate)[empId];
       const conflictsRound = lvEntry && (
         lvEntry.period === 'FULL'
@@ -5986,8 +6080,12 @@
           typeTag = `<span class="tag tag-danger">红字冲销</span>`;
           detail = `<span style="color:var(--danger);font-weight:500;">冲销 #${String(e.refSeq).padStart(4,'0')}${dVal !== 0 ? ` (${fmtSignedCnDays(dVal)})` : ''}</span>`;
         } else if (e.type === 'PATROL') {
-          typeTag = `<span class="tag tag-ok">在岗签章</span>`;
-          detail = `<span style="color:var(--ok);font-weight:500;">全员在岗确认</span>`;
+          const hasUnseen = (e.note || '').includes('未见');
+          const isWalkStamp = (e.note || '').includes('查岗');
+          typeTag = hasUnseen ? `<span class="tag tag-warn">巡查查岗</span>` : `<span class="tag tag-ok">${isWalkStamp ? '巡查签章' : '在岗签章'}</span>`;
+          detail = hasUnseen
+            ? `<span style="color:var(--warn);font-weight:500;">存在未见人员</span>`
+            : `<span style="color:var(--ok);font-weight:500;">${isWalkStamp ? '巡查全员到齐' : '全员在岗确认'}</span>`;
         } else if (e.type === 'CARRYOVER') {
           typeTag = `<span class="tag tag-warn">遗留假调整</span>`;
           detail = `<span>${fmtSignedCnDays(dVal)}</span>`;
@@ -6214,8 +6312,9 @@
       const staff = getActiveStaff();
 
       $('#reconcileTbody').innerHTML = staff.map((emp) => {
-        const info = stats.byEmp[emp.id] || { days: 0, items: [] };
+        const info = stats.byEmp[emp.id] || { days: 0, items: [], compDays: 0 };
         const actual = info.days;
+        const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
         const repRaw = reports[emp.id];
         const hasRep = repRaw !== undefined && repRaw !== '';
         const rep = hasRep ? roundHalf(repRaw) : null;
@@ -6235,9 +6334,9 @@
         return `
           <tr style="${rowBg}">
             <td style="font-weight:600;cursor:pointer;" data-open-drawer="${emp.id}">${esc(emp.name)}</td>
-            <td>两天整</td>
+            <td>${info.compDays > 0 ? `两天+调${fmtCnDays(info.compDays)}` : '两天整'}</td>
             <td>${emp.carryOver ? fmtCnDays(emp.carryOver) : '无'}</td>
-            <td style="font-weight:700;color:${actual > MONTHLY_QUOTA ? 'var(--danger)' : 'var(--text)'};">${fmtCnDays(actual, '满勤')}</td>
+            <td style="font-weight:700;color:${actual > effQuota ? 'var(--danger)' : 'var(--text)'};">${fmtCnDays(actual, '满勤')}</td>
             <td>
               <div class="day-stepper">
                 <button type="button" class="step-btn" data-chef-step="${emp.id}" data-delta="-0.5">−</button>
@@ -6259,7 +6358,7 @@
     let drawerMonth = '';
     let drawerAddMode = ''; // '' | 'LEAVE' | 'OVERTIME' | 'SWAP'
     let drawerAddPeriod = 'FULL';
-    let drawerOtDur = 'HALF'; // 'HALF' | 'FULL'
+    let drawerOtDur = 'AM'; // 'AM' | 'PM' | 'FULL'
     let drawerOtComp = false;
     let drawerSwapKind = 'SWAP_EXCHANGE';
     let drawerEditSeq = null;
@@ -6282,7 +6381,7 @@
         drawerMonth = opts.month || activeMonth;
         drawerAddMode = '';
         drawerAddPeriod = 'FULL';
-        drawerOtDur = 'HALF';
+        drawerOtDur = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
         drawerOtComp = false;
         drawerSwapKind = 'SWAP_EXCHANGE';
         drawerEditSeq = null;
@@ -6433,9 +6532,10 @@
             <span class="dp-lbl">日期</span>
             <input type="date" class="input input-sm mono" id="drawerOtDateInput" value="${defaultAddDate}" style="flex:1;min-width:140px;" />
           </div>
-          <div class="drawer-period-ctrl cols-2" data-period-group="otdur">
-            <button type="button" class="dp-seg ${drawerOtDur === 'HALF' ? 'sel-OT' : ''}" data-dp-val="HALF">加班半天</button>
-            <button type="button" class="dp-seg ${drawerOtDur === 'FULL' ? 'sel-OT' : ''}" data-dp-val="FULL">加班全天</button>
+          <div class="drawer-period-ctrl" data-period-group="otdur">
+            <button type="button" class="dp-seg ${drawerOtDur === 'AM' ? 'sel-OT' : ''}" data-dp-val="AM">早中加班</button>
+            <button type="button" class="dp-seg ${drawerOtDur === 'PM' ? 'sel-OT' : ''}" data-dp-val="PM">晚班加班</button>
+            <button type="button" class="dp-seg ${drawerOtDur === 'FULL' ? 'sel-OT' : ''}" data-dp-val="FULL">全天加班</button>
           </div>
           <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);cursor:pointer;">
             <input type="checkbox" id="drawerOtCompCheck" ${drawerOtComp ? 'checked' : ''} style="width:16px;height:16px;" />
@@ -6643,14 +6743,14 @@
     }
 
     function recordOvertimeEntry(emp, targetDate, durKey, compLeave, note) {
-      const period = durKey === 'FULL'
-        ? (compLeave ? 'OT_FULL_COMP' : 'OT_FULL')
-        : (compLeave ? 'OT_HALF_COMP' : 'OT_HALF');
+      const base = durKey === 'FULL' ? 'OT_FULL' : durKey === 'PM' ? 'OT_PM' : 'OT_AM';
+      const period = compLeave ? `${base}_COMP` : base;
       const delta = durKey === 'FULL' ? 1 : 0.5;
       appendLedgerEntry({
         type: 'OVERTIME', date: targetDate, empId: emp.id, empName: emp.name,
         period, delta, note: note || (compLeave ? '加班转调休' : '现场加班登记')
       });
+      return period;
     }
 
     function recordSwapEntry(emp, targetDate, kind, partnerId, syncPartner, note) {
@@ -6716,7 +6816,7 @@
       saveDB(true);
       renderAll();
       openEmpDrawer(emp.id, { preserveState: true });
-      toast(`已登记「${emp.name}」${drawerOtDur === 'FULL' ? '加班全天' : '加班半天'}${comp ? '(转调休)' : ''} ✓`);
+      toast(`已登记「${emp.name}」${OT_LABEL[comp ? 'OT_' + drawerOtDur + '_COMP' : 'OT_' + drawerOtDur] || '加班'} ✓`);
     }
 
     function drawerSaveSwap(emp) {
@@ -6773,6 +6873,7 @@
         period: drawerEditPeriod, delta: PERIOD_DAYS[drawerEditPeriod],
         note: newNote || changeDesc
       });
+      clearEmpWalkConflict(emp.id, newDate, drawerEditPeriod);
 
       if ((orig.date === patrolDate || newDate === patrolDate) && stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
       drawerMonth = newDate.slice(0, 7);
@@ -6804,7 +6905,7 @@
 
     // ---------- Quick Overtime / Shift-Swap Modal (From Patrol Unlocked Toolbar) ----------
     let quickModalMode = ''; // 'OVERTIME' | 'SWAP'
-    let quickOtDur = 'HALF';
+    let quickOtDur = 'AM';
     let quickSwapKind = 'SWAP_EXCHANGE';
     let quickDutyScope = 'ANCHOR';
     let quickWalkLeaveEmpId = '';
@@ -6812,7 +6913,7 @@
 
     function openQuickActionModal(mode, targetEmpId = '') {
       quickModalMode = mode;
-      quickOtDur = 'HALF';
+      quickOtDur = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
       quickSwapKind = 'SWAP_EXCHANGE';
       const ordered = sortStaffByCategory(getActiveStaff());
       const staffOpts = ordered.map((s) => `<option value="${s.id}">${esc(s.name)}${getEmpCategory(s) ? '（' + esc(getEmpCategory(s)) + '）' : ''}</option>`).join('');
@@ -6831,10 +6932,11 @@
             <input type="date" class="input mono" id="qmDateInput" value="${patrolDate}" />
           </div>
           <div class="field">
-            <label>加班时长</label>
-            <div class="drawer-period-ctrl cols-2" data-qm-group="otdur">
-              <button type="button" class="dp-seg sel-OT" data-qm-val="HALF">加班半天</button>
-              <button type="button" class="dp-seg" data-qm-val="FULL">加班全天</button>
+            <label>加班时段</label>
+            <div class="drawer-period-ctrl" data-qm-group="otdur">
+              <button type="button" class="dp-seg ${quickOtDur === 'AM' ? 'sel-OT' : ''}" data-qm-val="AM">早中加班</button>
+              <button type="button" class="dp-seg ${quickOtDur === 'PM' ? 'sel-OT' : ''}" data-qm-val="PM">晚班加班</button>
+              <button type="button" class="dp-seg ${quickOtDur === 'FULL' ? 'sel-OT' : ''}" data-qm-val="FULL">全天加班</button>
             </div>
           </div>
           <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2);cursor:pointer;">
@@ -6998,6 +7100,7 @@
         if (quickDutyScope === 'ANCHOR' && rot.order.includes(emp.id)) {
           rot.anchorDate = patrolDate;
           rot.anchorIdx = rot.order.indexOf(emp.id);
+          rot.anchorEmpId = emp.id;
           if (rot.overrides && rot.overrides[patrolDate]) delete rot.overrides[patrolDate];
           saveDB(true);
           closeQuickActionModal();
@@ -7020,11 +7123,11 @@
 
       if (quickModalMode === 'OVERTIME') {
         const comp = Boolean($('#qmOtCompCheck')?.checked);
-        recordOvertimeEntry(emp, targetDate, quickOtDur, comp, note);
+        const otPeriod = recordOvertimeEntry(emp, targetDate, quickOtDur, comp, note);
         saveDB(true);
         closeQuickActionModal();
         renderAll();
-        toast(`已登记「${emp.name}」${quickOtDur === 'FULL' ? '加班全天' : '加班半天'} ✓`);
+        toast(`已登记「${emp.name}」${OT_LABEL[otPeriod] || '加班'} ✓`);
       } else if (quickModalMode === 'SWAP') {
         let partnerId = ($('#qmPartnerSelect')?.value || '').trim();
         if (partnerId === emp.id) partnerId = '';
@@ -7151,7 +7254,8 @@
           else if (period === 'PM') { ctx.fillStyle = '#2C4E78'; ctx.fillRect(bx + boxW / 2, by, boxW / 2, boxH); ctx.strokeStyle = '#2C4E78'; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, boxW, boxH); }
           else if (period === 'FULL') { drawRoundRect(ctx, bx, by, boxW, boxH, 5); ctx.fillStyle = '#BC4332'; ctx.fill(); }
         }
-        const isOver = info.days > MONTHLY_QUOTA;
+        const effQ = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
+        const isOver = info.days > effQ;
         ctx.textAlign = 'center'; ctx.fillStyle = isOver ? '#B83527' : '#2C313B'; ctx.font = `${isOver ? 700 : 600} 23px ${CANVAS_FONT}`;
         ctx.fillText(fmtCnDays(info.days, '满勤'), pad + nameColW + days * cellColW + totalColW / 2, ry + 36);
       });
@@ -7163,19 +7267,22 @@
       const stats = getMonthLeaveStats(ym), staff = sortStaffByCategory(getActiveStaff()), days = daysInMonth(ym);
       let totalDays = 0, usedPeople = 0, fullAttend = 0, overList = [], fullQuotaList = [];
       for (const s of staff) {
-        const d = (stats.byEmp[s.id]?.days) || 0;
+        const info = stats.byEmp[s.id] || { days: 0, compDays: 0 };
+        const d = info.days;
+        const effQ = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
         totalDays = roundHalf(totalDays + d);
         if (d > 0) usedPeople++; else fullAttend++;
-        if (d > MONTHLY_QUOTA) overList.push({ emp: s, days: d, over: roundHalf(d - MONTHLY_QUOTA) });
-        else if (d === MONTHLY_QUOTA) fullQuotaList.push({ emp: s, days: d });
+        if (d > effQ) overList.push({ emp: s, days: d, over: roundHalf(d - effQ) });
+        else if (d === effQ) fullQuotaList.push({ emp: s, days: d });
       }
       const W = 2200, pad = 76, innerW = W - pad * 2;
       const mCtx = document.createElement('canvas').getContext('2d'); mCtx.font = `400 24px ${CANVAS_FONT}`;
       const rowModels = staff.map((s, idx) => {
-        const info = stats.byEmp[s.id] || { days: 0, items: [] };
+        const info = stats.byEmp[s.id] || { days: 0, items: [], compDays: 0 };
+        const effQ = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
         const detailStr = info.items.length ? info.items.map((it) => `${it.date.slice(5)}(${PERIOD_SHORT[it.period]})`).join('、') : '全月满勤';
         const wrapped = wrapCanvasText(mCtx, detailStr, innerW - 660);
-        return { idx: idx + 1, emp: s, days: info.days, wrapped, rowH: Math.max(58, wrapped.length * 32 + 22) };
+        return { idx: idx + 1, emp: s, days: info.days, effQ, wrapped, rowH: Math.max(58, wrapped.length * 32 + 22) };
       });
       const tableH = 60 + rowModels.reduce((a, r) => a + r.rowH, 0);
       const H = pad + 180 + 30 + 145 + 30 + tableH + 140 + pad;
@@ -7218,10 +7325,10 @@
         const midY = ry + r.rowH / 2 + 8;
         ctx.fillStyle = '#848A96'; ctx.font = `500 22px ${CANVAS_FONT}`; ctx.fillText(String(r.idx), pad + 26, midY);
         ctx.fillStyle = '#17191E'; ctx.font = `600 25px ${CANVAS_FONT}`; ctx.fillText(r.emp.name, pad + 100, midY);
-        const isOver = r.days > MONTHLY_QUOTA;
+        const isOver = r.days > r.effQ;
         ctx.fillStyle = isOver ? '#B83527' : '#17191E'; ctx.font = `700 24px ${CANVAS_FONT}`; ctx.fillText(fmtCnDays(r.days, '满勤'), pad + 310, midY);
-        const stText = r.days === 0 ? '满勤' : r.days < MONTHLY_QUOTA ? `余${fmtCnDays(MONTHLY_QUOTA - r.days)}` : r.days === MONTHLY_QUOTA ? '已满两天' : `超${fmtCnDays(r.days - MONTHLY_QUOTA)}`;
-        ctx.fillStyle = isOver ? '#B83527' : r.days === MONTHLY_QUOTA ? '#9E7834' : '#1D6E52'; ctx.font = `600 22px ${CANVAS_FONT}`; ctx.fillText(stText, pad + 470, midY);
+        const stText = r.days === 0 ? '满勤' : r.days < r.effQ ? `余${fmtCnDays(r.effQ - r.days)}` : r.days === r.effQ ? (r.effQ > MONTHLY_QUOTA ? `满${fmtCnDays(r.effQ)}` : '已满两天') : `超${fmtCnDays(r.days - r.effQ)}`;
+        ctx.fillStyle = isOver ? '#B83527' : r.days === r.effQ ? '#9E7834' : '#1D6E52'; ctx.font = `600 22px ${CANVAS_FONT}`; ctx.fillText(stText, pad + 470, midY);
         ctx.fillStyle = r.days > 0 ? '#2E333D' : '#949AA6'; ctx.font = `400 23px ${CANVAS_FONT}`;
         let ty = ry + (r.rowH - r.wrapped.length * 32) / 2 + 24;
         r.wrapped.forEach((ln) => { ctx.fillText(ln, pad + 640, ty); ty += 32; });
@@ -7243,7 +7350,7 @@
       const mCtx = document.createElement('canvas').getContext('2d'); mCtx.font = `400 24px ${CANVAS_FONT}`;
       let totalActual = 0, totalChef = 0, underCount = 0, matchedCount = 0, overCount = 0;
       const rowModels = staff.map((s, idx) => {
-        const info = stats.byEmp[s.id] || { days: 0, items: [] }, actual = info.days;
+        const info = stats.byEmp[s.id] || { days: 0, items: [], compDays: 0 }, actual = info.days, effQ = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
         totalActual = roundHalf(totalActual + actual);
         const repRaw = reports[s.id], hasRep = repRaw !== undefined && repRaw !== '', rep = hasRep ? roundHalf(repRaw) : null;
         if (hasRep) totalChef = roundHalf(totalChef + rep);
@@ -7299,7 +7406,7 @@
         ctx.textAlign = 'left'; ctx.fillStyle = '#17191E'; ctx.font = `600 25px ${CANVAS_FONT}`; ctx.fillText(r.emp.name, x + 18, midY); x += cols[1].w;
         ctx.textAlign = 'center'; ctx.fillStyle = '#525763'; ctx.font = `400 23px ${CANVAS_FONT}`; ctx.fillText('两天整', x + cols[2].w / 2, midY); x += cols[2].w;
         ctx.fillText(r.emp.carryOver ? fmtCnDays(r.emp.carryOver) : '无', x + cols[3].w / 2, midY); x += cols[3].w;
-        ctx.fillStyle = r.actual > MONTHLY_QUOTA ? '#B83527' : '#17191E'; ctx.font = `700 24px ${CANVAS_FONT}`; ctx.fillText(fmtCnDays(r.actual, '满勤'), x + cols[4].w / 2, midY); x += cols[4].w;
+        ctx.fillStyle = r.actual > r.effQ ? '#B83527' : '#17191E'; ctx.font = `700 24px ${CANVAS_FONT}`; ctx.fillText(fmtCnDays(r.actual, '满勤'), x + cols[4].w / 2, midY); x += cols[4].w;
         ctx.fillStyle = r.hasRep ? '#17191E' : '#9AA0AB'; ctx.font = `${r.hasRep ? 600 : 400} 23px ${CANVAS_FONT}`; ctx.fillText(r.hasRep ? fmtCnDays(r.rep, '满勤') : '—', x + cols[5].w / 2, midY); x += cols[5].w;
         const vColors = { danger: { bg: '#F8D7D2', fg: '#B83527' }, warn: { bg: '#FAECD8', fg: '#B86B1A' }, ok: { bg: '#DDF1E9', fg: '#1D6E52' }, none: { bg: '#F1EFE9', fg: '#787E8B' } }[r.vType];
         const pillW = 180, pillH = 36;
@@ -7735,7 +7842,7 @@
       $('#walkNextDayBtn').addEventListener('click', () => { walkLeaveMode = false; changePatrolDate(addDays(patrolDate, 1)); });
       $('#walkTodayBtn').addEventListener('click', () => {
         walkLeaveMode = false;
-        walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= 870 ? 'PM' : 'AM';
+        walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
         changePatrolDate(todayStr());
       });
       $('#walkDateInput').addEventListener('change', (e) => { if (e.target.value) { walkLeaveMode = false; changePatrolDate(e.target.value); } });
@@ -7781,8 +7888,13 @@
       });
 
       $('#walkStampBtn').addEventListener('click', () => {
+        if (patrolDate !== todayStr()) {
+          toast('仅支持在当天完成巡查签章');
+          return;
+        }
         const snap = getWalkSnapshot();
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
+        if (snap.seenExpected.length === 0 && !confirm(`本轮「${rName}」尚未点到任何人，确定仍按 0 人实见签章留痕？`)) return;
         const unseenNames = snap.unseenExpected.map((x) => x.emp.name);
         const note = unseenNames.length
           ? `${rName}查岗：实见 ${snap.seenExpected.length}/${snap.expectedItems.length}人，未见：${unseenNames.join('、')}`
@@ -8225,6 +8337,7 @@
         if (rot.anchorDate && todayDutyBefore && order.includes(todayDutyBefore.id)) {
           rot.anchorDate = todayStr();
           rot.anchorIdx = order.indexOf(todayDutyBefore.id);
+          rot.anchorEmpId = todayDutyBefore.id;
         }
         saveDB(true);
         renderSettings();
@@ -8252,7 +8365,9 @@
           saveDB(true);
           toast(`已保存「${emp.name}」`);
         } else if (el.classList.contains('emp-edit-role')) {
+          const prevDutyId = getDutyInfoForDate(todayStr()).emp?.id || '';
           emp.role = el.value.trim();
+          reanchorDutyRotationOnToday(prevDutyId);
           saveDB(true);
           renderSettings();
           toast(`「${emp.name}」已归入「${emp.role || '未分类'}」`);
@@ -8282,7 +8397,9 @@
         if (tBtn) {
           const emp = getStaffById(tBtn.dataset.toggleActive);
           if (!emp) return;
+          const prevDutyId = getDutyInfoForDate(todayStr()).emp?.id || '';
           emp.active = emp.active === false ? true : false;
+          reanchorDutyRotationOnToday(prevDutyId);
           saveDB(true); renderSettings();
           toast(emp.active ? `已恢复「${emp.name}」` : `已归档「${emp.name}」`);
         }
@@ -8350,9 +8467,9 @@
       });
 
       $('#clearLedgerBtn').addEventListener('click', () => {
-        if (!confirm('确认清空全部考勤流水？（员工名单将保留）')) return;
+        if (!confirm('确认清空全部考勤流水与巡查打勾记录？（员工名单与头像将保留）')) return;
         localStorage.setItem(ROLLBACK_KEY, JSON.stringify(db));
-        db.ledger = []; db.chefReports = {}; saveDB(true); renderAll(); toast('已清空流水');
+        db.ledger = []; db.chefReports = {}; db.walkChecks = {}; saveDB(true); renderAll(); toast('已清空流水与巡查记录');
       });
 
       // Unified Version Button: Single-Tap = Manual Viewport Reset (Spec V.4), Double-Tap = Force Refresh Static Caches!
@@ -8473,11 +8590,29 @@
     registerSW();
     renderAll();
     revealWhenGeometrySettled();
-    setInterval(() => {
-      if (document.visibilityState !== 'visible' || patrolDate !== todayStr()) return;
+    function syncClockAndMidnightRollover() {
+      const nowToday = todayStr();
+      if (nowToday !== lastKnownToday) {
+        const wasOnOldToday = (patrolDate === lastKnownToday);
+        lastKnownToday = nowToday;
+        if (wasOnOldToday && !Object.keys(stagedChanges).length) {
+          patrolDate = nowToday;
+          activeMonth = nowToday.slice(0, 7);
+          walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
+          walkLeaveMode = false;
+          renderAll();
+          return;
+        }
+      }
+      if (document.visibilityState !== 'visible' || patrolDate !== nowToday) return;
       if (currentView === 'patrol' && !Object.keys(stagedChanges).length) renderPatrol();
       else if (currentView === 'walk') renderWalk();
-    }, 60000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncClockAndMidnightRollover();
+    });
+    setInterval(syncClockAndMidnightRollover, 60000);
   })();
   </script>
 </body>
