@@ -39,7 +39,6 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
       --bg: #F6F5F1;
       --surface: #FFFFFF;
       --surface-2: #FAF9F6;
@@ -183,7 +182,6 @@
     }
     img, svg { -webkit-user-drag: none; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .num { font-variant-numeric: tabular-nums; }
 
     .app-shell {
       flex: 1;
@@ -1060,7 +1058,6 @@
 
     .emp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; }
     .emp-name-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
-    .emp-idx { font-size: 10.5px; color: var(--text-3); font-family: var(--font-mono); flex-shrink: 0; }
     .emp-name { font-size: 14.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* Corner Avatar Slot on Employee Cards, Staff Directory & Drawer (Crisp Rounded-Square, Zero Capsules) */
     .emp-avatar {
@@ -2230,7 +2227,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.19</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.20</button>
         </div>
       </aside>
 
@@ -2241,7 +2238,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.19</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.20</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -2430,7 +2427,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.19 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.20 · 归位/拉新</button>
             </div>
           </header>
 
@@ -2495,7 +2492,7 @@
                 </div>
 
                 <div class="card">
-                  <div class="card-head"><div class="card-title">本地离线备份与演示</div></div>
+                  <div class="card-head"><div class="card-title">本地离线备份</div></div>
                   <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
                     <div style="display:flex;gap:7px;flex-wrap:wrap;">
                       <button type="button" class="btn btn-sm" id="exportJsonBtn">导出 JSON 备份</button>
@@ -2506,7 +2503,6 @@
                       <button type="button" class="btn btn-sm" id="restorePrePullBtn" style="display:none;">回滚拉取前快照</button>
                     </div>
                     <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;gap:7px;flex-wrap:wrap;">
-                      <button type="button" class="btn btn-sm" id="seedDemoBtn">填充演示数据</button>
                       <button type="button" class="btn btn-sm btn-danger" id="clearLedgerBtn">清空全部流水</button>
                     </div>
                   </div>
@@ -2727,19 +2723,12 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.19';
+    const APP_VERSION = 'v3.20';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
     const THEME_KEY = 'canteen_theme_v3';
     const MONTHLY_QUOTA = 2; // 全员月休两天整
-
-    const INITIAL_STAFF_NAMES = [
-      '小杨', '刘翠锋', '贺荣荣', '旭锋', '老杨', '郭星',
-      '贺小记', '崔宏伟', '龙军', '杨艳光', '史瑞杰', '刘青凤', '孔文娟', '任玉珍',
-      '小艳', '王继林', '刘建娥', '张守花', '张变珍', '雒巧英', '马天花', '胡海平',
-      '谢贵新', '董伟', '吕青照', '张五海', '彭锋'
-    ];
 
     const PERIOD_LABEL = { NONE: '在岗', AM: '上午休', PM: '下午休', FULL: '全天休' };
     const PERIOD_SHORT = { NONE: '在岗', AM: '上午', PM: '下午', FULL: '全天' };
@@ -2775,16 +2764,6 @@
       const v = roundHalf(n);
       if (v === 0) return '0天';
       return v > 0 ? '+' + fmtCnDays(v, '0天') : fmtCnDays(v, '0天');
-    }
-
-    function fmtCardProgress(usedDays, carryDays) {
-      const u = roundHalf(usedDays);
-      const c = roundHalf(carryDays || 0);
-      const carrySuffix = c > 0 ? ` · 存${fmtCnDays(c)}` : '';
-      if (u === 0) return `满勤 · 余2天${carrySuffix}`;
-      if (u < MONTHLY_QUOTA) return `已休${fmtCnDays(u)} · 余${fmtCnDays(roundHalf(MONTHLY_QUOTA - u))}${carrySuffix}`;
-      if (u === MONTHLY_QUOTA) return `已满两天${carrySuffix}`;
-      return `已休${fmtCnDays(u)} · 超${fmtCnDays(roundHalf(u - MONTHLY_QUOTA))}${carrySuffix}`;
     }
 
     function getEntryDays(e) {
@@ -3028,67 +3007,30 @@
       }, { passive: false });
     }
 
-    // ---------- Data Store ----------
+    // ---------- Data Store (Strictly Non-Destructive: Never Overwrites Local User Data) ----------
     const DEFAULT_CATEGORIES = ['厨房', '面房', '职工打饭', '洗碗房', '打饭', '凉菜', '膳食', '保洁'];
 
-    // Exact black-text annotations (category + name) from video_1.mp4 — ignores 群昵称/原名
-    const VIDEO_PROFILE_BY_ID = {
-      emp_01: { name: '小杨',   role: '厨房' },
-      emp_02: { name: '刘翠锋', role: '面房' },
-      emp_03: { name: '贺荣荣', role: '打饭' },
-      emp_04: { name: '旭锋',   role: '厨房' },
-      emp_05: { name: '老杨',   role: '面房' },
-      emp_06: { name: '郭星',   role: '面房' },
-      emp_07: { name: '贺小记', role: '洗碗房' },
-      emp_08: { name: '崔宏伟', role: '厨房' },
-      emp_09: { name: '龙军',   role: '膳食' },
-      emp_10: { name: '杨艳光', role: '面房' },
-      emp_11: { name: '史瑞杰', role: '厨房' },
-      emp_12: { name: '刘青凤', role: '打饭' },
-      emp_13: { name: '孔文娟', role: '职工打饭' },
-      emp_14: { name: '任玉珍', role: '面房' },
-      emp_15: { name: '小艳',   role: '' },
-      emp_16: { name: '王继林', role: '保洁' },
-      emp_17: { name: '刘建娥', role: '面房' },
-      emp_18: { name: '张守花', role: '面房' },
-      emp_19: { name: '张变珍', role: '洗碗房' },
-      emp_20: { name: '雒巧英', role: '职工打饭' },
-      emp_21: { name: '马天花', role: '职工打饭' },
-      emp_22: { name: '胡海平', role: '职工打饭' },
-      emp_23: { name: '谢贵新', role: '凉菜' },
-      emp_24: { name: '董伟',   role: '厨房' },
-      emp_25: { name: '吕青照', role: '厨房' },
-      emp_26: { name: '张五海', role: '厨房' },
-      emp_27: { name: '彭锋',   role: '洗碗房' }
-    };
-
-    const VIDEO_PROFILE_BY_ALIAS = {
-      '萍水相逢': { name: '刘青凤', role: '打饭' },
-      '配菜':     { name: '吕青照', role: '厨房' },
-      '大牛':     { name: '吕青照', role: '厨房' },
-      '王继林':   { name: '王继林', role: '保洁' },
-      '张五海':   { name: '张五海', role: '厨房' },
-      '刘青凤':   { name: '刘青凤', role: '打饭' },
-      '吕青照':   { name: '吕青照', role: '厨房' }
-    };
+    // Used ONLY on a brand-new empty device with no existing localStorage data
+    const DEFAULT_STAFF = [
+      ['emp_01', '小杨', '厨房'],     ['emp_02', '刘翠锋', '面房'],   ['emp_03', '贺荣荣', '打饭'],
+      ['emp_04', '旭锋', '厨房'],     ['emp_05', '老杨', '面房'],     ['emp_06', '郭星', '面房'],
+      ['emp_07', '贺小记', '洗碗房'], ['emp_08', '崔宏伟', '厨房'],   ['emp_09', '龙军', '膳食'],
+      ['emp_10', '杨艳光', '面房'],   ['emp_11', '史瑞杰', '厨房'],   ['emp_12', '刘青凤', '打饭'],
+      ['emp_13', '孔文娟', '职工打饭'],['emp_14', '任玉珍', '面房'],   ['emp_15', '小艳', ''],
+      ['emp_16', '王继林', '保洁'],   ['emp_17', '刘建娥', '面房'],   ['emp_18', '张守花', '面房'],
+      ['emp_19', '张变珍', '洗碗房'], ['emp_20', '雒巧英', '职工打饭'],['emp_21', '马天花', '职工打饭'],
+      ['emp_22', '胡海平', '职工打饭'],['emp_23', '谢贵新', '凉菜'],   ['emp_24', '董伟', '厨房'],
+      ['emp_25', '吕青照', '厨房'],   ['emp_26', '张五海', '厨房'],   ['emp_27', '彭锋', '洗碗房']
+    ];
 
     function createDefaultData() {
       return {
         version: 6,
         updatedAt: nowFmt(),
         categories: [...DEFAULT_CATEGORIES],
-        staff: INITIAL_STAFF_NAMES.map((name, idx) => {
-          const id = 'emp_' + String(idx + 1).padStart(2, '0');
-          const prof = VIDEO_PROFILE_BY_ID[id];
-          return {
-            id,
-            name: prof ? prof.name : name,
-            role: prof ? prof.role : '',
-            avatar: '',
-            carryOver: 0,
-            active: true
-          };
-        }),
+        staff: DEFAULT_STAFF.map(([id, name, role]) => ({
+          id, name, role, avatar: '', carryOver: 0, active: true
+        })),
         ledger: [],
         chefReports: {}
       };
@@ -3096,31 +3038,6 @@
 
     function normalizeDB(parsed) {
       parsed.chefReports = parsed.chefReports || {};
-      if ((parsed.version || 3) < 4) {
-        for (const s of parsed.staff) s.carryOver = roundHalf((Number(s.carryOver) || 0) / 2);
-        for (const ym of Object.keys(parsed.chefReports)) {
-          const map = parsed.chefReports[ym] || {};
-          for (const empId of Object.keys(map)) {
-            if (map[empId] !== '' && map[empId] !== undefined) map[empId] = roundHalf((Number(map[empId]) || 0) / 2);
-          }
-        }
-        parsed.version = 4;
-      }
-      if ((parsed.version || 4) < 6) {
-        const catSet = new Set(Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : DEFAULT_CATEGORIES);
-        for (const c of DEFAULT_CATEGORIES) catSet.add(c);
-        for (const s of parsed.staff) {
-          const prof = VIDEO_PROFILE_BY_ID[s.id] || VIDEO_PROFILE_BY_ALIAS[(s.name || '').trim()];
-          if (prof) {
-            s.name = prof.name;
-            if (prof.role) s.role = prof.role;
-          }
-          if (typeof s.avatar !== 'string') s.avatar = '';
-          if (s.role && s.role.trim()) catSet.add(s.role.trim());
-        }
-        parsed.categories = Array.from(catSet);
-        parsed.version = 6;
-      }
       if (!Array.isArray(parsed.categories) || !parsed.categories.length) {
         parsed.categories = [...DEFAULT_CATEGORIES];
       }
@@ -3139,10 +3056,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.staff) && Array.isArray(parsed.ledger)) {
-            const wasOld = (parsed.version || 3) < 6;
-            const norm = normalizeDB(parsed);
-            if (wasOld) localStorage.setItem(STORAGE_KEY, JSON.stringify(norm));
-            return norm;
+            return normalizeDB(parsed);
           }
         }
       } catch (e) {}
@@ -5522,28 +5436,6 @@
       renderAll(); toast('同步完成 ✓');
     }
 
-    function seedDemoData() {
-      if (db.ledger.length > 0 && !confirm('当前已有流水，填充演示数据会追加到本月，是否继续？')) return;
-      const ym = activeMonth, staff = getActiveStaff();
-      [
-        { idx: 0, day: 2, period: 'AM', note: '上午休' },
-        { idx: 2, day: 3, period: 'FULL', note: '全天休' },
-        { idx: 5, day: 5, period: 'PM', note: '下午休' },
-        { idx: 8, day: 6, period: 'FULL', note: '全天休' },
-        { idx: 8, day: 12, period: 'FULL', note: '本月第二次全天休' },
-        { idx: 8, day: 15, period: 'AM', note: '超额预警演示' },
-        { idx: 11, day: 8, period: 'AM', note: '上午休' },
-        { idx: 14, day: 10, period: 'PM', note: '下午休' },
-        { idx: 19, day: 11, period: 'FULL', note: '全天休' },
-        { idx: 23, day: 14, period: 'FULL', note: '全天休' }
-      ].forEach((s) => {
-        const emp = staff[s.idx];
-        if (emp) appendLedgerEntry({ type: 'LEAVE', date: `${ym}-${pad2(s.day)}`, empId: emp.id, empName: emp.name, period: s.period, delta: PERIOD_DAYS[s.period], note: s.note });
-      });
-      appendLedgerEntry({ type: 'PATROL', date: `${ym}-01`, empName: '全体员工', note: '全员在岗' });
-      saveDB(true); renderAll(); toast('已填充演示数据 ✓');
-    }
-
     function renderAll() {
       updateSyncStatusUI();
       if (currentView === 'patrol') renderPatrol();
@@ -6168,7 +6060,6 @@
         db = normalizeDB(JSON.parse(snap)); saveDB(true); renderAll(); toast('已回滚快照');
       });
 
-      $('#seedDemoBtn').addEventListener('click', seedDemoData);
       $('#clearLedgerBtn').addEventListener('click', () => {
         if (!confirm('确认清空全部考勤流水？（员工名单将保留）')) return;
         localStorage.setItem(ROLLBACK_KEY, JSON.stringify(db));
