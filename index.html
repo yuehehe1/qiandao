@@ -606,6 +606,175 @@
     .seg-btn:hover { background: var(--surface-hover); color: var(--text); }
     .seg-btn.active { background: var(--text); color: var(--surface); }
     [data-theme="dark"] .seg-btn.active { background: var(--accent); color: #121418; }
+
+    /* Compact Single-Line Category Strip & Department Group Sections (ZERO Capsules) */
+    .cat-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      min-width: 0;
+    }
+    .cat-strip {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex-shrink: 0;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.1s, color 0.1s, border-color 0.1s, transform 0.08s;
+    }
+    .cat-tab:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+    .cat-tab:active { transform: scale(0.95); }
+    .cat-tab.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+    [data-theme="dark"] .cat-tab.active { background: var(--accent); color: #121418; border-color: var(--accent); }
+    .cat-tab-cnt { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.72; }
+
+    .group-toggle-btn {
+      flex-shrink: 0;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.12s, color 0.12s, background-color 0.12s;
+    }
+    .group-toggle-btn.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .roster-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cat-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-sec-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .cat-sec-bar {
+      width: 3px;
+      height: 13px;
+      border-radius: 1.5px;
+      background: var(--accent);
+    }
+    .cat-sec-name {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .cat-sec-cnt {
+      font-size: 11px;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+    }
+    .cat-sec-off {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--am);
+    }
+    .emp-cat-mini {
+      font-size: 10.5px;
+      color: var(--text-3);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    /* Settings Category Manager Box */
+    .cat-mgr-box {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cat-mgr-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cat-mgr-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .cat-mgr-item small {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-3);
+    }
+    .cat-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 12px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .cat-del-btn:hover { color: var(--danger); }
+    .staff-row .select.input-sm { width: 100%; min-width: 0; padding: 2px 5px; height: 30px; font-size: 14px; }
+
     /* Directly Visible Letter Index Bar + Small Trailing Magnifying Glass (ZERO Capsules) */
     .letter-strip {
       display: flex;
@@ -756,6 +925,111 @@
     .emp-name-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
     .emp-idx { font-size: 10.5px; color: var(--text-3); font-family: var(--font-mono); flex-shrink: 0; }
     .emp-name { font-size: 14.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* Corner Avatar Slot on Employee Cards, Staff Directory & Drawer (Crisp Rounded-Square, Zero Capsules) */
+    .emp-avatar {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-3);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .emp-avatar.has-photo {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+    .emp-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .emp-avatar-empty-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      line-height: 1;
+      opacity: 0.72;
+    }
+    .staff-avatar-btn {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-3);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.12s, transform 0.09s;
+    }
+    .staff-avatar-btn.has-photo {
+      border-style: solid;
+      border-color: var(--border-strong);
+    }
+    .staff-avatar-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .staff-avatar-btn:active { transform: scale(0.92); }
+    .staff-avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .drawer-avatar-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+    .drawer-avatar-box {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-3);
+      font-size: 18px;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .drawer-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
 
     /* 2-Day Quota Meter */
     .quota-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--text-3); }
@@ -997,8 +1271,8 @@
     /* Zero-Overflow Staff Directory Grid Rows (ALL 4 columns always visible!) */
     .staff-list-head, .staff-row {
       display: grid;
-      grid-template-columns: minmax(66px, 1.15fr) minmax(56px, 0.9fr) auto auto;
-      gap: 6px;
+      grid-template-columns: 30px minmax(60px, 1.05fr) minmax(58px, 0.85fr) auto auto;
+      gap: 5px;
       align-items: center;
     }
     .staff-list-head {
@@ -1317,6 +1591,7 @@
       }
       .commit-input { width: 100%; }
       .emp-card { padding: 8px 10px; }
+      .emp-avatar { width: 26px; height: 26px; font-size: 11px; }
     }
 
     /* 4. Narrow 1/3 Split Screen (<= 380pt): 1-col crisp cards */
@@ -1385,7 +1660,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.12</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.14</button>
         </div>
       </aside>
 
@@ -1396,7 +1671,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.12</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.14</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -1430,6 +1705,12 @@
               <span id="lockModeTip" style="font-size:11.5px;color:var(--text-3);">🔒 防误触锁定中（点人名看档案）</span>
             </div>
 
+            <!-- Single-Line Department Category Strip + Group/Flat Toggle -->
+            <div class="cat-bar-row">
+              <div class="cat-strip" id="patrolCatStrip"></div>
+              <button type="button" class="group-toggle-btn active" id="patrolGroupToggleBtn" title="切换按分类分组显示或平铺显示">分组</button>
+            </div>
+
             <!-- Directly Visible Letter Index + Small Trailing Magnifying Glass -->
             <div class="letter-strip" id="letterStrip">
               <div id="letterIndexBar" style="display:contents;"></div>
@@ -1450,7 +1731,7 @@
             </div>
 
             <!-- High-Density Roster Grid with At-a-Glance Leave Date/Time Marks -->
-            <div class="staff-grid" id="patrolGrid"></div>
+            <div id="patrolGrid"></div>
           </div>
         </section>
 
@@ -1460,6 +1741,7 @@
             <div class="topbar-left">
               <span class="page-title">月度统计报表</span>
               <input type="month" class="input input-sm mono" id="reportMonthInput" style="width:138px;" />
+              <select class="select input-sm" id="reportCatFilter"><option value="">全部分类</option></select>
               <span class="tag tag-accent">月休两天整</span>
             </div>
             <div class="topbar-right">
@@ -1574,7 +1856,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.12 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.14 · 归位/拉新</button>
             </div>
           </header>
 
@@ -1661,19 +1943,31 @@
                 <div class="card-head">
                   <div>
                     <div class="card-title">食堂员工名册（在职 <span id="activeStaffCnt">27</span> 人）</div>
-                    <div class="card-desc">月休标准两天整 · 遗留假点击 + / − 调整</div>
+                    <div class="card-desc">月休标准两天整 · 点左侧头像可上传压缩照片</div>
                   </div>
                 </div>
                 <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="cat-mgr-box">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                      <span style="font-size:12px;font-weight:600;color:var(--text-2);">部门分类管理</span>
+                      <div style="display:flex;gap:5px;align-items:center;">
+                        <input type="text" class="input input-sm" id="newCatInput" placeholder="新增分类（如保洁）" style="width:142px;" />
+                        <button type="button" class="btn btn-sm btn-primary" id="addCatBtn">新建分类</button>
+                      </div>
+                    </div>
+                    <div class="cat-mgr-list" id="catMgrList"></div>
+                  </div>
+
                   <div style="display:flex;gap:7px;flex-wrap:wrap;">
                     <input type="text" class="input input-sm" id="newEmpName" placeholder="新员工姓名" style="flex:1;min-width:100px;" />
-                    <input type="text" class="input input-sm" id="newEmpRole" placeholder="岗位备注" style="width:100px;" />
+                    <select class="select input-sm" id="newEmpRole" style="width:112px;"><option value="">未分类</option></select>
                     <button type="button" class="btn btn-sm btn-primary" id="addEmpBtn">添加员工</button>
                   </div>
                   <div>
                     <div class="staff-list-head">
+                      <span style="text-align:center;">头像</span>
                       <span>姓名</span>
-                      <span>岗位</span>
+                      <span>分类</span>
                       <span style="text-align:center;">遗留假</span>
                       <span style="text-align:right;">状态</span>
                     </div>
@@ -1805,6 +2099,9 @@
   <!-- Printable A4 Form -->
   <section id="printSheet"></section>
 
+  <!-- Shared Hidden Avatar Picker (Auto Center-Crop & Compress) -->
+  <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
+
   <!-- Toast Container -->
   <div class="toast-stack" id="toastStack"></div>
 
@@ -1812,7 +2109,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.12';
+    const APP_VERSION = 'v3.14';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -1821,9 +2118,9 @@
 
     const INITIAL_STAFF_NAMES = [
       '小杨', '刘翠锋', '贺荣荣', '旭锋', '老杨', '郭星',
-      '贺小记', '崔宏伟', '龙军', '杨艳光', '史瑞杰', '萍水相逢', '孔文娟', '任玉珍',
+      '贺小记', '崔宏伟', '龙军', '杨艳光', '史瑞杰', '刘青凤', '孔文娟', '任玉珍',
       '小艳', '王继林', '刘建娥', '张守花', '张变珍', '雒巧英', '马天花', '胡海平',
-      '谢贵新', '董伟', '配菜', '张五海', '彭锋'
+      '谢贵新', '董伟', '吕青照', '张五海', '彭锋'
     ];
 
     const PERIOD_LABEL = { NONE: '在岗', AM: '上午休', PM: '下午休', FULL: '全天休' };
@@ -2072,7 +2369,7 @@
         tStartX = e.touches[0].clientX;
         tStartY = e.touches[0].clientY;
         activeScrollEl = e.target.closest('.scroll-y');
-        activeHScrollEl = e.target.closest('.table-wrap');
+        activeHScrollEl = e.target.closest('.table-wrap, .cat-strip');
       }, { passive: true });
 
       document.addEventListener('touchmove', (e) => {
@@ -2113,17 +2410,66 @@
     }
 
     // ---------- Data Store ----------
+    const DEFAULT_CATEGORIES = ['厨房', '面房', '职工打饭', '洗碗房', '打饭', '凉菜', '膳食', '保洁'];
+
+    // Exact black-text annotations (category + name) from video_1.mp4 — ignores 群昵称/原名
+    const VIDEO_PROFILE_BY_ID = {
+      emp_01: { name: '小杨',   role: '厨房' },
+      emp_02: { name: '刘翠锋', role: '面房' },
+      emp_03: { name: '贺荣荣', role: '打饭' },
+      emp_04: { name: '旭锋',   role: '厨房' },
+      emp_05: { name: '老杨',   role: '面房' },
+      emp_06: { name: '郭星',   role: '面房' },
+      emp_07: { name: '贺小记', role: '洗碗房' },
+      emp_08: { name: '崔宏伟', role: '厨房' },
+      emp_09: { name: '龙军',   role: '膳食' },
+      emp_10: { name: '杨艳光', role: '面房' },
+      emp_11: { name: '史瑞杰', role: '厨房' },
+      emp_12: { name: '刘青凤', role: '打饭' },
+      emp_13: { name: '孔文娟', role: '职工打饭' },
+      emp_14: { name: '任玉珍', role: '面房' },
+      emp_15: { name: '小艳',   role: '' },
+      emp_16: { name: '王继林', role: '保洁' },
+      emp_17: { name: '刘建娥', role: '面房' },
+      emp_18: { name: '张守花', role: '面房' },
+      emp_19: { name: '张变珍', role: '洗碗房' },
+      emp_20: { name: '雒巧英', role: '职工打饭' },
+      emp_21: { name: '马天花', role: '职工打饭' },
+      emp_22: { name: '胡海平', role: '职工打饭' },
+      emp_23: { name: '谢贵新', role: '凉菜' },
+      emp_24: { name: '董伟',   role: '厨房' },
+      emp_25: { name: '吕青照', role: '厨房' },
+      emp_26: { name: '张五海', role: '厨房' },
+      emp_27: { name: '彭锋',   role: '洗碗房' }
+    };
+
+    const VIDEO_PROFILE_BY_ALIAS = {
+      '萍水相逢': { name: '刘青凤', role: '打饭' },
+      '配菜':     { name: '吕青照', role: '厨房' },
+      '大牛':     { name: '吕青照', role: '厨房' },
+      '王继林':   { name: '王继林', role: '保洁' },
+      '张五海':   { name: '张五海', role: '厨房' },
+      '刘青凤':   { name: '刘青凤', role: '打饭' },
+      '吕青照':   { name: '吕青照', role: '厨房' }
+    };
+
     function createDefaultData() {
       return {
-        version: 4,
+        version: 6,
         updatedAt: nowFmt(),
-        staff: INITIAL_STAFF_NAMES.map((name, idx) => ({
-          id: 'emp_' + String(idx + 1).padStart(2, '0'),
-          name,
-          role: name === '配菜' ? '配菜组' : '',
-          carryOver: 0,
-          active: true
-        })),
+        categories: [...DEFAULT_CATEGORIES],
+        staff: INITIAL_STAFF_NAMES.map((name, idx) => {
+          const id = 'emp_' + String(idx + 1).padStart(2, '0');
+          const prof = VIDEO_PROFILE_BY_ID[id];
+          return {
+            id,
+            name: prof ? prof.name : name,
+            role: prof ? prof.role : '',
+            avatar: '',
+            carryOver: 0,
+            active: true
+          };
+        }),
         ledger: [],
         chefReports: {}
       };
@@ -2141,6 +2487,30 @@
         }
         parsed.version = 4;
       }
+      if ((parsed.version || 4) < 6) {
+        const catSet = new Set(Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : DEFAULT_CATEGORIES);
+        for (const c of DEFAULT_CATEGORIES) catSet.add(c);
+        for (const s of parsed.staff) {
+          const prof = VIDEO_PROFILE_BY_ID[s.id] || VIDEO_PROFILE_BY_ALIAS[(s.name || '').trim()];
+          if (prof) {
+            s.name = prof.name;
+            if (prof.role) s.role = prof.role;
+          }
+          if (typeof s.avatar !== 'string') s.avatar = '';
+          if (s.role && s.role.trim()) catSet.add(s.role.trim());
+        }
+        parsed.categories = Array.from(catSet);
+        parsed.version = 6;
+      }
+      if (!Array.isArray(parsed.categories) || !parsed.categories.length) {
+        parsed.categories = [...DEFAULT_CATEGORIES];
+      }
+      for (const s of parsed.staff) {
+        if (typeof s.avatar !== 'string') s.avatar = '';
+        if (s.role && s.role.trim() && !parsed.categories.includes(s.role.trim())) {
+          parsed.categories.push(s.role.trim());
+        }
+      }
       return parsed;
     }
 
@@ -2150,7 +2520,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.staff) && Array.isArray(parsed.ledger)) {
-            const wasOld = (parsed.version || 3) < 4;
+            const wasOld = (parsed.version || 3) < 6;
             const norm = normalizeDB(parsed);
             if (wasOld) localStorage.setItem(STORAGE_KEY, JSON.stringify(norm));
             return norm;
@@ -2167,7 +2537,11 @@
     let patrolDate = todayStr();
     let activeMonth = patrolDate.slice(0, 7);
     let patrolUnlocked = false;
+    const GROUP_MODE_KEY = 'canteen_group_mode_v3';
     let patrolFilter = 'all';
+    let patrolCategory = ''; // '' = all, '__NONE__' = uncategorized, or category name
+    let patrolGrouped = localStorage.getItem(GROUP_MODE_KEY) !== '0'; // default grouped by department!
+    let reportCategory = '';
     let patrolSearch = '';
     let patrolLetter = '';
     let searchPanelOpen = false;
@@ -2181,7 +2555,7 @@
       '王':'wang','继':'ji','林':'lin','建':'jian','娥':'e','张':'zhang','守':'shou','花':'hua',
       '变':'bian','雒':'luo','巧':'qiao','英':'ying','马':'ma','天':'tian','胡':'hu','海':'hai',
       '平':'ping','谢':'xie','贵':'gui','新':'xin','董':'dong','配':'pei','菜':'cai','五':'wu',
-      '彭':'peng','大':'da','牛':'niu',
+      '彭':'peng','大':'da','牛':'niu','吕':'lv','青':'qing','照':'zhao','凤':'feng','膳':'shan','食':'shi','职':'zhi','房':'fang',
       // Common surnames & polyphones for future hires
       '赵':'zhao','钱':'qian','孙':'sun','李':'li','周':'zhou','吴':'wu','郑':'zheng','冯':'feng',
       '陈':'chen','褚':'chu','卫':'wei','蒋':'jiang','沈':'shen','韩':'han','朱':'zhu','秦':'qin',
@@ -2274,7 +2648,7 @@
     let autoPushTimer = null;
 
     function saveDB(markDirty = true) {
-      db.version = 4;
+      db.version = 6;
       db.updatedAt = nowFmt();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       if (markDirty) {
@@ -2381,6 +2755,30 @@
 
     function getActiveStaff() { return db.staff.filter((s) => s.active !== false); }
     function getStaffById(id) { return db.staff.find((s) => s.id === id); }
+
+    function getCategories() {
+      const list = Array.isArray(db.categories) ? [...db.categories] : [...DEFAULT_CATEGORIES];
+      for (const s of db.staff) {
+        const r = (s.role || '').trim();
+        if (r && !list.includes(r)) list.push(r);
+      }
+      return list;
+    }
+
+    function getEmpCategory(emp) {
+      return (emp && emp.role ? emp.role.trim() : '');
+    }
+
+    function sortStaffByCategory(list) {
+      const cats = getCategories();
+      const rank = (emp) => {
+        const c = getEmpCategory(emp);
+        if (!c) return cats.length + 1;
+        const idx = cats.indexOf(c);
+        return idx === -1 ? cats.length : idx;
+      };
+      return [...list].sort((a, b) => rank(a) - rank(b));
+    }
 
     // ---------- Theme & Navigation ----------
     function applyTheme(theme) {
@@ -2529,6 +2927,159 @@
         ${snap.cntOver ? `<span class="ribbon-metric click" data-ribbon-filter="over" style="color:var(--danger);">超额 <strong style="color:var(--danger);">${snap.cntOver}人</strong></span>` : ''}`;
     }
 
+    // ---------- Corner Avatar Renderer & Smart Image Compressor ----------
+    let pendingAvatarEmpId = null;
+
+    function getAvatarChar(emp) {
+      const n = (emp && emp.name ? emp.name.trim() : '');
+      return n ? n.charAt(0) : '?';
+    }
+
+    function buildEmpAvatarHtml(emp) {
+      if (emp && emp.avatar) {
+        return `<span class="emp-avatar has-photo"><img src="${emp.avatar}" alt="" /></span>`;
+      }
+      return `<span class="emp-avatar" title="点击卡片进入档案可上传头像">${esc(getAvatarChar(emp))}<span class="emp-avatar-empty-dot">+</span></span>`;
+    }
+
+    function triggerAvatarUpload(empId) {
+      pendingAvatarEmpId = empId;
+      const inp = $('#avatarFileInput');
+      if (!inp) return;
+      inp.value = '';
+      inp.click();
+    }
+
+    function detectWebpEncodeSupport() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 4; c.height = 4;
+        return c.toDataURL('image/webp', 0.7).startsWith('data:image/webp');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function loadBitmapFromFile(file) {
+      if (typeof createImageBitmap === 'function') {
+        return createImageBitmap(file).then((bmp) => ({
+          src: bmp,
+          w: bmp.width,
+          h: bmp.height,
+          cleanup: () => { try { bmp.close(); } catch (e) {} }
+        })).catch(() => loadImageFallback(file));
+      }
+      return loadImageFallback(file);
+    }
+
+    function loadImageFallback(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('读取图片失败'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('无法解析该图片格式'));
+          img.onload = () => resolve({
+            src: img,
+            w: img.naturalWidth || img.width,
+            h: img.naturalHeight || img.height,
+            cleanup: () => {}
+          });
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Center-crop to 1:1 square, resize to 144x144 Retina, adaptive WebP/JPEG compression (~5-12 KB!)
+    async function compressAvatarFile(file) {
+      const loaded = await loadBitmapFromFile(file);
+      try {
+        const size = 144;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        const side = Math.min(loaded.w, loaded.h);
+        const sx = Math.floor((loaded.w - side) / 2);
+        const sy = Math.floor((loaded.h - side) / 2);
+
+        // Warm neutral fill behind transparent PNGs
+        ctx.fillStyle = '#F6F5F1';
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(loaded.src, sx, sy, side, side, 0, 0, size, size);
+
+        const mime = detectWebpEncodeSupport() ? 'image/webp' : 'image/jpeg';
+        let dataUrl = canvas.toDataURL(mime, 0.72);
+        if (dataUrl.length > 16000) dataUrl = canvas.toDataURL(mime, 0.56);
+        if (dataUrl.length > 16000) dataUrl = canvas.toDataURL(mime, 0.42);
+        return dataUrl;
+      } finally {
+        loaded.cleanup();
+      }
+    }
+
+    function renderPatrolCatStrip(activeStaff) {
+      const cats = getCategories();
+      const counts = {};
+      let uncatCnt = 0;
+      for (const emp of activeStaff) {
+        const c = getEmpCategory(emp);
+        if (c) counts[c] = (counts[c] || 0) + 1;
+        else uncatCnt++;
+      }
+
+      const tabs = [
+        `<button type="button" class="cat-tab ${patrolCategory === '' ? 'active' : ''}" data-cat-pick="">全部 <span class="cat-tab-cnt">${activeStaff.length}</span></button>`
+      ];
+      for (const c of cats) {
+        const n = counts[c] || 0;
+        if (n === 0 && patrolCategory !== c) continue;
+        tabs.push(`<button type="button" class="cat-tab ${patrolCategory === c ? 'active' : ''}" data-cat-pick="${esc(c)}">${esc(c)} <span class="cat-tab-cnt">${n}</span></button>`);
+      }
+      if (uncatCnt > 0 || patrolCategory === '__NONE__') {
+        tabs.push(`<button type="button" class="cat-tab ${patrolCategory === '__NONE__' ? 'active' : ''}" data-cat-pick="__NONE__">未分类 <span class="cat-tab-cnt">${uncatCnt}</span></button>`);
+      }
+      $('#patrolCatStrip').innerHTML = tabs.join('');
+
+      const gBtn = $('#patrolGroupToggleBtn');
+      gBtn.classList.toggle('active', patrolGrouped);
+      gBtn.textContent = patrolGrouped ? '分组' : '平铺';
+    }
+
+    function renderEmpCardHtml(d, showCatMini) {
+      const statusClass = d.effective === 'AM' ? 'has-am' : d.effective === 'PM' ? 'has-pm' : d.effective === 'FULL' ? 'has-full' : '';
+      const catName = getEmpCategory(d.emp);
+      const ctrlHtml = patrolUnlocked ? `
+        <div class="inline-ctrl">
+          <button type="button" class="ic-btn ${d.effective === 'NONE' ? 'sel-NONE' : ''}" data-emp="${d.emp.id}" data-period="NONE">在岗</button>
+          <button type="button" class="ic-btn ${d.effective === 'AM' ? 'sel-AM' : ''}" data-emp="${d.emp.id}" data-period="AM">上午</button>
+          <button type="button" class="ic-btn ${d.effective === 'PM' ? 'sel-PM' : ''}" data-emp="${d.emp.id}" data-period="PM">下午</button>
+          <button type="button" class="ic-btn ${d.effective === 'FULL' ? 'sel-FULL' : ''}" data-emp="${d.emp.id}" data-period="FULL">全天</button>
+        </div>` : '';
+
+      return `
+        <div class="emp-card ${statusClass} ${d.isStaged ? 'staged' : ''} ${!patrolUnlocked ? 'clickable' : ''}" data-card-emp="${d.emp.id}">
+          ${d.isStaged ? '<span class="staged-badge">待落账</span>' : ''}
+          <div class="emp-head">
+            <div class="emp-name-row">
+              ${buildEmpAvatarHtml(d.emp)}
+              <span class="emp-name">${esc(d.emp.name)}</span>
+              ${showCatMini && catName ? `<span class="emp-cat-mini">${esc(catName)}</span>` : ''}
+            </div>
+            <span class="emp-tag-slot">${buildCardStatusHtml(d.effective)}</span>
+          </div>
+          <div class="quota-row">
+            <div class="card-dates-line">${buildCardRow2LeftHtml(d.emp, d.effective, d.isStaged, d.previewDays)}</div>
+            <div class="quota-bars">${buildQuotaBarsHtml(d.previewDays, d.isOver)}</div>
+          </div>
+          ${ctrlHtml}
+        </div>`;
+    }
+
     function patchSingleEmpCard(empId) {
       const card = document.querySelector(`[data-card-emp="${empId}"]`);
       if (!card) return;
@@ -2571,6 +3122,16 @@
         btn.className = 'ic-btn' + (p === effective ? ' sel-' + p : '');
       });
 
+      // Live-update section off-duty count if inside a grouped category section
+      const sec = card.closest('.cat-section');
+      if (sec) {
+        const offSlot = sec.querySelector('.cat-sec-off');
+        if (offSlot) {
+          const offCount = sec.querySelectorAll('.emp-card.has-am, .emp-card.has-pm, .emp-card.has-full').length;
+          offSlot.textContent = offCount > 0 ? `今日休 ${offCount}人` : '';
+        }
+      }
+
       renderSummaryRibbon(getPatrolSnapshot());
       renderCommitBar();
     }
@@ -2582,9 +3143,16 @@
       const clearBtn = $('#clearSearchBtn');
       const q = patrolSearch.trim();
 
-      // Always render the directly visible letter keys on the outside
+      // Filter staff for letter index by currently picked category so letters match visible pool
+      const letterPool = activeStaff.filter((emp) => {
+        const c = getEmpCategory(emp);
+        if (patrolCategory === '__NONE__') return !c;
+        if (patrolCategory) return c === patrolCategory;
+        return true;
+      });
+
       const letterSet = new Set();
-      for (const emp of activeStaff) {
+      for (const emp of letterPool) {
         const fl = getPinyinInfo(emp.name).first;
         if (fl && fl !== '#') letterSet.add(fl);
       }
@@ -2593,7 +3161,6 @@
       $('#letterIndexBar').innerHTML = allBtn + letters.map((L) => `
         <button type="button" class="lkey ${patrolLetter === L ? 'active' : ''}" data-pick-letter="${L}">${L}</button>`).join('');
 
-      // Trailing magnifying glass reflects text-input panel / active text query state
       panel.classList.toggle('open', searchPanelOpen);
       toggleBtn.classList.toggle('open', searchPanelOpen);
       toggleBtn.classList.toggle('has-query', Boolean(q));
@@ -2619,6 +3186,7 @@
 
       const snap = getPatrolSnapshot();
       renderSummaryRibbon(snap);
+      renderPatrolCatStrip(snap.activeStaff);
 
       $('#lockToggleBtn').textContent = patrolUnlocked ? '退出并锁定' : '开启签到录入';
       $('#lockToggleBtn').className = patrolUnlocked ? 'btn btn-sm' : 'btn btn-primary btn-sm';
@@ -2630,6 +3198,9 @@
       renderLetterSearchUI(snap.activeStaff);
 
       const cardsData = snap.empStates.filter((d) => {
+        const c = getEmpCategory(d.emp);
+        if (patrolCategory === '__NONE__' && c) return false;
+        if (patrolCategory && patrolCategory !== '__NONE__' && c !== patrolCategory) return false;
         if (!matchesStaffSearch(d.emp, patrolSearch, patrolLetter)) return false;
         if (patrolFilter === 'absent') return d.effective !== 'NONE';
         if (patrolFilter === 'used') return d.previewDays > 0;
@@ -2638,37 +3209,44 @@
         return true;
       });
 
-      const grid = $('#patrolGrid');
+      const container = $('#patrolGrid');
       if (!cardsData.length) {
-        grid.innerHTML = `<div class="notice-box" style="grid-column:1/-1;text-align:center;padding:24px;">当前筛选下暂无人员。</div>`;
-      } else {
-        grid.innerHTML = cardsData.map((d) => {
-          const statusClass = d.effective === 'AM' ? 'has-am' : d.effective === 'PM' ? 'has-pm' : d.effective === 'FULL' ? 'has-full' : '';
-          const ctrlHtml = patrolUnlocked ? `
-            <div class="inline-ctrl">
-              <button type="button" class="ic-btn ${d.effective === 'NONE' ? 'sel-NONE' : ''}" data-emp="${d.emp.id}" data-period="NONE">在岗</button>
-              <button type="button" class="ic-btn ${d.effective === 'AM' ? 'sel-AM' : ''}" data-emp="${d.emp.id}" data-period="AM">上午</button>
-              <button type="button" class="ic-btn ${d.effective === 'PM' ? 'sel-PM' : ''}" data-emp="${d.emp.id}" data-period="PM">下午</button>
-              <button type="button" class="ic-btn ${d.effective === 'FULL' ? 'sel-FULL' : ''}" data-emp="${d.emp.id}" data-period="FULL">全天</button>
-            </div>` : '';
+        container.className = '';
+        container.innerHTML = `<div class="notice-box" style="text-align:center;padding:24px;">当前筛选下暂无人员。</div>`;
+      } else if (patrolGrouped && !patrolCategory && !patrolSearch.trim() && !patrolLetter) {
+        // Grouped by Department Category
+        const cats = getCategories();
+        const groups = [];
+        for (const c of cats) {
+          const items = cardsData.filter((d) => getEmpCategory(d.emp) === c);
+          if (items.length) groups.push({ name: c, items });
+        }
+        const uncatItems = cardsData.filter((d) => !getEmpCategory(d.emp));
+        if (uncatItems.length) groups.push({ name: '未分类', items: uncatItems });
 
+        container.className = 'roster-groups';
+        container.innerHTML = groups.map((g) => {
+          const offCnt = g.items.filter((d) => d.effective !== 'NONE').length;
           return `
-            <div class="emp-card ${statusClass} ${d.isStaged ? 'staged' : ''} ${!patrolUnlocked ? 'clickable' : ''}" data-card-emp="${d.emp.id}">
-              ${d.isStaged ? '<span class="staged-badge">待落账</span>' : ''}
-              <div class="emp-head">
-                <div class="emp-name-row">
-                  <span class="emp-idx">${String(d.idx + 1).padStart(2, '0')}</span>
-                  <span class="emp-name">${esc(d.emp.name)}</span>
+            <div class="cat-section">
+              <div class="cat-sec-head">
+                <div class="cat-sec-left">
+                  <span class="cat-sec-bar"></span>
+                  <span class="cat-sec-name">${esc(g.name)}</span>
+                  <span class="cat-sec-cnt">${g.items.length}人</span>
                 </div>
-                <span class="emp-tag-slot">${buildCardStatusHtml(d.effective)}</span>
+                <span class="cat-sec-off">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span>
               </div>
-              <div class="quota-row">
-                <div class="card-dates-line">${buildCardRow2LeftHtml(d.emp, d.effective, d.isStaged, d.previewDays)}</div>
-                <div class="quota-bars">${buildQuotaBarsHtml(d.previewDays, d.isOver)}</div>
+              <div class="staff-grid">
+                ${g.items.map((d) => renderEmpCardHtml(d, false)).join('')}
               </div>
-              ${ctrlHtml}
             </div>`;
         }).join('');
+      } else {
+        // Flat Grid (filtered by single category, letter, or Flat mode)
+        container.className = 'staff-grid';
+        const showCatMini = !patrolCategory;
+        container.innerHTML = cardsData.map((d) => renderEmpCardHtml(d, showCatMini)).join('');
       }
 
       renderCommitBar();
@@ -2760,7 +3338,27 @@
       $('#reportMonthInput').value = activeMonth;
       const days = daysInMonth(activeMonth);
       const stats = getMonthLeaveStats(activeMonth);
-      const staff = getActiveStaff();
+      const allActive = getActiveStaff();
+
+      // Populate Report Category Filter
+      const rCatSel = $('#reportCatFilter');
+      const cats = getCategories();
+      const hasUncat = allActive.some((s) => !getEmpCategory(s));
+      rCatSel.innerHTML = `<option value="">全部分类 (${allActive.length}人)</option>`
+        + cats.map((c) => {
+            const cnt = allActive.filter((s) => getEmpCategory(s) === c).length;
+            return cnt ? `<option value="${esc(c)}">${esc(c)} (${cnt}人)</option>` : '';
+          }).join('')
+        + (hasUncat ? `<option value="__NONE__">未分类</option>` : '');
+      rCatSel.value = reportCategory;
+
+      const filteredStaff = allActive.filter((s) => {
+        const c = getEmpCategory(s);
+        if (reportCategory === '__NONE__') return !c;
+        if (reportCategory) return c === reportCategory;
+        return true;
+      });
+      const staff = sortStaffByCategory(filteredStaff);
 
       let totalDays = 0, usedPeople = 0, fullAttend = 0, fullQuotaList = [], overList = [];
       for (const s of staff) {
@@ -2813,7 +3411,7 @@
         tbody += `<tr>
           <td>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;" data-open-drawer="${emp.id}">
-              <span style="font-weight:600;">${esc(emp.name)}</span>
+              <span style="display:inline-flex;align-items:baseline;gap:4px;"><strong style="font-weight:600;">${esc(emp.name)}</strong>${getEmpCategory(emp) ? `<small style="font-size:10px;color:var(--text-3);">${esc(getEmpCategory(emp))}</small>` : ''}</span>
               <span style="font-size:11.5px;color:${isOver ? 'var(--danger)' : 'var(--text-3)'};font-weight:${isOver ? '700' : '400'};">${fmtCnDays(info.days, '满勤')}</span>
             </div>
           </td>`;
@@ -3022,14 +3620,46 @@
       $('#ghToken').value = ghCfg.token || '';
       $('#ghAutoSync').checked = Boolean(ghCfg.autoSync);
       $('#restorePrePullBtn').style.display = localStorage.getItem(ROLLBACK_KEY) ? 'inline-flex' : 'none';
-      $('#activeStaffCnt').textContent = getActiveStaff().length;
+      const activeStaff = getActiveStaff();
+      $('#activeStaffCnt').textContent = activeStaff.length;
 
-      $('#staffManageList').innerHTML = db.staff.map((emp) => {
+      // Render Category Manager Chips
+      const cats = getCategories();
+      $('#catMgrList').innerHTML = cats.map((c) => {
+        const cnt = activeStaff.filter((s) => getEmpCategory(s) === c).length;
+        return `
+          <span class="cat-mgr-item">
+            <span>${esc(c)}</span>
+            <small>${cnt}人</small>
+            <button type="button" class="cat-del-btn" data-del-cat="${esc(c)}" title="删除分类">×</button>
+          </span>`;
+      }).join('');
+
+      // Update New Employee Role Dropdown
+      const newRoleSel = $('#newEmpRole');
+      const prevNewRole = newRoleSel.value;
+      const catOptionsHtml = `<option value="">未分类</option>` + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      newRoleSel.innerHTML = catOptionsHtml;
+      newRoleSel.value = cats.includes(prevNewRole) ? prevNewRole : '';
+
+      // Render Staff Directory sorted by category (active first, archived at bottom)
+      const orderedStaff = [
+        ...sortStaffByCategory(db.staff.filter((s) => s.active !== false)),
+        ...db.staff.filter((s) => s.active === false)
+      ];
+
+      $('#staffManageList').innerHTML = orderedStaff.map((emp) => {
         const cv = roundHalf(emp.carryOver || 0);
+        const curCat = getEmpCategory(emp);
+        const opts = `<option value="" ${!curCat ? 'selected' : ''}>未分类</option>` + cats.map((c) =>
+          `<option value="${esc(c)}" ${curCat === c ? 'selected' : ''}>${esc(c)}</option>`
+        ).join('');
+        const avInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
         return `
         <div class="staff-row ${emp.active === false ? 'archived' : ''}">
+          <button type="button" class="staff-avatar-btn ${emp.avatar ? 'has-photo' : ''}" data-upload-avatar="${emp.id}" title="点击上传/更换「${esc(emp.name)}」压缩头像">${avInner}</button>
           <input type="text" class="input input-sm emp-edit-name" data-id="${emp.id}" value="${esc(emp.name)}" />
-          <input type="text" class="input input-sm emp-edit-role" data-id="${emp.id}" value="${esc(emp.role || '')}" placeholder="岗位" />
+          <select class="select input-sm emp-edit-role" data-id="${emp.id}">${opts}</select>
           <div class="day-stepper">
             <button type="button" class="step-btn" data-carry-step="${emp.id}" data-delta="-0.5">−</button>
             <span class="step-val ${cv === 0 ? 'empty' : ''}">${cv === 0 ? '无' : fmtCnDays(cv)}</span>
@@ -3134,8 +3764,10 @@
     }
 
     // ---------- Employee Drawer ----------
+    let openDrawerEmpId = null;
     function openEmpDrawer(empId) {
       const emp = getStaffById(empId);
+      if (emp) openDrawerEmpId = empId;
       if (!emp) return;
       const stats = getMonthLeaveStats(activeMonth);
       const info = stats.byEmp[empId] || { days: 0, items: [] };
@@ -3146,7 +3778,18 @@
 
       const leftQuota = Math.max(0, roundHalf(MONTHLY_QUOTA - info.days));
       const isOver = info.days > MONTHLY_QUOTA;
+      const drawerAvInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
       $('#drawerBody').innerHTML = `
+        <div class="drawer-avatar-bar">
+          <div class="drawer-avatar-box" data-upload-avatar="${emp.id}" title="点击上传照片">${drawerAvInner}</div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
+            <div style="font-size:12px;color:var(--text-2);">${emp.avatar ? '已设置压缩头像（自动同步）' : '暂未上传照片，上传后自动裁剪压缩'}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" data-upload-avatar="${emp.id}">${emp.avatar ? '更换照片' : '上传照片'}</button>
+              ${emp.avatar ? `<button type="button" class="btn btn-sm btn-ghost" data-clear-avatar="${emp.id}">移除头像</button>` : ''}
+            </div>
+          </div>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div class="kpi-card" style="padding:11px 13px;">
             <div class="kpi-label">${activeMonth} 已休</div>
@@ -3189,6 +3832,7 @@
     }
 
     function closeEmpDrawer() {
+      openDrawerEmpId = null;
       $('#drawerBackdrop').classList.remove('open');
       $('#empDrawer').classList.remove('open');
     }
@@ -3248,7 +3892,7 @@
     const CANVAS_FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
     function exportMatrixHDImage(ym) {
-      const days = daysInMonth(ym), stats = getMonthLeaveStats(ym), staff = getActiveStaff();
+      const days = daysInMonth(ym), stats = getMonthLeaveStats(ym), staff = sortStaffByCategory(getActiveStaff());
       const W = 2600, pad = 70, innerW = W - pad * 2, nameColW = 240, totalColW = 152, cellColW = (innerW - nameColW - totalColW) / days;
       const rowH = 56, headerH = 172, tblHeadH = 58, H = pad + headerH + 28 + tblHeadH + staff.length * rowH + 60 + pad;
       const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
@@ -3316,7 +3960,7 @@
     }
 
     function exportBriefHDImage(ym) {
-      const stats = getMonthLeaveStats(ym), staff = getActiveStaff(), days = daysInMonth(ym);
+      const stats = getMonthLeaveStats(ym), staff = sortStaffByCategory(getActiveStaff()), days = daysInMonth(ym);
       let totalDays = 0, usedPeople = 0, fullAttend = 0, overList = [], fullQuotaList = [];
       for (const s of staff) {
         const d = (stats.byEmp[s.id]?.days) || 0;
@@ -3488,7 +4132,7 @@
     }
 
     function exportMonthCsv(ym, includeCheck = false) {
-      const stats = getMonthLeaveStats(ym), reports = db.chefReports[ym] || {}, staff = getActiveStaff();
+      const stats = getMonthLeaveStats(ym), reports = db.chefReports[ym] || {}, staff = sortStaffByCategory(getActiveStaff());
       const lines = includeCheck
         ? [['姓名', '岗位', '月休标准', '遗留假', '巡查实录', '对比上报', '核对结论', '休假明细(分上下午)']]
         : [['姓名', '岗位', '月休标准', '遗留假', '本月已休', '余假/超额', '休假明细(分上下午)']];
@@ -3714,9 +4358,49 @@
       $$('.rail-btn, .m-nav-btn').forEach((btn) => btn.addEventListener('click', () => switchView(btn.dataset.view)));
 
       document.addEventListener('click', (e) => {
+        const upAv = e.target.closest('[data-upload-avatar]');
+        if (upAv) {
+          e.stopPropagation();
+          triggerAvatarUpload(upAv.dataset.uploadAvatar);
+          return;
+        }
+        const clrAv = e.target.closest('[data-clear-avatar]');
+        if (clrAv) {
+          e.stopPropagation();
+          const emp = getStaffById(clrAv.dataset.clearAvatar);
+          if (emp && emp.avatar) {
+            emp.avatar = '';
+            saveDB(true);
+            renderAll();
+            if (openDrawerEmpId === emp.id) openEmpDrawer(emp.id);
+            toast(`已移除「${emp.name}」的头像`);
+          }
+          return;
+        }
         if (e.target.closest('[data-open-private-check]')) { switchView('reconcile'); return; }
         const drawerTrig = e.target.closest('[data-open-drawer]');
         if (drawerTrig) openEmpDrawer(drawerTrig.dataset.openDrawer);
+      });
+
+      $('#avatarFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const empId = pendingAvatarEmpId;
+        e.target.value = '';
+        if (!file || !empId) return;
+        const emp = getStaffById(empId);
+        if (!emp) return;
+        try {
+          toast('正在裁剪并压缩头像...');
+          const compressed = await compressAvatarFile(file);
+          emp.avatar = compressed;
+          saveDB(true);
+          renderAll();
+          if (openDrawerEmpId === emp.id) openEmpDrawer(emp.id);
+          const kb = (Math.round((compressed.length * 0.75) / 102.4) / 10).toFixed(1);
+          toast(`已保存「${emp.name}」头像（压缩至 ${kb} KB）✓`);
+        } catch (err) {
+          toast('头像处理失败：' + (err && err.message ? err.message : '请换一张照片'));
+        }
       });
       $('#backFromReconBtn').addEventListener('click', () => switchView(lastMainView || 'report'));
 
@@ -3764,6 +4448,55 @@
           $$('#patrolFilterGroup .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === next));
           renderPatrol();
         }
+      });
+
+      $('#patrolCatStrip').addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-cat-pick]');
+        if (!tab) return;
+        const picked = tab.dataset.catPick;
+        patrolCategory = (patrolCategory === picked && picked !== '') ? '' : picked;
+        patrolLetter = '';
+        renderPatrol();
+      });
+
+      $('#patrolGroupToggleBtn').addEventListener('click', () => {
+        patrolGrouped = !patrolGrouped;
+        localStorage.setItem(GROUP_MODE_KEY, patrolGrouped ? '1' : '0');
+        renderPatrol();
+      });
+
+      $('#reportCatFilter').addEventListener('change', (e) => {
+        reportCategory = e.target.value;
+        renderReport();
+      });
+
+      $('#addCatBtn').addEventListener('click', () => {
+        const name = $('#newCatInput').value.trim();
+        if (!name) { toast('请输入新分类名称'); return; }
+        const cats = getCategories();
+        if (cats.includes(name)) { toast(`分类「${name}」已存在`); return; }
+        db.categories = [...cats, name];
+        $('#newCatInput').value = '';
+        saveDB(true);
+        renderSettings();
+        toast(`已新建分类「${name}」 ✓`);
+      });
+
+      $('#catMgrList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-cat]');
+        if (!delBtn) return;
+        const targetCat = delBtn.dataset.delCat;
+        const memberCnt = db.staff.filter((s) => getEmpCategory(s) === targetCat).length;
+        if (memberCnt > 0 && !confirm(`分类「${targetCat}」下有 ${memberCnt} 位员工，删除后这些员工将变为「未分类」，确定删除？`)) return;
+        db.categories = getCategories().filter((c) => c !== targetCat);
+        for (const s of db.staff) {
+          if (getEmpCategory(s) === targetCat) s.role = '';
+        }
+        if (patrolCategory === targetCat) patrolCategory = '';
+        if (reportCategory === targetCat) reportCategory = '';
+        saveDB(true);
+        renderAll();
+        toast(`已删除分类「${targetCat}」`);
       });
 
       $('#patrolFilterGroup').addEventListener('click', (e) => {
@@ -3908,7 +4641,7 @@
       $('#addEmpBtn').addEventListener('click', () => {
         const name = $('#newEmpName').value.trim(), role = $('#newEmpRole').value.trim();
         if (!name) { toast('请输入新员工姓名'); return; }
-        db.staff.push({ id: 'emp_' + Date.now().toString(36), name, role, carryOver: 0, active: true });
+        db.staff.push({ id: 'emp_' + Date.now().toString(36), name, role, avatar: '', carryOver: 0, active: true });
         $('#newEmpName').value = ''; $('#newEmpRole').value = '';
         saveDB(true); renderSettings(); toast(`已添加「${name}」`);
       });
@@ -3916,9 +4649,16 @@
       $('#staffManageList').addEventListener('change', (e) => {
         const el = e.target, emp = getStaffById(el.dataset.id);
         if (!emp) return;
-        if (el.classList.contains('emp-edit-name') && el.value.trim()) emp.name = el.value.trim();
-        else if (el.classList.contains('emp-edit-role')) emp.role = el.value.trim();
-        saveDB(true); toast(`已保存「${emp.name}」`);
+        if (el.classList.contains('emp-edit-name') && el.value.trim()) {
+          emp.name = el.value.trim();
+          saveDB(true);
+          toast(`已保存「${emp.name}」`);
+        } else if (el.classList.contains('emp-edit-role')) {
+          emp.role = el.value.trim();
+          saveDB(true);
+          renderSettings();
+          toast(`「${emp.name}」已归入「${emp.role || '未分类'}」`);
+        }
       });
 
       $('#staffManageList').addEventListener('click', (e) => {
