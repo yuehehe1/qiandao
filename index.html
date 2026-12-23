@@ -2070,7 +2070,6 @@
     }
     .dol-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .dol-title { font-size: 13px; font-weight: 650; color: var(--full); }
-    .dol-meta { font-size: 11.5px; color: var(--text-2); line-height: 1.4; }
     .dol-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .drawer-add-btns { display: inline-flex; gap: 4px; flex-wrap: wrap; }
     .btn-swap { background: var(--swap-soft); color: var(--swap); border-color: rgba(110, 75, 158, 0.32); }
@@ -3295,7 +3294,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.41</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.42</button>
         </div>
       </aside>
 
@@ -3306,7 +3305,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.41</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.42</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3542,7 +3541,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.41 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.42 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3861,7 +3860,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.41';
+    const APP_VERSION = 'v3.42';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -5069,9 +5068,6 @@
       const seenInfo = getEmpWalkSeenInfo(empId, patrolDate);
       const liveShift = getLiveShiftState(emp, patrolDate);
       if (seenInfo.any) {
-        if (liveShift && liveShift.code === 'OFF') {
-          return `<span class="emp-status-txt st-IDLE">✓已到·下班</span>`;
-        }
         return `<span class="emp-status-txt st-ON">◆ 已到 ${seenInfo.latest}</span>`;
       }
       if (liveShift) {
@@ -7395,18 +7391,16 @@
       }).join('') : '';
 
       const activeOl = db.openLeaves && db.openLeaves[emp.id];
-      const olAbsentSoFar = activeOl ? Math.max(0, diffDaysUTC(activeOl.startDate, todayStr())) : 0;
+      const olDayNum = activeOl ? Math.max(1, diffDaysUTC(activeOl.startDate, todayStr()) + 1) : 0;
       const openLeaveBannerHtml = activeOl ? `
         <div class="drawer-open-leave">
           <div class="dol-top">
-            <span class="dol-title">连休中 · 归期未定</span>
-            <span class="mono" style="font-size:11.5px;color:var(--full);">自 ${esc(activeOl.startDate)} 起</span>
+            <span class="dol-title">连休中 · 第 ${olDayNum} 天</span>
+            <span class="mono" style="font-size:11.5px;color:var(--text-3);">${esc(activeOl.startDate.slice(5))} 起</span>
           </div>
-          <div class="dol-meta">截至今日之前已缺勤 <strong>${olAbsentSoFar} 天</strong>（含今日为第 ${olAbsentSoFar + 1} 天）${activeOl.note ? ' · 备注：' + esc(activeOl.note) : ''}</div>
           <div class="dol-acts">
-            <button type="button" class="btn btn-sm btn-primary" data-drawer-ol="return-full">今日已返岗 · 自动结算</button>
-            <button type="button" class="btn btn-sm" data-drawer-ol="return-pm">下午返岗(今上午休)</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-drawer-ol="cancel">取消连休</button>
+            <button type="button" class="btn btn-sm btn-primary" data-drawer-ol="return-full">确认已返岗</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-drawer-ol="cancel" style="margin-left:auto;">取消连休</button>
           </div>
         </div>` : '';
 
