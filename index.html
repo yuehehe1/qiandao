@@ -1311,15 +1311,35 @@
     }
     .emp-card.shift-idle { background: transparent; }
 
-    .emp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
-    .emp-name-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .emp-name { font-size: 14.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.01em; }
+    .emp-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .emp-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .emp-name-row { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+    .emp-name { font-size: 14.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.01em; line-height: 1.25; }
+    .emp-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
 
-    /* Signature Crisp Polaroid-Style Mini Portrait (Echoing Reference Aesthetic) */
+    /* Signature Crisp Polaroid-Style Mini Portrait (Spans Both Lines Cleanly) */
     .emp-avatar {
       position: relative;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
       border-radius: 3px;
       padding: 1.5px;
@@ -1432,22 +1452,22 @@
       border-radius: 2px;
     }
 
-    /* Compact Editorial Row 2: Plan-3 Two-Tone Underlined Numerals + Delicate Quota Ring */
-    .quota-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--text-3); min-height: 22px; padding-left: 41px; }
-    .quota-right { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .q-ring { width: 16px; height: 16px; display: block; flex-shrink: 0; transform: rotate(-90deg); }
-    .q-ring-bg { fill: none; stroke: var(--border-strong); stroke-width: 1.9; opacity: 0.65; }
+    /* Right-Corner Delicate Circular Progress Ring */
+    .quota-right { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .q-ring { width: 15px; height: 15px; display: block; flex-shrink: 0; transform: rotate(-90deg); }
+    .q-ring-bg { fill: none; stroke: var(--border-strong); stroke-width: 1.8; opacity: 0.6; }
     .q-ring-fg { fill: none; stroke: var(--accent); stroke-width: 2.1; stroke-linecap: round; transition: stroke-dashoffset 0.2s var(--ease-out), stroke 0.16s; }
     .q-ring-fg.full { stroke: var(--text-2); }
     .q-ring-fg.over { stroke: var(--danger); }
 
     /* Pure Typographic Card Status */
     .emp-status-txt {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 400;
       color: var(--text-3);
       white-space: nowrap;
       flex-shrink: 0;
+      line-height: 1.2;
     }
     .emp-status-txt.st-AM { color: var(--am); font-weight: 600; }
     .emp-status-txt.st-PM { color: var(--pm); font-weight: 600; }
@@ -1458,68 +1478,40 @@
     .emp-status-txt.st-IDLE { color: var(--text-3); font-weight: 400; }
     .emp-status-txt.st-DUTY { color: var(--pm); font-weight: 600; }
 
-    /* Magazine Editorial Two-Tone Underline Date Numerals (ZERO Boxes, ZERO Capsules, ZERO "余X天") */
+    /* Subdued Small Corner Date Marks (ZERO Underline Bars, ZERO Capsules, ZERO Boxes) */
     .card-dates-line {
       display: flex;
-      align-items: flex-end;
-      gap: 11px;
+      align-items: center;
+      gap: 6px;
       min-width: 0;
-      flex: 1;
       overflow: hidden;
       white-space: nowrap;
-      line-height: 1;
-    }
-    .card-dates-line.dense { gap: 7px; }
-    .cd-date {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      min-width: 19px;
-      flex-shrink: 0;
+      line-height: 1.2;
     }
     .cd-n {
       font-family: var(--font-mono);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      line-height: 1;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: -0.01em;
       font-variant-numeric: tabular-nums;
+      opacity: 0.82;
     }
-    .card-dates-line.dense .cd-date { min-width: 16px; }
-    .card-dates-line.dense .cd-n { font-size: 12.5px; }
-    .cd-ul {
-      display: block;
-      width: 100%;
-      height: 2px;
-      border-radius: 1.5px;
-      background: var(--border-strong);
-    }
-    .cd-date.is-cur .cd-ul { height: 2.5px; }
-
-    /* Left-Half Ochre = Morning, Right-Half Slate = Afternoon, Full Terracotta = Full Day, Gold = OT, Plum = Swap */
-    .cd-date.m-AM .cd-ul { background: linear-gradient(90deg, var(--am) 0 50%, var(--border) 50% 100%); }
-    .cd-date.m-PM .cd-ul { background: linear-gradient(90deg, var(--border) 0 50%, var(--pm) 50% 100%); }
-    .cd-date.m-FULL .cd-ul { background: var(--full); }
-    .cd-date.m-OT .cd-ul { background: var(--accent); }
-    .cd-date.m-SWAP .cd-ul { background: var(--swap); }
-
-    .cd-date.m-AM.is-cur .cd-n { color: var(--am); }
-    .cd-date.m-PM.is-cur .cd-n { color: var(--pm); }
-    .cd-date.m-FULL.is-cur .cd-n { color: var(--full); }
-    .cd-date.m-OT.is-cur .cd-n { color: var(--accent); }
-    .cd-date.m-SWAP.is-cur .cd-n { color: var(--swap); }
-
+    .cd-n.m-AM { color: var(--am); }
+    .cd-n.m-PM { color: var(--pm); }
+    .cd-n.m-FULL { color: var(--full); }
+    .cd-n.m-OT { color: var(--accent); }
+    .cd-n.m-SWAP { color: var(--swap); }
+    .cd-n.is-cur { opacity: 1; font-weight: 650; }
     .cd-rem {
       color: var(--text-3);
       font-weight: 400;
       font-size: 11px;
       white-space: nowrap;
       line-height: 1.2;
-      letter-spacing: 0.02em;
+      opacity: 0.62;
     }
-    .cd-rem.over { color: var(--danger); font-weight: 650; }
+    .cd-rem.over { color: var(--danger); font-weight: 600; opacity: 1; font-size: 10.5px; }
 
     /* Inline Segmented Patrol Controls */
     .inline-ctrl {
@@ -3145,7 +3137,6 @@
       .staff-grid, .walk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
       .emp-card { padding: 9px 4px; }
       .emp-avatar { width: 28px; height: 28px; font-size: 11.5px; }
-      .quota-row { padding-left: 37px; }
       .emp-name { font-size: 14px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .charts-grid, .settings-grid { grid-template-columns: 1fr; }
@@ -3197,7 +3188,6 @@
       .commit-input { width: 100%; }
       .emp-card { padding: 9px 2px; }
       .emp-avatar { width: 28px; height: 28px; font-size: 11px; }
-      .quota-row { padding-left: 37px; }
       .emp-name { font-size: 14px; }
     }
 
@@ -3212,10 +3202,9 @@
       .walk-name { font-size: 13.5px; }
       .emp-card { padding: 8px 2px; gap: 5px; }
       .emp-avatar { width: 24px; height: 24px; font-size: 10px; }
-      .quota-row { padding-left: 0; }
       .emp-name { font-size: 13px; }
       .q-ring { width: 15px; height: 15px; }
-      .cd-n { font-size: 12.5px; }
+      .cd-n { font-size: 10.5px; }
       .seg-btn { padding: 4px 7px; font-size: 11.5px; }
       .lkey { min-width: 22px; height: 23px; font-size: 11px; }
       .page-sub { display: none; }
@@ -3289,7 +3278,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.38</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.39</button>
         </div>
       </aside>
 
@@ -3300,7 +3289,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.38</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.39</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3536,7 +3525,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.38 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.39 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3855,7 +3844,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.38';
+    const APP_VERSION = 'v3.39';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4246,7 +4235,14 @@
       '膳食': 'S_0630_1600'
     };
 
-    const DEFAULT_DUTY_ORDER = ['emp_13', 'emp_20', 'emp_21', 'emp_22']; // 孔文娟、雒巧英、马天花、胡海平
+    const DEFAULT_DUTY_ORDER = ['emp_20', 'emp_21', 'emp_22']; // 雒巧英、马天花、胡海平（孔文娟为领班，不参与轮班）
+    const DUTY_EXCLUDED_IDS = new Set(['emp_13']);
+    const DUTY_EXCLUDED_NAMES = new Set(['孔文娟']);
+
+    function isDutyExcludedEmp(emp) {
+      if (!emp) return true;
+      return DUTY_EXCLUDED_IDS.has(emp.id) || DUTY_EXCLUDED_NAMES.has((emp.name || '').trim());
+    }
 
     function parseTimeToMin(hhmm, fallbackMin) {
       const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || '').trim());
@@ -4260,20 +4256,33 @@
       return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
     }
 
+    function getWeekMondayStr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const dow = (dt.getUTCDay() + 6) % 7; // Monday = 0 .. Sunday = 6
+      dt.setUTCDate(dt.getUTCDate() - dow);
+      return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+    }
+
     function getShiftPreset(emp) {
       return (emp && emp.shift && SHIFT_MAP[emp.shift]) ? SHIFT_MAP[emp.shift] : null;
     }
 
     function getDutyRotationPool() {
       const rot = db.dutyRotation || {};
-      const activeIds = new Set(getActiveStaff().map((s) => s.id));
-      let order = Array.isArray(rot.order) ? rot.order.filter((id) => activeIds.has(id)) : [];
-      // Auto-include any active 职工打饭 staff who isn't in order yet
-      const roleStaff = getActiveStaff().filter((s) => getEmpCategory(s) === '职工打饭').map((s) => s.id);
+      const activeStaff = getActiveStaff();
+      const activeMap = new Map(activeStaff.map((s) => [s.id, s]));
+      let order = Array.isArray(rot.order)
+        ? rot.order.filter((id) => activeMap.has(id) && !isDutyExcludedEmp(activeMap.get(id)))
+        : [];
+      // Auto-include any active non-leader 职工打饭 staff who isn't in order yet
+      const roleStaff = activeStaff
+        .filter((s) => getEmpCategory(s) === '职工打饭' && !isDutyExcludedEmp(s))
+        .map((s) => s.id);
       for (const id of roleStaff) {
         if (!order.includes(id)) order.push(id);
       }
-      if (!order.length) order = DEFAULT_DUTY_ORDER.filter((id) => activeIds.has(id));
+      if (!order.length) order = DEFAULT_DUTY_ORDER.filter((id) => activeMap.has(id));
       return order;
     }
 
@@ -4296,8 +4305,9 @@
         let baseIdx = (rot.anchorEmpId && order.includes(rot.anchorEmpId))
           ? order.indexOf(rot.anchorEmpId)
           : Math.max(0, Math.min(order.length - 1, Number(rot.anchorIdx) || 0));
-        const delta = diffDaysUTC(rot.anchorDate, dateStr);
-        const idx = ((baseIdx + delta) % order.length + order.length) % order.length;
+        // Weekly rotation: same person all week (Mon–Sun), advances every Monday
+        const deltaWeeks = Math.round(diffDaysUTC(getWeekMondayStr(rot.anchorDate), getWeekMondayStr(dateStr)) / 7);
+        const idx = ((baseIdx + deltaWeeks) % order.length + order.length) % order.length;
         const emp = getStaffById(order[idx]);
         if (emp) {
           return { emp, source: 'auto', start, end, startMin, endMin, timeText, order };
@@ -4426,6 +4436,13 @@
         parsed.dutyRotation.end = parsed.dutyRotation.end || '19:30';
         if (!Array.isArray(parsed.dutyRotation.order) || !parsed.dutyRotation.order.length) {
           parsed.dutyRotation.order = [...DEFAULT_DUTY_ORDER];
+        } else {
+          parsed.dutyRotation.order = parsed.dutyRotation.order.filter((id) => !DUTY_EXCLUDED_IDS.has(id));
+          if (!parsed.dutyRotation.order.length) parsed.dutyRotation.order = [...DEFAULT_DUTY_ORDER];
+        }
+        if (parsed.dutyRotation.anchorEmpId && DUTY_EXCLUDED_IDS.has(parsed.dutyRotation.anchorEmpId)) {
+          parsed.dutyRotation.anchorEmpId = parsed.dutyRotation.order[0] || '';
+          parsed.dutyRotation.anchorIdx = 0;
         }
         parsed.dutyRotation.overrides = parsed.dutyRotation.overrides || {};
       }
@@ -4811,13 +4828,12 @@
       return `<svg class="q-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="q-ring-bg" cx="9" cy="9" r="${r}"/>${fgHtml}</svg>`;
     }
 
-    // Plan-3 Magazine Editorial Two-Tone Underline Numerals (Zero "余X天" text, compact 4-col friendly!)
-    function buildCardRow2Html(emp, effectivePeriod, previewDays, effQuota, isOver) {
+    // Subdued Small Corner Date Marks (ZERO Underline Bars, ZERO Capsules, ZERO "余X天")
+    function buildCardDatesHtml(emp, effectivePeriod) {
       const empStat = cachedPatrolMonthStats.byEmp[emp.id];
       const rawItems = (empStat && empStat.items) || [];
       const otItems = (empStat && empStat.otItems) || [];
       const swapItems = (empStat && empStat.swapItems) || [];
-      const quota = effQuota || MONTHLY_QUOTA;
 
       const tokens = [];
       for (const it of rawItems) {
@@ -4860,22 +4876,21 @@
       }
 
       const carry = roundHalf(emp.carryOver || 0);
-      const ringHtml = buildQuotaRingHtml(previewDays, quota, isOver);
-
       if (!tokens.length) {
         const emptyTxt = carry > 0 ? `满勤 · 存${fmtCnDays(carry)}` : '满勤';
-        return `<div class="card-dates-line"><span class="cd-rem">${emptyTxt}</span></div><div class="quota-right">${ringHtml}</div>`;
+        return `<span class="cd-rem">${emptyTxt}</span>`;
       }
 
       tokens.sort((a, b) => a.date.localeCompare(b.date));
-      const isDense = tokens.length >= 4;
-
-      const datesHtml = tokens.map((m) =>
-        `<span class="cd-date ${m.cls}${m.isCur ? ' is-cur' : ''}" title="${esc(m.tip)}"><span class="cd-n">${m.num}</span><span class="cd-ul"></span></span>`
+      return tokens.map((m) =>
+        `<span class="cd-n ${m.cls}${m.isCur ? ' is-cur' : ''}" title="${esc(m.tip)}">${m.num}</span>`
       ).join('');
+    }
 
+    function buildCardRingSlotHtml(previewDays, effQuota, isOver) {
+      const quota = effQuota || MONTHLY_QUOTA;
       const overHtml = isOver ? `<span class="cd-rem over">超${fmtCnDays(previewDays - quota)}</span>` : '';
-      return `<div class="card-dates-line${isDense ? ' dense' : ''}">${datesHtml}</div><div class="quota-right">${overHtml}${ringHtml}</div>`;
+      return `${overHtml}${buildQuotaRingHtml(previewDays, quota, isOver)}`;
     }
 
     function buildCardStatusHtml(effectivePeriod, empId) {
@@ -5509,15 +5524,20 @@
       return `
         <div class="emp-card ${statusClass} ${d.shiftIdle ? 'shift-idle' : ''} ${d.isStaged ? 'staged' : ''} ${!patrolUnlocked ? 'clickable' : ''}" data-card-emp="${d.emp.id}">
           ${d.isStaged ? '<span class="staged-badge">待落账</span>' : ''}
-          <div class="emp-head">
-            <div class="emp-name-row">
-              ${buildEmpAvatarHtml(d.emp)}
-              <span class="emp-name">${esc(d.emp.name)}</span>
-              ${showCatMini && catName ? `<span class="emp-cat-mini">${esc(catName)}</span>` : ''}
+          <div class="emp-main">
+            ${buildEmpAvatarHtml(d.emp)}
+            <div class="emp-info">
+              <div class="emp-name-row">
+                <span class="emp-name">${esc(d.emp.name)}</span>
+                ${showCatMini && catName ? `<span class="emp-cat-mini">${esc(catName)}</span>` : ''}
+              </div>
+              <div class="card-dates-line">${buildCardDatesHtml(d.emp, d.effective)}</div>
             </div>
-            <span class="emp-tag-slot">${buildCardStatusHtml(d.effective, d.emp.id)}</span>
+            <div class="emp-side">
+              <span class="emp-tag-slot">${buildCardStatusHtml(d.effective, d.emp.id)}</span>
+              <div class="quota-right">${buildCardRingSlotHtml(d.previewDays, d.effQuota, d.isOver)}</div>
+            </div>
           </div>
-          <div class="quota-row">${buildCardRow2Html(d.emp, d.effective, d.previewDays, d.effQuota, d.isOver)}</div>
           ${ctrlHtml}
         </div>`;
     }
@@ -5564,8 +5584,10 @@
       const tagSlot = card.querySelector('.emp-tag-slot');
       if (tagSlot) tagSlot.innerHTML = buildCardStatusHtml(effective, empId);
 
-      const qRow = card.querySelector('.quota-row');
-      if (qRow) qRow.innerHTML = buildCardRow2Html(emp, effective, previewDays, effQuota, isOver);
+      const datesLine = card.querySelector('.card-dates-line');
+      if (datesLine) datesLine.innerHTML = buildCardDatesHtml(emp, effective);
+      const qRight = card.querySelector('.quota-right');
+      if (qRight) qRight.innerHTML = buildCardRingSlotHtml(previewDays, effQuota, isOver);
 
       card.querySelectorAll('.ic-btn').forEach((btn) => {
         const p = btn.dataset.period;
@@ -5693,7 +5715,7 @@
                   <span class="cat-sec-name">${esc(g.name)}</span>
                   <span class="cat-sec-cnt">${g.items.length}人</span>
                 </div>
-                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo ? (snap.dutyInfo.emp ? (snap.todayAbsentList.some((x) => x.emp.id === snap.dutyInfo.emp.id && (x.period === 'FULL' || x.period === 'PM')) ? `<button type="button" class="cat-sec-duty warn" data-open-duty-picker title="今日晚值班人已休，点此指定替值">晚值：${esc(snap.dutyInfo.emp.name)}(已休·替)</button>` : `<button type="button" class="cat-sec-duty" data-open-duty-picker title="点击调整职工打饭晚值班">晚值：${esc(snap.dutyInfo.emp.name)}</button>`) : `<button type="button" class="cat-sec-duty muted" data-open-duty-picker title="设置职工打饭4人晚班轮值">设晚值</button>`) : ''}<span class="cat-sec-off-cnt">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span></span>
+                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo ? (snap.dutyInfo.emp ? (snap.todayAbsentList.some((x) => x.emp.id === snap.dutyInfo.emp.id && (x.period === 'FULL' || x.period === 'PM')) ? `<button type="button" class="cat-sec-duty warn" data-open-duty-picker title="今日晚值班人已休，点此指定替值">晚值：${esc(snap.dutyInfo.emp.name)}(已休·替)</button>` : `<button type="button" class="cat-sec-duty" data-open-duty-picker title="点击调整职工打饭晚值班">晚值：${esc(snap.dutyInfo.emp.name)}</button>`) : `<button type="button" class="cat-sec-duty muted" data-open-duty-picker title="设置职工打饭每周一轮晚值班">设晚值</button>`) : ''}<span class="cat-sec-off-cnt">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span></span>
               </div>
               <div class="staff-grid">
                 ${g.items.map((d) => renderEmpCardHtml(d, false)).join('')}
@@ -6725,8 +6747,8 @@
         dutyPanelEl.innerHTML = `
           <div class="duty-mgr-box">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span style="font-size:12px;font-weight:650;color:var(--text);">职工打饭 · 晚班轮值（今日：${di.emp ? esc(di.emp.name) : '未指定'}）</span>
-              <button type="button" class="btn btn-sm btn-primary" data-open-duty-picker>指定今日值班</button>
+              <span style="font-size:12px;font-weight:650;color:var(--text);">职工打饭 · 晚班轮值（一周一轮 · 本周：${di.emp ? esc(di.emp.name) : '未指定'}）</span>
+              <button type="button" class="btn btn-sm btn-primary" data-open-duty-picker>指定本周值班</button>
             </div>
             <div class="duty-time-row">
               <span>晚值时间</span>
@@ -7505,7 +7527,7 @@
         const dutyStaff = dutyOrder.map((id) => getStaffById(id)).filter(Boolean);
         const others = ordered.filter((s) => !dutyOrder.includes(s.id));
         const curEmpId = di.emp ? di.emp.id : (dutyOrder[0] || '');
-        const dutyOpts = `<optgroup label="职工打饭轮值组（4人）">` + dutyStaff.map((s) =>
+        const dutyOpts = `<optgroup label="职工打饭轮值组（3人 · 一周一轮，领班不参与）">` + dutyStaff.map((s) =>
           `<option value="${s.id}" ${s.id === curEmpId ? 'selected' : ''}>${esc(s.name)}</option>`
         ).join('') + `</optgroup>` + (others.length ? `<optgroup label="其他部门临时顶班">` + others.map((s) =>
           `<option value="${s.id}" ${s.id === curEmpId ? 'selected' : ''}>${esc(s.name)}${getEmpCategory(s) ? '（' + esc(getEmpCategory(s)) + '）' : ''}</option>`
@@ -7534,12 +7556,12 @@
           <div class="field">
             <label>轮班方式</label>
             <div class="drawer-period-ctrl cols-2" data-qm-group="dutyscope">
-              <button type="button" class="dp-seg ${defaultScope === 'ANCHOR' ? 'sel-PM' : ''}" data-qm-val="ANCHOR">从此日起自动轮班</button>
+              <button type="button" class="dp-seg ${defaultScope === 'ANCHOR' ? 'sel-PM' : ''}" data-qm-val="ANCHOR">从本周起每周一轮</button>
               <button type="button" class="dp-seg ${defaultScope === 'OVERRIDE' ? 'sel-PM' : ''}" data-qm-val="OVERRIDE">仅改今天(临时替值)</button>
             </div>
           </div>
           <div style="font-size:11.5px;color:var(--text-3);line-height:1.45;">
-            轮值顺序：${esc(orderPreview)}（可在「名册与同步 → 班次」调整顺序）
+            每周一轮顺序：${esc(orderPreview)}（孔文娟领班不参与，可在「名册与同步 → 班次」调序）
           </div>`;
       } else {
         $('#quickModalTitle').textContent = '快捷登记调班';
@@ -7629,7 +7651,7 @@
           saveDB(true);
           closeQuickActionModal();
           renderAll();
-          toast(`已设「${emp.name}」今日晚值班，明日起自动轮转 ✓`);
+          toast(`已设「${emp.name}」本周晚值班，下周一起每周自动轮转 ✓`);
         } else {
           rot.overrides = rot.overrides || {};
           rot.overrides[patrolDate] = emp.id;
