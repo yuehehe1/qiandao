@@ -2057,6 +2057,21 @@
     .dp-seg.sel-OT { background: var(--ok); color: #FFF; font-weight: 600; }
     .dp-seg.sel-SWAP { background: var(--swap); color: #FFF; font-weight: 600; }
     .drawer-period-ctrl.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .drawer-period-ctrl.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .drawer-open-leave {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(185, 74, 59, 0.32);
+      border-left: 3px solid var(--full);
+      background: var(--full-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dol-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .dol-title { font-size: 13px; font-weight: 650; color: var(--full); }
+    .dol-meta { font-size: 11.5px; color: var(--text-2); line-height: 1.4; }
+    .dol-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .drawer-add-btns { display: inline-flex; gap: 4px; flex-wrap: wrap; }
     .btn-swap { background: var(--swap-soft); color: var(--swap); border-color: rgba(110, 75, 158, 0.32); }
     .btn-swap:hover { background: var(--swap); color: #FFF; border-color: var(--swap); }
@@ -3278,7 +3293,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.39</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.40</button>
         </div>
       </aside>
 
@@ -3289,7 +3304,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.39</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.40</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3525,7 +3540,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.39 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.40 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3844,7 +3859,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.39';
+    const APP_VERSION = 'v3.40';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4446,6 +4461,9 @@
         }
         parsed.dutyRotation.overrides = parsed.dutyRotation.overrides || {};
       }
+      if (!parsed.openLeaves || typeof parsed.openLeaves !== 'object') {
+        parsed.openLeaves = {};
+      }
       if (!parsed.walkChecks || typeof parsed.walkChecks !== 'object') {
         parsed.walkChecks = {};
       }
@@ -4658,11 +4676,114 @@
       return s;
     }
 
+    function enumerateDatesUTC(fromDate, toDate) {
+      if (!fromDate || !toDate || fromDate > toDate) return [];
+      const res = [];
+      const [y1, m1, d1] = fromDate.split('-').map(Number);
+      const [y2, m2, d2] = toDate.split('-').map(Number);
+      const cur = new Date(Date.UTC(y1, m1 - 1, d1));
+      const end = new Date(Date.UTC(y2, m2 - 1, d2));
+      let guard = 0;
+      while (cur <= end && guard < 400) {
+        res.push(`${cur.getUTCFullYear()}-${pad2(cur.getUTCMonth() + 1)}-${pad2(cur.getUTCDate())}`);
+        cur.setUTCDate(cur.getUTCDate() + 1);
+        guard++;
+      }
+      return res;
+    }
+
+    function getOpenLeaveForEmp(empId, dateStr) {
+      const ol = db.openLeaves && db.openLeaves[empId];
+      if (!ol || !ol.startDate) return null;
+      if (dateStr && dateStr < ol.startDate) return null;
+      const refDate = dateStr || todayStr();
+      const dayNum = Math.max(1, diffDaysUTC(ol.startDate, refDate) + 1);
+      return { ...ol, dayNum };
+    }
+
+    function startOpenLeave(empId, startDate, note) {
+      const emp = getStaffById(empId);
+      if (!emp) return;
+      db.openLeaves = db.openLeaves || {};
+      db.openLeaves[empId] = {
+        startDate: startDate || patrolDate,
+        note: (note || '').trim() || '归期未定连休',
+        ts: new Date().toISOString()
+      };
+      clearEmpWalkConflict(empId, startDate || patrolDate, 'FULL');
+      if (stagedChanges[empId] !== undefined) delete stagedChanges[empId];
+      saveDB(true);
+    }
+
+    function endOpenLeaveAndSettle(empId, returnDate, returnPmOnly = false) {
+      const emp = getStaffById(empId);
+      const ol = db.openLeaves && db.openLeaves[empId];
+      if (!emp || !ol) return null;
+      const retDate = returnDate || todayStr();
+      const prevDay = shiftDate(retDate, -1);
+      const fullDates = ol.startDate <= prevDay ? enumerateDatesUTC(ol.startDate, prevDay) : [];
+      const baseNote = `连休返岗结算（${ol.startDate.slice(5)}起）${ol.note ? ' · ' + ol.note : ''}`;
+      let totalAbsent = 0;
+
+      // Delete openLeave first so getActiveLeavesForDate checks only real ledger entries
+      delete db.openLeaves[empId];
+
+      for (const d of fullDates) {
+        const existing = getActiveLeavesForDate(d)[empId];
+        if (!existing) {
+          appendLedgerEntry({
+            type: 'LEAVE', date: d, empId, empName: emp.name,
+            period: 'FULL', delta: 1, note: baseNote
+          });
+          clearEmpWalkConflict(empId, d, 'FULL');
+          totalAbsent = roundHalf(totalAbsent + 1);
+        } else {
+          totalAbsent = roundHalf(totalAbsent + (PERIOD_DAYS[existing.period] || 0));
+        }
+      }
+
+      if (returnPmOnly && retDate >= ol.startDate) {
+        const existingRet = getActiveLeavesForDate(retDate)[empId];
+        if (!existingRet) {
+          appendLedgerEntry({
+            type: 'LEAVE', date: retDate, empId, empName: emp.name,
+            period: 'AM', delta: 0.5, note: `连休下午返岗（上午休）${ol.note ? ' · ' + ol.note : ''}`
+          });
+          clearEmpWalkConflict(empId, retDate, 'AM');
+          totalAbsent = roundHalf(totalAbsent + 0.5);
+        }
+      }
+
+      if (stagedChanges[empId] !== undefined) delete stagedChanges[empId];
+      saveDB(true);
+      return { totalAbsent, startDate: ol.startDate, returnDate: retDate };
+    }
+
     function getActiveLeavesForDate(dateStr) {
       const reversed = getReversedSet();
       const map = {};
       for (const e of db.ledger) {
         if (e.type === 'LEAVE' && e.date === dateStr && !reversed.has(e.seq)) map[e.empId] = e;
+      }
+      if (db.openLeaves) {
+        for (const [empId, ol] of Object.entries(db.openLeaves)) {
+          if (!ol || !ol.startDate || dateStr < ol.startDate) continue;
+          if (map[empId]) continue;
+          const emp = getStaffById(empId);
+          if (!emp || emp.active === false) continue;
+          map[empId] = {
+            type: 'LEAVE',
+            date: dateStr,
+            empId,
+            empName: emp.name,
+            period: 'FULL',
+            delta: 1,
+            note: ol.note || '归期未定连休',
+            isOpenLeave: true,
+            openStart: ol.startDate,
+            openDayNum: diffDaysUTC(ol.startDate, dateStr) + 1
+          };
+        }
       }
       return map;
     }
@@ -4725,6 +4846,33 @@
           if (ds.startsWith(ym) && hasWalkChecksOnDate(ds)) patrolledDays.add(ds);
         }
       }
+      // Reflect ongoing open-ended leaves up to today (without double-counting formal ledger entries)
+      if (db.openLeaves) {
+        const [yNum, mNum] = ym.split('-').map(Number);
+        const ymStart = `${ym}-01`;
+        const ymEnd = `${ym}-${pad2(daysInMonth(yNum, mNum))}`;
+        const today = todayStr();
+        const capEnd = ymEnd < today ? ymEnd : today;
+        if (ymStart <= capEnd) {
+          for (const [empId, ol] of Object.entries(db.openLeaves)) {
+            if (!ol || !ol.startDate || ol.startDate > capEnd) continue;
+            const emp = getStaffById(empId);
+            if (!emp || emp.active === false) continue;
+            const fromD = ol.startDate > ymStart ? ol.startDate : ymStart;
+            const slot = ensureEmp(empId);
+            const existingDates = new Set(slot.items.map((it) => it.date));
+            for (const d of enumerateDatesUTC(fromD, capEnd)) {
+              if (existingDates.has(d)) continue;
+              slot.days = roundHalf(slot.days + 1);
+              slot.items.push({ date: d, period: 'FULL', seq: null, note: ol.note || '连休(归期未定)', ts: ol.ts || '', isOpenLeave: true });
+              const dNum = parseInt(d.slice(8, 10), 10);
+              byDay[dNum] = roundHalf((byDay[dNum] || 0) + 1);
+              byWeekday[getWeekday(d)] = roundHalf(byWeekday[getWeekday(d)] + 1);
+            }
+          }
+        }
+      }
+
       return { byEmp, byDay, byWeekday, patrolledDays };
     }
 
@@ -4830,6 +4978,10 @@
 
     // Subdued Small Corner Date Marks (ZERO Underline Bars, ZERO Capsules, ZERO "余X天")
     function buildCardDatesHtml(emp, effectivePeriod) {
+      const ol = getOpenLeaveForEmp(emp.id, patrolDate);
+      if (ol && effectivePeriod === 'FULL') {
+        return `<span class="cd-n m-FULL is-cur" title="归期未定连休 · ${esc(ol.note || '')}">${ol.startDate.slice(5).replace('-', '/')}起 · 归期未定</span>`;
+      }
       const empStat = cachedPatrolMonthStats.byEmp[emp.id];
       const rawItems = (empStat && empStat.items) || [];
       const otItems = (empStat && empStat.otItems) || [];
@@ -4896,6 +5048,10 @@
     function buildCardStatusHtml(effectivePeriod, empId) {
       const hasOtToday = Boolean(cachedActiveExtras.otByEmp[empId]?.length);
       const hasSwapToday = Boolean(cachedActiveExtras.swapByEmp[empId]?.length);
+      const ol = getOpenLeaveForEmp(empId, patrolDate);
+      if (ol && effectivePeriod === 'FULL') {
+        return `<span class="emp-status-txt st-FULL">连休第${ol.dayNum}天</span>`;
+      }
       if (effectivePeriod !== 'NONE') {
         const suffix = hasSwapToday ? '·调' : (hasOtToday ? '·加' : '');
         return `<span class="emp-status-txt st-${effectivePeriod}">${PERIOD_LABEL[effectivePeriod]}${suffix}</span>`;
@@ -5765,6 +5921,19 @@
         const prevPeriod = prevEntry ? prevEntry.period : 'NONE';
         if (nextPeriod === prevPeriod) continue;
 
+        if (prevEntry && prevEntry.isOpenLeave) {
+          const res = endOpenLeaveAndSettle(empId, patrolDate, nextPeriod === 'AM');
+          if (nextPeriod === 'PM' || nextPeriod === 'FULL') {
+            appendLedgerEntry({
+              type: 'LEAVE', date: patrolDate, empId, empName,
+              period: nextPeriod, delta: PERIOD_DAYS[nextPeriod],
+              note: note || `连休调整为「${PERIOD_LABEL[nextPeriod]}」`
+            });
+          } else if (res) {
+            toast(`「${empName}」已返岗，中途共缺勤 ${fmtCnDays(res.totalAbsent, '0天')}，已自动落账 ✓`);
+          }
+          continue;
+        }
         if (prevEntry) {
           appendLedgerEntry({
             type: 'REVERSAL', date: patrolDate, empId, empName,
@@ -5974,8 +6143,14 @@
         subHtml = `<span class="walk-lit-dot"></span><span>已到 ${esc(x.seenTime)}${endHint}</span>`;
         subCls = 's-seen';
       } else if (x.bucket === 'leave') {
-        subText = x.gate.canCheck ? `${PERIOD_LABEL[x.lvPeriod]} · 点此销假` : PERIOD_LABEL[x.lvPeriod];
-        subCls = `s-lv-${x.lvPeriod}`;
+        const olInfo = getOpenLeaveForEmp(x.emp.id, patrolDate);
+        if (olInfo) {
+          subText = x.gate.canCheck ? `连休第${olInfo.dayNum}天 · 点此返岗结算` : `连休第${olInfo.dayNum}天`;
+          subCls = 's-lv-FULL';
+        } else {
+          subText = x.gate.canCheck ? `${PERIOD_LABEL[x.lvPeriod]} · 点此销假` : PERIOD_LABEL[x.lvPeriod];
+          subCls = `s-lv-${x.lvPeriod}`;
+        }
       } else if (x.bucket === 'off') {
         subText = x.gate.label;
         subCls = '';
@@ -6287,14 +6462,21 @@
         || (walkRound === 'AM' && lvEntry.period === 'AM')
         || (walkRound === 'PM' && lvEntry.period === 'PM')
       );
+      let settledOpenRes = null;
       if (conflictsRound) {
-        if (!confirm(`「${emp.name}」今日已登记「${PERIOD_LABEL[lvEntry.period]}」，确认本人已到岗并自动撤销该休假？`)) return;
-        appendLedgerEntry({
-          type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
-          period: lvEntry.period, delta: -PERIOD_DAYS[lvEntry.period],
-          refSeq: lvEntry.seq, note: '现场巡查见本人到岗，撤销休假'
-        });
-        if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+        if (lvEntry.isOpenLeave) {
+          const estDays = Math.max(0, diffDaysUTC(lvEntry.openStart, patrolDate));
+          if (!confirm(`「${emp.name}」自 ${lvEntry.openStart.slice(5)} 起连休（中途缺勤 ${estDays} 天），确认今日已返岗并自动补记缺勤天数？`)) return;
+          settledOpenRes = endOpenLeaveAndSettle(emp.id, patrolDate, false);
+        } else {
+          if (!confirm(`「${emp.name}」今日已登记「${PERIOD_LABEL[lvEntry.period]}」，确认本人已到岗并自动撤销该休假？`)) return;
+          appendLedgerEntry({
+            type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
+            period: lvEntry.period, delta: -PERIOD_DAYS[lvEntry.period],
+            refSeq: lvEntry.seq, note: '现场巡查见本人到岗，撤销休假'
+          });
+          if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+        }
       }
 
       const now = new Date();
@@ -6314,7 +6496,11 @@
       } else if (roomExp.length > 1 && roomExp.every((x) => x.isSeen)) {
         celebrateWalkCompletion(empCat || '本组');
       }
-      if (conflictsRound) toast(`已撤销「${emp.name}」休假并同步为到岗 ✓`);
+      if (settledOpenRes) {
+        toast(`「${emp.name}」已返岗！自 ${settledOpenRes.startDate.slice(5)} 起中途共缺勤 ${fmtCnDays(settledOpenRes.totalAbsent, '0天')}，已自动入账 ✓`);
+      } else if (conflictsRound) {
+        toast(`已撤销「${emp.name}」休假并同步为到岗 ✓`);
+      }
     }
 
     function markWalkRoomAllSeen(catKey) {
@@ -7208,15 +7394,33 @@
           </div>`;
       }).join('') : '';
 
+      const activeOl = db.openLeaves && db.openLeaves[emp.id];
+      const olAbsentSoFar = activeOl ? Math.max(0, diffDaysUTC(activeOl.startDate, todayStr())) : 0;
+      const openLeaveBannerHtml = activeOl ? `
+        <div class="drawer-open-leave">
+          <div class="dol-top">
+            <span class="dol-title">连休中 · 归期未定</span>
+            <span class="mono" style="font-size:11.5px;color:var(--full);">自 ${esc(activeOl.startDate)} 起</span>
+          </div>
+          <div class="dol-meta">截至今日之前已缺勤 <strong>${olAbsentSoFar} 天</strong>（含今日为第 ${olAbsentSoFar + 1} 天）${activeOl.note ? ' · 备注：' + esc(activeOl.note) : ''}</div>
+          <div class="dol-acts">
+            <button type="button" class="btn btn-sm btn-primary" data-drawer-ol="return-full">今日已返岗 · 自动结算</button>
+            <button type="button" class="btn btn-sm" data-drawer-ol="return-pm">下午返岗(今上午休)</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-drawer-ol="cancel">取消连休</button>
+          </div>
+        </div>` : '';
+
       const addBtnsHtml = canEdit ? `
         <div class="drawer-add-btns">
           <button type="button" class="btn btn-sm ${drawerAddMode === 'LEAVE' ? 'btn-accent' : ''}" data-drawer-act="mode-leave">+ 休假</button>
+          ${!activeOl ? `<button type="button" class="btn btn-sm btn-danger" data-drawer-ol="start">+ 连休(未定)</button>` : ''}
           <button type="button" class="btn btn-sm ${drawerAddMode === 'OVERTIME' ? 'btn-ok' : ''}" data-drawer-act="mode-ot">+ 加班</button>
           <button type="button" class="btn btn-sm ${drawerAddMode === 'SWAP' ? 'btn-swap' : ''}" data-drawer-act="mode-swap">+ 调班</button>
         </div>` : '';
 
       $('#drawerBody').innerHTML = `
         ${avatarBarHtml}
+        ${openLeaveBannerHtml}
         ${profileGridHtml}
 
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
@@ -7511,10 +7715,11 @@
           </div>
           <div class="field">
             <label>休假时段</label>
-            <div class="drawer-period-ctrl" data-qm-group="walkleave">
+            <div class="drawer-period-ctrl cols-4" data-qm-group="walkleave">
               <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'AM' ? 'sel-AM' : ''}" data-qm-val="AM">上午休</button>
               <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'PM' ? 'sel-PM' : ''}" data-qm-val="PM">下午休</button>
               <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'FULL' ? 'sel-FULL' : ''}" data-qm-val="FULL">全天休</button>
+              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'OPEN' ? 'sel-FULL' : ''}" data-qm-val="OPEN">归期未定</button>
             </div>
           </div>
           <div class="field">
@@ -7609,9 +7814,16 @@
       if (quickModalMode === 'WALK_LEAVE') {
         const emp = getStaffById(quickWalkLeaveEmpId);
         if (!emp) return;
-        const note = ($('#qmNoteInput')?.value || '').trim() || '现场巡查未见记休';
+        const note = ($('#qmNoteInput')?.value || '').trim() || (quickWalkLeavePeriod === 'OPEN' ? '归期未定连休' : '现场巡查未见记休');
+        if (quickWalkLeavePeriod === 'OPEN') {
+          startOpenLeave(emp.id, patrolDate, note);
+          closeQuickActionModal();
+          renderAll();
+          toast(`已开启「${emp.name}」连休（${patrolDate.slice(5)}起，返岗时自动结算缺勤天数）✓`);
+          return;
+        }
         const existing = getActiveLeavesForDate(patrolDate)[emp.id];
-        if (existing) {
+        if (existing && !existing.isOpenLeave) {
           appendLedgerEntry({
             type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
             period: existing.period, delta: -PERIOD_DAYS[existing.period],
@@ -8641,7 +8853,8 @@
           grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-PM' : ''); });
         } else if (grp.dataset.qmGroup === 'walkleave') {
           quickWalkLeavePeriod = val;
-          grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-' + val : ''); });
+          const selCls = val === 'OPEN' ? ' sel-FULL' : ' sel-' + val;
+          grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? selCls : ''); });
         }
       });
 
@@ -8668,6 +8881,42 @@
           drawerRevokeSeq = null;
           openEmpDrawer(emp.id, { preserveState: true });
           return;
+        }
+
+        const olBtn = e.target.closest('[data-drawer-ol]');
+        if (olBtn) {
+          const act = olBtn.dataset.drawerOl;
+          if (act === 'return-full' || act === 'return-pm') {
+            const ol = db.openLeaves && db.openLeaves[emp.id];
+            if (!ol) return;
+            const retDate = todayStr();
+            const estDays = Math.max(0, diffDaysUTC(ol.startDate, retDate)) + (act === 'return-pm' ? 0.5 : 0);
+            const label = act === 'return-pm' ? '今日下午返岗（上午计半天休）' : '今日全天返岗';
+            if (!confirm(`确认「${emp.name}」${label}？系统将自动补记自 ${ol.startDate} 起共 ${fmtCnDays(estDays, '0天')} 缺勤流水。`)) return;
+            const res = endOpenLeaveAndSettle(emp.id, retDate, act === 'return-pm');
+            renderAll();
+            openEmpDrawer(emp.id, { preserveState: true });
+            if (res) toast(`「${emp.name}」已返岗！中途共缺勤 ${fmtCnDays(res.totalAbsent, '0天')}，已自动入账 ✓`);
+            return;
+          }
+          if (act === 'cancel') {
+            if (!confirm(`取消「${emp.name}」的连休状态（不生成缺勤流水）？`)) return;
+            if (db.openLeaves) delete db.openLeaves[emp.id];
+            saveDB(true);
+            renderAll();
+            openEmpDrawer(emp.id, { preserveState: true });
+            toast(`已取消「${emp.name}」连休状态`);
+            return;
+          }
+          if (act === 'start') {
+            const note = prompt(`开启「${emp.name}」归期未定连休（起始日期：${patrolDate}）\n可填写原因（选填，如家里有事/病假）：`, '');
+            if (note === null) return;
+            startOpenLeave(emp.id, patrolDate, note);
+            renderAll();
+            openEmpDrawer(emp.id, { preserveState: true });
+            toast(`已开启「${emp.name}」连休（${patrolDate.slice(5)}起，返岗时自动结算）✓`);
+            return;
+          }
         }
 
         if (!drawerUnlocked) return;
