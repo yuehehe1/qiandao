@@ -3391,7 +3391,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.3</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.4</button>
         </div>
       </aside>
 
@@ -3452,6 +3452,7 @@
                 <button type="button" class="walk-tab" data-walk-filter="unseen">未见 <span class="walk-tab-num" id="cntWalkUnseen">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="seen">已到 <span class="walk-tab-num" id="cntWalkSeen">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="leave">请假 <span class="walk-tab-num" id="cntWalkLeave">0</span></button>
+                <button type="button" class="walk-tab" data-walk-filter="upcoming" id="walkUpcomingFilterBtn" style="display:none;">未到班 <span class="walk-tab-num" id="cntWalkUpcoming">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="off" id="walkOffFilterBtn" style="display:none;">无班 <span class="walk-tab-num" id="cntWalkOff">0</span></button>
               </div>
             </div>
@@ -3746,7 +3747,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.3 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.4 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -3961,7 +3962,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v4.3';
+    const APP_VERSION = 'v4.4';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -5110,8 +5111,9 @@
         }
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
         const seenCnt = snap.seenExpected.length;
-        const lvCnt = snap.leaveItems.length;
-        const note = `${rName}完成：应到 ${snap.scheduledItems.length} 人，已到 ${seenCnt} 人，请假 ${lvCnt} 人`;
+        const lvCnt = snap.dueLeave.length;
+        const upTail = snap.upcomingItems.length ? `，未到班 ${snap.upcomingItems.length} 人` : '';
+        const note = `${rName}完成：应到 ${snap.dueScheduled.length} 人，已到 ${seenCnt} 人，请假 ${lvCnt} 人${upTail}`;
         appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note });
         saveDB(true);
         renderAll();
@@ -5292,7 +5294,7 @@
         const walkCtx = {
           started: walkStarted,
           seenTime: wItem ? wItem.seenTime : '',
-          isUnseen: Boolean(wItem && wItem.bucket === 'expected' && !wItem.isSeen)
+          isUnseen: Boolean(wItem && wItem.bucket === 'expected' && wItem.gate.code !== 'BEFORE' && !wItem.isSeen)
         };
         const hasSeenToday = (walkStarted ? Boolean(walkCtx.seenTime) : seenInfo.any) && effective === 'NONE';
         if (hasSeenToday) cntWalkSeen++;
@@ -5420,20 +5422,26 @@
       const dutyActive = snap.isViewingToday && (patrolFilter === 'onduty' || patrolFilter === 'unseen');
       const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
       const dutyLbl = !snap.isViewingToday ? '全员在职' : (wStarted ? `${rName}进度` : '此刻应在岗');
-      const wLvCnt = wSnap ? wSnap.leaveItems.length : 0;
-      const wSchedCnt = wSnap ? wSnap.scheduledItems.length : snap.activeStaff.length;
+      const wDueLv = wSnap ? wSnap.dueLeave.length : 0;
+      const wDueSched = wSnap ? wSnap.dueScheduled.length : snap.cntOnDuty;
+      const wUpCnt = wSnap ? wSnap.upcomingItems.length : 0;
+      const wNextTxt = wSnap && wSnap.nextStartLabel ? wSnap.nextStartLabel : '';
       const dutyNumHtml = !snap.isViewingToday
         ? `${snap.activeStaff.length}<span class="sr-kpi-unit">人</span>`
         : (wStarted
-            ? `${wSnap.seenExpected.length}<span class="sr-kpi-unit">/ ${wSchedCnt}应到</span>`
-            : `${snap.cntOnDuty}<span class="sr-kpi-unit">/ ${snap.activeStaff.length}人</span>`);
+            ? `${wSnap.seenExpected.length}<span class="sr-kpi-unit">/ ${wDueSched}应到</span>`
+            : `${snap.cntOnDuty}<span class="sr-kpi-unit">人</span>`);
       const dutySub = !snap.isViewingToday
         ? '点击查看全员'
         : (wStarted
             ? (wUnseen > 0
-                ? `<span class="sr-kpi-walk-link" data-go-walk="unseen">未见 ${wUnseen} · 请假 ${wLvCnt} ›</span>`
-                : `<span class="sr-kpi-walk-link" data-go-walk="expected">请假 ${wLvCnt}人 · 已齐 ✓</span>`)
-            : `<span class="sr-kpi-walk-link" data-go-walk="expected">去现场巡查 ›</span>`);
+                ? `<span class="sr-kpi-walk-link" data-go-walk="unseen">未见 ${wUnseen} · 请假 ${wDueLv}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}` : ''} ›</span>`
+                : `<span class="sr-kpi-walk-link" data-go-walk="expected">请假 ${wDueLv}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}人` : ' · 已齐 ✓'}</span>`)
+            : (wUpCnt > 0
+                ? `<span class="sr-kpi-walk-link" data-go-walk="expected">${wNextTxt}再来${wUpCnt}人 · 去巡查 ›</span>`
+                : (wDueLv > 0
+                    ? `<span class="sr-kpi-walk-link" data-go-walk="expected">本班请假 ${wDueLv}人 · 去巡查 ›</span>`
+                    : `<span class="sr-kpi-walk-link" data-go-walk="expected">去现场巡查 ›</span>`)));
 
       const usedActive = patrolFilter === 'used';
       const usedSub = snap.todayAbsentList.length
@@ -6341,14 +6349,26 @@
       });
 
       const expectedItems = items.filter((x) => x.bucket === 'expected');
-      const openExpected = expectedItems.filter((x) => x.gate.canCheck);
-      const seenExpected = expectedItems.filter((x) => x.isSeen);
-      const unseenExpected = expectedItems.filter((x) => !x.isSeen);
       const leaveItems = items.filter((x) => x.bucket === 'leave');
       const scheduledItems = items.filter((x) => x.bucket === 'expected' || x.bucket === 'leave');
+      const dueExpected = expectedItems.filter((x) => x.gate.code !== 'BEFORE');
+      const dueLeave = leaveItems.filter((x) => x.gate.code !== 'BEFORE');
+      const dueScheduled = scheduledItems.filter((x) => x.gate.code !== 'BEFORE');
+      const upcomingItems = scheduledItems.filter((x) => x.gate.code === 'BEFORE');
+      const upcomingExpected = expectedItems.filter((x) => x.gate.code === 'BEFORE');
+      const nextStartMin = upcomingItems.length ? Math.min(...upcomingItems.map((x) => x.gate.startMin)) : 0;
+      const nextStartLabel = nextStartMin ? fmtMinHHMM(nextStartMin) : '';
+      const openExpected = dueExpected.filter((x) => x.gate.canCheck);
+      const seenExpected = dueExpected.filter((x) => x.isSeen);
+      const unseenExpected = dueExpected.filter((x) => !x.isSeen);
       const offItems = items.filter((x) => x.bucket === 'off');
 
-      return { items, scheduledItems, expectedItems, openExpected, seenExpected, unseenExpected, leaveItems, offItems, dutyInfo };
+      return {
+        items, scheduledItems, dueScheduled, expectedItems, dueExpected,
+        upcomingItems, upcomingExpected, nextStartLabel,
+        openExpected, seenExpected, unseenExpected,
+        leaveItems, dueLeave, offItems, dutyInfo
+      };
     }
 
     function renderWalkCardHtml(x) {
@@ -6440,14 +6460,15 @@
 
       const snap = getWalkSnapshot();
       const roundLabel = walkRound === 'AM' ? '早中巡查' : '晚班巡查';
-      const schedTotal = snap.scheduledItems.length;
-      const expTotal = snap.expectedItems.length;
+      const dueSchedTotal = snap.dueScheduled.length;
+      const dueExpTotal = snap.dueExpected.length;
       const openCnt = snap.openExpected.length;
       const seenCnt = snap.seenExpected.length;
       const remCnt = snap.unseenExpected.length;
-      const lvCnt = snap.leaveItems.length;
-      const pct = expTotal > 0 ? Math.min(100, Math.round((seenCnt / expTotal) * 100)) : (schedTotal > 0 ? 100 : 0);
-      const isAllDone = schedTotal > 0 && remCnt === 0;
+      const dueLvCnt = snap.dueLeave.length;
+      const upCnt = snap.upcomingItems.length;
+      const pct = dueExpTotal > 0 ? Math.min(100, Math.round((seenCnt / dueExpTotal) * 100)) : (dueSchedTotal > 0 ? 100 : 0);
+      const isAllDone = dueSchedTotal > 0 && remCnt === 0;
       const tStr = todayStr();
       const isPast = patrolDate < tStr;
       const isFuture = patrolDate > tStr;
@@ -6466,31 +6487,25 @@
         statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>`;
       } else if (isPast) {
         statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看或补记假</span>`;
-      } else if (expTotal > 0 && openCnt === 0) {
-        const beforeItems = snap.expectedItems.filter((x) => x.gate.code === 'BEFORE');
-        if (beforeItems.length === expTotal) {
-          const minStart = Math.min(...beforeItems.map((x) => x.gate.startMin));
-          statusNote = `<span class="walk-hero-closed">· 未到班，${fmtMinHHMM(minStart)} 开启点到</span>`;
-        } else {
-          statusNote = `<span class="walk-hero-closed">· 当前非在班时段，暂不可点到</span>`;
-        }
+      } else if (dueSchedTotal === 0 && upCnt > 0) {
+        statusNote = `<span class="walk-hero-closed">· 未到班，${snap.nextStartLabel} 起陆续上班（${upCnt}人）</span>`;
+      } else if (upCnt > 0) {
+        statusNote = `<span>· ${snap.nextStartLabel} 再来 ${upCnt} 人（本班共 ${snap.scheduledItems.length} 人）</span>`;
       } else {
-        statusNote = `<span>· 实需到岗 ${expTotal} 人${openCnt !== expTotal ? `（当前可点 ${openCnt} 人）` : ''}</span>`;
+        statusNote = `<span>· 本班全员已到上班点</span>`;
       }
 
       let headlineTail = '';
-      if (isAllDone) {
-        headlineTail = `<span class="walk-hero-rem done">· 已齐</span>`;
-      } else if (isFuture) {
+      if (isFuture) {
         headlineTail = `<span class="walk-hero-closed">· 未到日期</span>`;
+      } else if (dueSchedTotal === 0 && upCnt > 0) {
+        headlineTail = `<span class="walk-hero-closed">· ${snap.nextStartLabel}开班</span>`;
+      } else if (isAllDone) {
+        headlineTail = `<span class="walk-hero-rem done">· ${upCnt > 0 ? '当前已齐' : '已齐'}</span>`;
       } else if (isPast) {
         headlineTail = seenCnt === 0
           ? `<span class="walk-hero-closed">· 当日未巡查</span>`
           : `<span class="walk-hero-rem">· 未见 ${remCnt}人</span>`;
-      } else if (openCnt === 0 && expTotal > 0) {
-        headlineTail = seenCnt === 0
-          ? `<span class="walk-hero-closed">· 未到班</span>`
-          : `<span class="walk-hero-closed">· 未见 ${remCnt}人</span>`;
       } else {
         headlineTail = `<span class="walk-hero-rem">· 未见 ${remCnt}人</span>`;
       }
@@ -6505,11 +6520,11 @@
         </div>
         <div class="walk-hero-info">
           <div class="walk-hero-stat">
-            <span class="wh-m">应到 <strong class="walk-hero-num">${schedTotal}</strong></span>
+            <span class="wh-m">应到 <strong class="walk-hero-num">${dueSchedTotal}</strong></span>
             <span class="wh-sep">·</span>
             <span class="wh-m">已到 <strong class="walk-hero-num ${isAllDone ? 'done' : ''}">${seenCnt}</strong></span>
             <span class="wh-sep">·</span>
-            <span class="wh-m ${lvCnt > 0 ? 'is-lv' : ''}">请假 <strong class="walk-hero-num">${lvCnt}</strong></span>
+            <span class="wh-m ${dueLvCnt > 0 ? 'is-lv' : ''}">请假 <strong class="walk-hero-num">${dueLvCnt}</strong></span>
             ${headlineTail}
           </div>
           <div class="walk-hero-eyebrow">
@@ -6518,20 +6533,24 @@
           </div>
         </div>`;
 
-      // "应到" always includes BOTH on-duty and on-leave scheduled staff (never strips leave staff out!)
-      $('#cntWalkExpected').textContent = schedTotal;
+      // "应到" strictly reflects people whose shift has ALREADY started (including on-leave); upcoming shifts sit in "未到班"
+      $('#cntWalkExpected').textContent = dueSchedTotal;
       $('#cntWalkUnseen').textContent = remCnt;
       $('#cntWalkSeen').textContent = seenCnt;
-      $('#cntWalkLeave').textContent = lvCnt;
+      $('#cntWalkLeave').textContent = dueLvCnt;
+      $('#cntWalkUpcoming').textContent = upCnt;
+      $('#walkUpcomingFilterBtn').style.display = upCnt ? '' : 'none';
       $('#cntWalkOff').textContent = snap.offItems.length;
       $('#walkOffFilterBtn').style.display = snap.offItems.length ? '' : 'none';
+      if (walkFilter === 'upcoming' && !upCnt) walkFilter = 'expected';
       if (walkFilter === 'off' && !snap.offItems.length) walkFilter = 'expected';
       $$('#walkFilterGroup .walk-tab').forEach((b) => b.classList.toggle('active', b.dataset.walkFilter === walkFilter));
 
-      const poolForCats = walkFilter === 'expected' ? snap.scheduledItems
+      const poolForCats = walkFilter === 'expected' ? snap.dueScheduled
         : walkFilter === 'unseen' ? snap.unseenExpected
         : walkFilter === 'seen' ? snap.seenExpected
-        : walkFilter === 'leave' ? snap.leaveItems
+        : walkFilter === 'leave' ? snap.dueLeave
+        : walkFilter === 'upcoming' ? snap.upcomingItems
         : snap.offItems;
 
       renderSharedCatBar(poolForCats, (x) => x.emp);
@@ -6544,14 +6563,17 @@
         if (!matchesStaffSearch(x.emp, patrolSearch, patrolLetter)) return false;
         return true;
       });
-      // Order cleanly inside each group: working staff first, temp leave next, long leave quietly at the tail
       const rankItem = (x) => x.bucket === 'expected' ? 0 : (x.isLongLeave ? 2 : 1);
       list.sort((a, b) => rankItem(a) - rankItem(b));
 
       const container = $('#walkGrid');
       if (!list.length) {
         container.className = '';
-        const emptyMsg = walkFilter === 'unseen' ? '✓ 当前范围全员均已见到在岗' : '当前筛选下暂无人员';
+        const emptyMsg = walkFilter === 'unseen'
+          ? '✓ 当前已到班人员均已点到'
+          : (walkFilter === 'expected' && upCnt > 0
+              ? `尚未到本班上班时间，${snap.nextStartLabel} 起陆续上班（可点上方「未到班 ${upCnt}」查看）`
+              : '当前筛选下暂无人员');
         container.innerHTML = `<div class="notice-box" style="text-align:center;padding:28px;">${emptyMsg}</div>`;
         lastLitWalkDelayMap = {};
         return;
@@ -6708,8 +6730,8 @@
       // Check if this tap just completed the entire room or the whole canteen
       const afterSnap = getWalkSnapshot();
       const empCat = getEmpCategory(emp);
-      const roomExp = afterSnap.expectedItems.filter((x) => getEmpCategory(x.emp) === empCat);
-      if (afterSnap.expectedItems.length > 0 && afterSnap.unseenExpected.length === 0) {
+      const roomExp = afterSnap.dueExpected.filter((x) => getEmpCategory(x.emp) === empCat);
+      if (afterSnap.dueExpected.length > 0 && afterSnap.unseenExpected.length === 0) {
         celebrateWalkCompletion('全食堂');
       } else if (roomExp.length > 1 && roomExp.every((x) => x.isSeen)) {
         celebrateWalkCompletion(empCat || '本组');
@@ -8141,7 +8163,7 @@
 
         const afterSnap = getWalkSnapshot();
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
-        const note = `${rName}完成：应到 ${afterSnap.scheduledItems.length} 人，已到 ${afterSnap.seenExpected.length} 人，请假 ${afterSnap.leaveItems.length} 人`;
+        const note = `${rName}完成：应到 ${afterSnap.dueScheduled.length} 人，已到 ${afterSnap.seenExpected.length} 人，请假 ${afterSnap.dueLeave.length} 人${afterSnap.upcomingItems.length ? `，未到班 ${afterSnap.upcomingItems.length} 人` : ''}`;
         appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note });
         saveDB(true);
         closeQuickActionModal();
