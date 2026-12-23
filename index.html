@@ -547,6 +547,70 @@
     .mm-tab.active { background: var(--text); color: var(--bg); font-weight: 600; }
     [data-theme="dark"] .mm-tab.active { background: var(--accent); color: #0F1012; }
 
+    /* One-Step Patrol Unseen Settlement Modal List */
+    .settle-batch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-3);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .settle-batch-btns { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+    .settle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 52vh;
+      overflow-y: auto;
+    }
+    .settle-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+    .settle-person {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .settle-name { font-size: 13.5px; font-weight: 650; color: var(--text); }
+    .settle-cat { font-size: 11px; color: var(--text-3); }
+    .settle-opts {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .st-opt {
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      padding: 5px 2px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.1s, color 0.1s;
+    }
+    .st-opt:last-child { border-right: none; }
+    .st-opt.sel-AM { background: var(--am); color: #FFF; font-weight: 600; }
+    .st-opt.sel-PM { background: var(--pm); color: #FFF; font-weight: 600; }
+    .st-opt.sel-FULL, .st-opt.sel-OPEN { background: var(--full); color: #FFF; font-weight: 600; }
+    .st-opt.sel-SEEN { background: var(--accent); color: #FFF; font-weight: 600; }
+    .st-opt.sel-SKIP { background: var(--text-2); color: var(--bg); font-weight: 600; }
+
     .view {
       display: none;
       flex: 1;
@@ -1570,6 +1634,7 @@
     .emp-status-txt.st-ON { color: var(--accent); font-weight: 500; }
     .emp-status-txt.st-IDLE { color: var(--text-3); font-weight: 400; }
     .emp-status-txt.st-DUTY { color: var(--pm); font-weight: 600; }
+    .emp-status-txt.st-UNSEEN { color: var(--warn); font-weight: 600; }
 
     /* Subdued Small Corner Date Marks (ZERO Underline Bars, ZERO Capsules, ZERO Boxes) */
     .card-dates-line {
@@ -2643,9 +2708,6 @@
       flex-wrap: wrap;
       transition: border-color 0.16s;
     }
-    .walk-hero.leave-mode {
-      border-bottom-color: var(--full);
-    }
     .walk-hero-left {
       display: flex;
       align-items: center;
@@ -2752,16 +2814,6 @@
       transition: color 0.12s;
     }
     .walk-text-btn:hover { color: var(--text); }
-    .walk-leave-mode-btn {
-      border-color: var(--border-strong);
-      background: transparent;
-      color: var(--text-2);
-    }
-    .walk-leave-mode-btn.active {
-      background: var(--full);
-      border-color: var(--full);
-      color: #FFF;
-    }
 
     /* Minimalist Underline Status Tabs */
     .walk-tabs {
@@ -3083,15 +3135,6 @@
       }
     }
 
-    .walk-card.is-leave-pick {
-      border-bottom-color: rgba(185, 74, 59, 0.42);
-      background: linear-gradient(90deg, rgba(185, 74, 59, 0.08) 0%, transparent 90%);
-      padding-left: 10px;
-      border-left: 2px solid var(--full);
-    }
-    .walk-card.is-leave-pick:hover {
-      background: linear-gradient(90deg, rgba(185, 74, 59, 0.14) 0%, transparent 95%);
-    }
     .walk-card.is-leave {
       opacity: 0.72;
     }
@@ -3330,7 +3373,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.1</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.2</button>
         </div>
       </aside>
 
@@ -3382,7 +3425,6 @@
               <div class="walk-hero" id="walkSummaryCard">
                 <div class="walk-hero-left" id="walkHeroLeft"></div>
                 <div class="walk-hero-acts">
-                  <button type="button" class="btn btn-sm walk-leave-mode-btn" id="walkLeaveModeBtn" title="切换到未见人员，点击卡片快捷登记休假">未见记休</button>
                   <button type="button" class="walk-text-btn" id="walkResetBtn">重设</button>
                   <button type="button" class="btn btn-sm btn-primary" id="walkStampBtn">完成签章</button>
                 </div>
@@ -3686,7 +3728,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.1 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.2 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -3901,7 +3943,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v4.1';
+    const APP_VERSION = 'v4.2';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4543,7 +4585,7 @@
     let staffManageMode = 'profile';
     let walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
     let walkFilter = 'expected'; // 'expected' | 'unseen' | 'seen' | 'leave' | 'off'
-    let walkLeaveMode = false;
+    let walkSettleMap = {};
     let lastLitWalkDelayMap = {};
     let patrolSearch = '';
     let patrolLetter = '';
@@ -5017,7 +5059,6 @@
         return;
       }
       if (nextMode !== 'overview') patrolUnlocked = false;
-      if (nextMode !== 'walk') walkLeaveMode = false;
       patrolMode = nextMode;
       renderPatrol();
     }
@@ -5029,12 +5070,26 @@
     }
 
     function stampCurrentDay(fromWalk = false) {
+      const isToday = patrolDate === todayStr();
+      const snap = isToday ? getWalkSnapshot() : null;
+      const hasWalkStarted = Boolean(snap && snap.seenExpected.length > 0);
+      const unseenCnt = snap ? snap.unseenExpected.length : 0;
+
+      // If patrol has started today and unseen people remain, open 1-step settlement modal from EITHER view!
+      if (isToday && hasWalkStarted && unseenCnt > 0) {
+        openQuickActionModal('WALK_SETTLE');
+        return;
+      }
+
       if (fromWalk) {
-        if (patrolDate !== todayStr()) {
+        if (!isToday) {
           toast('仅支持在当日巡查中签章');
           return;
         }
-        const snap = getWalkSnapshot();
+        if (snap.expectedItems.length > 0 && snap.seenExpected.length === 0) {
+          toast('请先点选已见在岗人员，再完成签章');
+          return;
+        }
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
         const seenCnt = snap.seenExpected.length;
         const expCnt = snap.expectedItems.length;
@@ -5046,6 +5101,7 @@
         toast(`已签章留痕：${note} ✓`);
         return;
       }
+
       if (isDatePatrolled(patrolDate)) {
         toast(`${patrolDate} 今日已签章留痕`);
         return;
@@ -5144,7 +5200,7 @@
       return `${overHtml}${buildQuotaRingHtml(previewDays, quota, isOver)}`;
     }
 
-    function buildCardStatusHtml(effectivePeriod, empId) {
+    function buildCardStatusHtml(effectivePeriod, empId, walkCtx = null) {
       const hasOtToday = Boolean(cachedActiveExtras.otByEmp[empId]?.length);
       const hasSwapToday = Boolean(cachedActiveExtras.swapByEmp[empId]?.length);
       const ol = getOpenLeaveForEmp(empId, patrolDate);
@@ -5164,6 +5220,11 @@
         return `<span class="emp-status-txt st-SWAP">调班</span>`;
       }
       const emp = getStaffById(empId);
+      // Mirror active patrol round status identically so Overview and Walk never contradict each other
+      if (walkCtx && walkCtx.started) {
+        if (walkCtx.seenTime) return `<span class="emp-status-txt st-ON">◆ 已到 ${esc(walkCtx.seenTime)}</span>`;
+        if (walkCtx.isUnseen) return `<span class="emp-status-txt st-UNSEEN">未见</span>`;
+      }
       const seenInfo = getEmpWalkSeenInfo(empId, patrolDate);
       const liveShift = getLiveShiftState(emp, patrolDate);
       if (seenInfo.any) {
@@ -5189,6 +5250,9 @@
       let cntOver = 0, cntFullQuota = 0, cntOtSwapPeople = 0, cntOnDuty = 0, cntWalkSeen = 0;
       const isViewingToday = (patrolDate === todayStr());
       const dutyInfo = getDutyInfoForDate(patrolDate);
+      const walkSnap = getWalkSnapshot();
+      const walkStarted = walkSnap.seenExpected.length > 0;
+      const walkById = Object.fromEntries(walkSnap.items.map((x) => [x.emp.id, x]));
 
       const empStates = activeStaff.map((emp, idx) => {
         const empStat = cachedPatrolMonthStats.byEmp[emp.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
@@ -5207,7 +5271,13 @@
         const onDutyNow = isEmpOnDutyRightNow(emp, effective, patrolDate);
         const isEveningDuty = Boolean(dutyInfo.emp && dutyInfo.emp.id === emp.id);
         const seenInfo = getEmpWalkSeenInfo(emp.id, patrolDate);
-        const hasSeenToday = seenInfo.any && effective === 'NONE';
+        const wItem = walkById[emp.id];
+        const walkCtx = {
+          started: walkStarted,
+          seenTime: wItem ? wItem.seenTime : '',
+          isUnseen: Boolean(wItem && wItem.bucket === 'expected' && !wItem.isSeen)
+        };
+        const hasSeenToday = (walkStarted ? Boolean(walkCtx.seenTime) : seenInfo.any) && effective === 'NONE';
         if (hasSeenToday) cntWalkSeen++;
         const shiftIdle = Boolean(liveShift && liveShift.code !== 'ON' && !(isEveningDuty && liveShift.code === 'BREAK') && !hasSeenToday && effective === 'NONE' && !otToday.length && !swapToday.length);
 
@@ -5228,7 +5298,7 @@
         return {
           emp, idx, committed, effective, isStaged, previewDays, effQuota,
           isOver, isFullQuota, hasOtSwap, hasOtToday: otToday.length > 0, hasSwapToday: swapToday.length > 0,
-          onDutyNow, shiftIdle, hasSeenToday, isLongLeave
+          onDutyNow, shiftIdle, hasSeenToday, isLongLeave, walkCtx
         };
       });
 
@@ -5236,7 +5306,7 @@
       todayAbsentList.sort((a, b) => (a.isLongLeave ? 1 : 0) - (b.isLongLeave ? 1 : 0) || (pOrder[a.period] - pOrder[b.period]));
 
       return {
-        ym, isViewingToday, dutyInfo, activeStaff, empStates,
+        ym, isViewingToday, dutyInfo, activeStaff, empStates, walkSnap,
         todayAbsentList, todayOtList, todaySwapList,
         monthUsedPeople, monthDaysTotal, monthOtPeople, monthOtDays, monthSwapCount,
         cntOver, cntFullQuota, cntOtSwapPeople, cntOnDuty, cntWalkSeen
@@ -5248,9 +5318,17 @@
       ribbon.classList.toggle('unlocked', patrolUnlocked);
 
       const patrolled = isDatePatrolled(patrolDate);
+      const wSnap = snap.walkSnap;
+      const wStarted = Boolean(wSnap && wSnap.seenExpected.length > 0);
+      const wUnseen = wSnap ? wSnap.unseenExpected.length : 0;
       const stampBtn = $('#allPresentStampBtn');
-      stampBtn.className = patrolled ? 'btn btn-sm btn-ghost' : 'btn btn-sm btn-ok';
-      stampBtn.textContent = patrolled ? '✓ 已签章' : '今日签章';
+      if (snap.isViewingToday && wStarted && wUnseen > 0) {
+        stampBtn.className = 'btn btn-sm btn-ok';
+        stampBtn.textContent = `结算未见(${wUnseen})并签章`;
+      } else {
+        stampBtn.className = patrolled ? 'btn btn-sm btn-ghost' : 'btn btn-sm btn-ok';
+        stampBtn.textContent = patrolled ? '✓ 已签章' : '今日签章';
+      }
 
       // Tier 1: Status Headline + Clear Active Filter Cue
       const clearFiltBtn = patrolFilter !== 'all'
@@ -5321,13 +5399,22 @@
       $('#srExtraList').innerHTML = exItems.join('');
 
       // Tier 3: 4 Interactive KPI Filter Cards (Zero Repetition — Click Directly to Filter Roster)
-      const dutyFilterKey = snap.isViewingToday ? 'onduty' : 'all';
-      const dutyActive = snap.isViewingToday && patrolFilter === 'onduty';
-      const dutySub = snap.isViewingToday
-        ? (snap.cntWalkSeen > 0
-            ? `<span class="sr-kpi-walk-link" data-go-walk>已巡到 ${snap.cntWalkSeen}人 ›</span>`
-            : '当前在班人员')
-        : '点击查看全员';
+      const dutyFilterKey = snap.isViewingToday ? (wStarted && wUnseen > 0 ? 'unseen' : 'onduty') : 'all';
+      const dutyActive = snap.isViewingToday && (patrolFilter === 'onduty' || patrolFilter === 'unseen');
+      const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
+      const dutyLbl = !snap.isViewingToday ? '全员在职' : (wStarted ? `${rName}进度` : '此刻应在岗');
+      const dutyNumHtml = !snap.isViewingToday
+        ? `${snap.activeStaff.length}<span class="sr-kpi-unit">人</span>`
+        : (wStarted
+            ? `${wSnap.seenExpected.length}<span class="sr-kpi-unit">/ ${wSnap.expectedItems.length}应到</span>`
+            : `${snap.cntOnDuty}<span class="sr-kpi-unit">/ ${snap.activeStaff.length}人</span>`);
+      const dutySub = !snap.isViewingToday
+        ? '点击查看全员'
+        : (wStarted
+            ? (wUnseen > 0
+                ? `<span class="sr-kpi-walk-link" data-go-walk="unseen">未见 ${wUnseen}人 · 去处理 ›</span>`
+                : `<span class="sr-kpi-walk-link" data-go-walk="expected">全员到齐 ✓</span>`)
+            : `<span class="sr-kpi-walk-link" data-go-walk="expected">去现场巡查 ›</span>`);
 
       const usedActive = patrolFilter === 'used';
       const usedSub = snap.todayAbsentList.length
@@ -5350,10 +5437,10 @@
       $('#srKpiGrid').innerHTML = `
         <button type="button" class="sr-kpi ${dutyActive ? 'active' : ''}" data-ribbon-filter="${dutyFilterKey}">
           <div class="sr-kpi-top">
-            <span class="sr-kpi-lbl">${snap.isViewingToday ? '此刻应在岗' : '全员在职'}</span>
+            <span class="sr-kpi-lbl">${dutyLbl}</span>
             ${dutyActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
           </div>
-          <div class="sr-kpi-val">${snap.isViewingToday ? snap.cntOnDuty : snap.activeStaff.length}<span class="sr-kpi-unit">${snap.isViewingToday ? `/ ${snap.activeStaff.length}人` : '人'}</span></div>
+          <div class="sr-kpi-val">${dutyNumHtml}</div>
           <div class="sr-kpi-sub">${dutySub}</div>
         </button>
 
@@ -5814,7 +5901,7 @@
               <div class="card-dates-line">${buildCardDatesHtml(d.emp, d.effective)}</div>
             </div>
             <div class="emp-side">
-              <span class="emp-tag-slot">${buildCardStatusHtml(d.effective, d.emp.id)}</span>
+              <span class="emp-tag-slot">${buildCardStatusHtml(d.effective, d.emp.id, d.walkCtx)}</span>
               <div class="quota-right">${buildCardRingSlotHtml(d.previewDays, d.effQuota, d.isOver, d.isLongLeave)}</div>
             </div>
           </div>
@@ -5970,7 +6057,7 @@
 
       renderLetterSearchUI(snap.activeStaff);
 
-      if (patrolFilter === 'onduty' && !snap.isViewingToday) {
+      if ((patrolFilter === 'onduty' || patrolFilter === 'unseen') && !snap.isViewingToday) {
         patrolFilter = 'all';
       }
 
@@ -5980,6 +6067,7 @@
         if (patrolCategory && patrolCategory !== '__NONE__' && c !== patrolCategory) return false;
         if (!matchesStaffSearch(d.emp, patrolSearch, patrolLetter)) return false;
         if (patrolFilter === 'onduty') return d.onDutyNow;
+        if (patrolFilter === 'unseen') return d.walkCtx && d.walkCtx.isUnseen;
         if (patrolFilter === 'absent') return d.effective !== 'NONE';
         if (patrolFilter === 'used') return d.previewDays > 0;
         if (patrolFilter === 'quota') return d.isOver || d.isFullQuota;
@@ -6244,15 +6332,14 @@
 
     function renderWalkCardHtml(x) {
       const avInner = x.emp.avatar ? `<img src="${x.emp.avatar}" alt="" />` : esc(getAvatarChar(x.emp));
-      const inLeavePick = walkLeaveMode && x.bucket === 'expected' && !x.isSeen;
-      const isTimeLocked = !inLeavePick && !x.gate.canCheck;
+      const isPastUnseen = x.gate.code === 'PAST' && x.bucket === 'expected' && !x.isSeen;
+      const isTimeLocked = !isPastUnseen && !x.gate.canCheck;
 
       const clsList = ['walk-card'];
       if (x.isSeen) clsList.push('is-seen');
       const litDelay = lastLitWalkDelayMap[x.emp.id];
       const hasJustLit = x.isSeen && litDelay !== undefined;
       if (hasJustLit) clsList.push('just-lit');
-      if (inLeavePick) clsList.push('is-leave-pick');
       if (x.bucket === 'leave') clsList.push('is-leave');
       else if (x.bucket === 'off') clsList.push('is-off');
       else if (isTimeLocked) clsList.push('is-locked');
@@ -6295,9 +6382,8 @@
       } else if (x.bucket === 'off') {
         subText = x.gate.label;
         subCls = '';
-      } else if (inLeavePick) {
-        subText = `点此记休 · ${baseText}`;
-        subCls = 's-lv-FULL';
+      } else if (isPastUnseen) {
+        subText = `${baseText} · 点此补记休假`;
       } else if (x.gate.code === 'BEFORE') {
         subText = `${baseText} · ${fmtMinHHMM(x.gate.startMin)}上班`;
       } else if (x.gate.code === 'ENDED') {
@@ -6341,25 +6427,16 @@
       const isFuture = patrolDate > tStr;
       const isToday = patrolDate === tStr;
 
-      if (walkLeaveMode && (remCnt === 0 || isFuture)) walkLeaveMode = false;
-
-      $('#walkSummaryCard').classList.toggle('leave-mode', walkLeaveMode);
-
-      const lvBtn = $('#walkLeaveModeBtn');
-      lvBtn.classList.toggle('active', walkLeaveMode);
-      lvBtn.textContent = walkLeaveMode ? (isPast ? '完成补记' : '完成记休') : (isPast ? '补记休假' : '未见记休');
-      lvBtn.style.display = (!isFuture && (remCnt > 0 || walkLeaveMode)) ? '' : 'none';
-
-      $('#walkStampBtn').style.display = isToday ? '' : 'none';
+      const stampBtn = $('#walkStampBtn');
+      stampBtn.style.display = isToday ? '' : 'none';
+      stampBtn.textContent = (seenCnt > 0 && remCnt > 0) ? `结算未见(${remCnt})并签章` : '完成签章';
       $('#walkResetBtn').style.display = (isToday && seenCnt > 0 && openCnt > 0) ? '' : 'none';
 
       const r = 18;
       const circ = 2 * Math.PI * r;
       const dashOff = circ * (1 - pct / 100);
       let statusNote = '';
-      if (walkLeaveMode) {
-        statusNote = `<span style="color:var(--full);font-weight:600;">· 点下方卡片登记休假</span>`;
-      } else if (isFuture) {
+      if (isFuture) {
         statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>`;
       } else if (isPast) {
         statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看或补记假</span>`;
@@ -6454,8 +6531,7 @@
         container.innerHTML = groups.map((g) => {
           const gSeen = g.items.filter((x) => x.isSeen).length;
           const gTotal = g.items.length;
-          const hasOpenUnseen = !walkLeaveMode
-            && (walkFilter === 'expected' || walkFilter === 'unseen')
+          const hasOpenUnseen = (walkFilter === 'expected' || walkFilter === 'unseen')
             && g.items.some((x) => x.bucket === 'expected' && !x.isSeen && x.gate.canCheck);
           const roomDone = walkFilter === 'expected' && gSeen === gTotal;
           const fracText = walkFilter === 'expected' ? `${gSeen} / ${gTotal}` : `${gTotal}人`;
@@ -7632,7 +7708,7 @@
       const note = ($('#drawerAddNoteInput')?.value || '').trim();
       if (!targetDate) { toast('请选择休假日期'); return; }
       const existingOnDate = getActiveLeavesForDate(targetDate)[emp.id];
-      if (existingOnDate) {
+      if (existingOnDate && !existingOnDate.isOpenLeave) {
         if (existingOnDate.period === drawerAddPeriod && (existingOnDate.note || '') === note) {
           drawerAddMode = '';
           openEmpDrawer(emp.id, { preserveState: true });
@@ -7714,7 +7790,7 @@
 
       if (newDate !== orig.date) {
         const conflict = getActiveLeavesForDate(newDate)[emp.id];
-        if (conflict) {
+        if (conflict && !conflict.isOpenLeave) {
           appendLedgerEntry({
             type: 'REVERSAL', date: newDate, empId: emp.id, empName: emp.name,
             period: conflict.period, delta: -PERIOD_DAYS[conflict.period],
@@ -7828,6 +7904,54 @@
             <label>请假原因（选填）</label>
             <input type="text" class="input" id="qmNoteInput" placeholder="如：家里有事 / 病假（返岗时自动结算缺勤天数）" />
           </div>`;
+      } else if (mode === 'WALK_SETTLE') {
+        const snap = getWalkSnapshot();
+        const unseen = snap.unseenExpected;
+        if (!unseen.length) {
+          stampCurrentDay(true);
+          return;
+        }
+        const defChoice = walkRound === 'AM' ? 'AM' : 'PM';
+        const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
+        walkSettleMap = {};
+        for (const x of unseen) walkSettleMap[x.emp.id] = defChoice;
+
+        const batchHtml = unseen.length > 1 ? `
+          <div class="settle-batch">
+            <span>共 ${unseen.length} 人未见 · 批量设为：</span>
+            <span class="settle-batch-btns">
+              <button type="button" class="btn btn-sm" data-settle-all="${defChoice}" style="height:24px;padding:0 7px;font-size:11px;">全部${defChoice === 'AM' ? '上午休' : '下午休'}</button>
+              <button type="button" class="btn btn-sm" data-settle-all="FULL" style="height:24px;padding:0 7px;font-size:11px;">全部全天休</button>
+              <button type="button" class="btn btn-sm" data-settle-all="SEEN" style="height:24px;padding:0 7px;font-size:11px;">全部补签</button>
+            </span>
+          </div>` : '';
+
+        const rowsHtml = unseen.map((x) => {
+          const cat = getEmpCategory(x.emp);
+          const cur = walkSettleMap[x.emp.id];
+          return `
+            <div class="settle-row" data-settle-emp="${x.emp.id}">
+              <div class="settle-person">
+                <span class="settle-name">${esc(x.emp.name)}</span>
+                ${cat ? `<span class="settle-cat">${esc(cat)}</span>` : ''}
+              </div>
+              <div class="settle-opts">
+                <button type="button" class="st-opt ${cur === 'AM' ? 'sel-AM' : ''}" data-settle-pick="AM">上午休</button>
+                <button type="button" class="st-opt ${cur === 'PM' ? 'sel-PM' : ''}" data-settle-pick="PM">下午休</button>
+                <button type="button" class="st-opt ${cur === 'FULL' ? 'sel-FULL' : ''}" data-settle-pick="FULL">全天休</button>
+                <button type="button" class="st-opt ${cur === 'OPEN' ? 'sel-OPEN' : ''}" data-settle-pick="OPEN">长假</button>
+                <button type="button" class="st-opt ${cur === 'SEEN' ? 'sel-SEEN' : ''}" data-settle-pick="SEEN">补签</button>
+                <button type="button" class="st-opt ${cur === 'SKIP' ? 'sel-SKIP' : ''}" data-settle-pick="SKIP">跳过</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        $('#quickModalTitle').textContent = `${rName}收尾 · 处理未见（${unseen.length}人）`;
+        $('#quickModalSaveBtn').className = 'btn btn-sm btn-primary';
+        $('#quickModalSaveBtn').textContent = '确认结算并签章';
+        $('#quickModalBody').innerHTML = `
+          ${batchHtml}
+          <div class="settle-list">${rowsHtml}</div>`;
       } else if (mode === 'WALK_LEAVE') {
         const emp = getStaffById(targetEmpId);
         if (!emp) return;
@@ -7943,6 +8067,58 @@
     }
 
     function submitQuickActionModal() {
+      if (quickModalMode === 'WALK_SETTLE') {
+        const snap = getWalkSnapshot();
+        const unseen = snap.unseenExpected;
+        const map = getWalkRoundMap(patrolDate, walkRound);
+        const now = new Date();
+        const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        let lvCnt = 0, olCnt = 0, seenAdd = 0;
+
+        for (const x of unseen) {
+          const emp = x.emp;
+          const choice = walkSettleMap[emp.id] || 'SKIP';
+          if (choice === 'AM' || choice === 'PM' || choice === 'FULL') {
+            const existing = getActiveLeavesForDate(patrolDate)[emp.id];
+            if (existing && !existing.isOpenLeave) {
+              appendLedgerEntry({
+                type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
+                period: existing.period, delta: -PERIOD_DAYS[existing.period],
+                refSeq: existing.seq, note: `巡查收尾改记为「${PERIOD_LABEL[choice]}」`
+              });
+            }
+            appendLedgerEntry({
+              type: 'LEAVE', date: patrolDate, empId: emp.id, empName: emp.name,
+              period: choice, delta: PERIOD_DAYS[choice], note: '巡查未见自动记休'
+            });
+            clearEmpWalkConflict(emp.id, patrolDate, choice);
+            if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+            lvCnt++;
+          } else if (choice === 'OPEN') {
+            startOpenLeave(emp.id, patrolDate, '巡查未见开启长假');
+            olCnt++;
+          } else if (choice === 'SEEN') {
+            map[emp.id] = hhmm;
+            seenAdd++;
+          }
+        }
+
+        const afterSnap = getWalkSnapshot();
+        const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
+        const note = `${rName}完成：已见 ${afterSnap.seenExpected.length}/${afterSnap.expectedItems.length} 人${afterSnap.leaveItems.length ? `，休假 ${afterSnap.leaveItems.length} 人` : ''}`;
+        appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note });
+        saveDB(true);
+        closeQuickActionModal();
+        renderAll();
+
+        const parts = [];
+        if (lvCnt) parts.push(`记休 ${lvCnt}人`);
+        if (olCnt) parts.push(`长假 ${olCnt}人`);
+        if (seenAdd) parts.push(`补签 ${seenAdd}人`);
+        toast(`${parts.length ? parts.join('、') + '，' : ''}已完成${rName}签章并双向同步 ✓`);
+        return;
+      }
+
       if (quickModalMode === 'WALK_LEAVE') {
         const emp = getStaffById(quickWalkLeaveEmpId);
         if (!emp) return;
@@ -8719,7 +8895,6 @@
           $('#patrolDateInput').value = patrolDate;
           return;
         }
-        walkLeaveMode = false;
         patrolDate = nextDate;
         activeMonth = patrolDate.slice(0, 7);
         renderPatrol();
@@ -8747,19 +8922,12 @@
         const btn = e.target.closest('[data-walk-round]');
         if (!btn) return;
         walkRound = btn.dataset.walkRound;
-        walkLeaveMode = false;
-        renderPatrol();
-      });
-      $('#walkLeaveModeBtn').addEventListener('click', () => {
-        walkLeaveMode = !walkLeaveMode;
-        if (walkLeaveMode) walkFilter = 'unseen';
         renderPatrol();
       });
       $('#walkFilterGroup').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-walk-filter]');
         if (!btn) return;
         walkFilter = btn.dataset.walkFilter;
-        if (walkFilter !== 'unseen' && walkFilter !== 'expected') walkLeaveMode = false;
         renderPatrol();
       });
       $('#walkGrid').addEventListener('click', (e) => {
@@ -8773,7 +8941,7 @@
         const card = e.target.closest('[data-walk-emp]');
         if (!card) return;
         const empId = card.dataset.walkEmp;
-        if (walkLeaveMode && card.classList.contains('is-leave-pick')) {
+        if (patrolDate < todayStr() && !card.classList.contains('is-seen') && !card.classList.contains('is-leave') && !card.classList.contains('is-off')) {
           openQuickActionModal('WALK_LEAVE', empId);
           return;
         }
@@ -8787,7 +8955,6 @@
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
         if (!confirm(`确认清空 ${patrolDate}「${rName}」的已见签到记录？`)) return;
         db.walkChecks[patrolDate][walkRound] = {};
-        walkLeaveMode = false;
         saveDB(true);
         renderPatrol();
         toast(`已重设${rName}签到记录`);
@@ -8805,7 +8972,13 @@
       $('#copyDailyReportBtn').addEventListener('click', copyDailyBroadcast);
 
       $('#summaryRibbon').addEventListener('click', (e) => {
-        if (e.target.closest('[data-go-walk]')) { e.stopPropagation(); setPatrolMode('walk'); return; }
+        const gw = e.target.closest('[data-go-walk]');
+        if (gw) {
+          e.stopPropagation();
+          if (gw.dataset.goWalk) walkFilter = gw.dataset.goWalk;
+          setPatrolMode('walk');
+          return;
+        }
         const filt = e.target.closest('[data-ribbon-filter]');
         if (filt) {
           const target = filt.dataset.ribbonFilter;
@@ -8946,6 +9119,30 @@
         const modeTab = e.target.closest('[data-qm-mode]');
         if (modeTab) {
           openQuickActionModal(modeTab.dataset.qmMode);
+          return;
+        }
+        const batchBtn = e.target.closest('[data-settle-all]');
+        if (batchBtn) {
+          const val = batchBtn.dataset.settleAll;
+          $$('#quickModalBody .settle-row').forEach((row) => {
+            const id = row.dataset.settleEmp;
+            walkSettleMap[id] = val;
+            row.querySelectorAll('.st-opt').forEach((b) => {
+              b.className = 'st-opt' + (b.dataset.settlePick === val ? ' sel-' + val : '');
+            });
+          });
+          return;
+        }
+        const pickBtn = e.target.closest('[data-settle-pick]');
+        if (pickBtn) {
+          const row = pickBtn.closest('.settle-row');
+          if (!row) return;
+          const id = row.dataset.settleEmp;
+          const val = pickBtn.dataset.settlePick;
+          walkSettleMap[id] = val;
+          row.querySelectorAll('.st-opt').forEach((b) => {
+            b.className = 'st-opt' + (b.dataset.settlePick === val ? ' sel-' + val : '');
+          });
           return;
         }
         const seg = e.target.closest('[data-qm-val]');
@@ -9509,8 +9706,7 @@
           patrolDate = nowToday;
           activeMonth = nowToday.slice(0, 7);
           walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
-          walkLeaveMode = false;
-          renderAll();
+            renderAll();
           return;
         }
       }
