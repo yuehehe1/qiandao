@@ -1,13 +1,13 @@
 {
-  "name": "食堂考勤监理与对账台账",
-  "short_name": "考勤台账",
-  "description": "面向食堂日常休假巡查、不可篡改审计流水、大厨对账稽核与老板经营看板的离线优先桌面级台账应用。",
+  "name": "食堂考勤助手",
+  "short_name": "食堂考勤",
+  "description": "简单清晰的食堂日常考勤、休假登记、早晚点名与月度统计助手（离线可用，支持云端同步）。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#111317",
-  "theme_color": "#14161A",
+  "background_color": "#F4F6F9",
+  "theme_color": "#0D9488",
   "lang": "zh-CN",
   "icons": [
     {

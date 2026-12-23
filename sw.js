@@ -1,4 +1,4 @@
-const CACHE_NAME = 'canteen-ledger-v3.42';
+const CACHE_NAME = 'canteen-attendance-v4.0.0';
 
 const CORE_ASSETS = [
   './',
@@ -20,9 +20,7 @@ self.addEventListener('install', (event) => {
       await Promise.all(
         CORE_ASSETS.map(async (url) => {
           const res = await fetch(new Request(url, { cache: 'reload' }));
-          if (!res || !res.ok) {
-            throw new Error('Precache failed: ' + url);
-          }
+          if (!res || !res.ok) throw new Error('Precache failed: ' + url);
           await cache.put(url, res.clone());
         })
       );
@@ -30,12 +28,8 @@ self.addEventListener('install', (event) => {
         OPTIONAL_ASSETS.map(async (url) => {
           try {
             const res = await fetch(new Request(url, { cache: 'reload' }));
-            if (res && res.ok) {
-              await cache.put(url, res.clone());
-            }
-          } catch (err) {
-            // Optional icon asset — skip silently if absent
-          }
+            if (res && res.ok) await cache.put(url, res.clone());
+          } catch (e) {}
         })
       );
     }).then(() => self.skipWaiting())
@@ -45,13 +39,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
-        )
-      )
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -59,27 +47,22 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
-
-  // Only intercept same-origin GET static requests; skip cross-origin & /api/
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname.includes('/api/')) return;
+  if (url.pathname.includes('/api/')) return;
 
-  // Cache-First for 0ms instant open; fallback to network & write to cache
   event.respondWith(
     caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then((cached) => {
       if (cached) return cached;
-
       return fetch(req).then((networkRes) => {
         if (networkRes && networkRes.status === 200 && networkRes.type === 'basic') {
-          const resCopy = networkRes.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, resCopy));
+          const copy = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
         return networkRes;
       }).catch(() => {
         if (req.mode === 'navigate') {
-          return caches.match('./index.html').then((fallback) => fallback || caches.match('./'));
+          return caches.match('./index.html').then((fb) => fb || caches.match('./'));
         }
       });
     })
