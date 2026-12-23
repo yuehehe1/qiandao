@@ -770,6 +770,9 @@
     .sr-person.p-FULL { border-left-color: var(--full); }
     .sr-person.p-AM { border-left-color: var(--am); }
     .sr-person.p-PM { border-left-color: var(--pm); }
+    .sr-person.p-LONG { border-left-color: var(--border-strong); opacity: 0.56; }
+    .sr-person.p-LONG:hover { opacity: 0.85; }
+    .sr-person.p-LONG .sr-av { filter: grayscale(0.65); }
 
     .sr-av {
       width: 28px;
@@ -819,6 +822,7 @@
     .sr-person.p-FULL .sr-p-period { color: var(--full); }
     .sr-person.p-AM .sr-p-period { color: var(--am); }
     .sr-person.p-PM .sr-p-period { color: var(--pm); }
+    .sr-person.p-LONG .sr-p-period { color: var(--text-3); font-weight: 500; }
     .sr-p-cat {
       color: var(--text-3);
       font-weight: 400;
@@ -1396,6 +1400,9 @@
       border-radius: 4px 4px 0 0;
     }
     .emp-card.shift-idle { background: transparent; }
+    .emp-card.is-long-leave { opacity: 0.45; }
+    .emp-card.is-long-leave:hover { opacity: 0.78; }
+    .emp-card.is-long-leave .emp-avatar { filter: grayscale(0.7); }
 
     .emp-main {
       display: flex;
@@ -3323,7 +3330,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.0</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.1</button>
         </div>
       </aside>
 
@@ -3679,7 +3686,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.0 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.1 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -3894,7 +3901,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v4.0';
+    const APP_VERSION = 'v4.1';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4234,7 +4241,7 @@
       { id: 'S_0630_1400', label: '早中班',   time: '06:30-14:00',           ranges: [[390, 840]] },
       { id: 'S_0630_1700', label: '早中晚班', time: '06:30-13:30/17:00-19:30', ranges: [[390, 810], [1020, 1170]] },
       { id: 'S_0630_1600', label: '三班',     time: '06:30-13:30/16:00-19:30', ranges: [[390, 810], [960, 1170]] },
-      { id: 'S_0830_1630', label: '中晚班',   time: '08:30-13:30/16:30-19:30', ranges: [[510, 810], [990, 1170]] }
+      { id: 'S_0830_1630', label: '中晚班',   time: '08:30-13:30/16:00-19:30', ranges: [[510, 810], [960, 1170]] }
     ];
     const SHIFT_MAP = Object.fromEntries(SHIFT_PRESETS.map((s) => [s.id, s]));
 
@@ -5071,7 +5078,7 @@
     function buildCardDatesHtml(emp, effectivePeriod) {
       const ol = getOpenLeaveForEmp(emp.id, patrolDate);
       if (ol && effectivePeriod === 'FULL') {
-        return `<span class="cd-n m-FULL is-cur" title="归期未定连休 · ${esc(ol.note || '')}">${ol.startDate.slice(5).replace('-', '/')}起 · 归期未定</span>`;
+        return `<span class="cd-rem" title="长假中（${esc(ol.startDate)}起）${ol.note ? ' · ' + esc(ol.note) : ''}">${ol.startDate.slice(5).replace('-', '/')}起</span>`;
       }
       const empStat = cachedPatrolMonthStats.byEmp[emp.id];
       const rawItems = (empStat && empStat.items) || [];
@@ -5130,7 +5137,8 @@
       ).join('');
     }
 
-    function buildCardRingSlotHtml(previewDays, effQuota, isOver) {
+    function buildCardRingSlotHtml(previewDays, effQuota, isOver, isLongLeave = false) {
+      if (isLongLeave) return '';
       const quota = effQuota || MONTHLY_QUOTA;
       const overHtml = isOver ? `<span class="cd-rem over">超${fmtCnDays(previewDays - quota)}</span>` : '';
       return `${overHtml}${buildQuotaRingHtml(previewDays, quota, isOver)}`;
@@ -5141,7 +5149,7 @@
       const hasSwapToday = Boolean(cachedActiveExtras.swapByEmp[empId]?.length);
       const ol = getOpenLeaveForEmp(empId, patrolDate);
       if (ol && effectivePeriod === 'FULL') {
-        return `<span class="emp-status-txt st-FULL">连休第${ol.dayNum}天</span>`;
+        return `<span class="emp-status-txt st-IDLE">长假中</span>`;
       }
       if (effectivePeriod !== 'NONE') {
         const suffix = hasSwapToday ? '·调' : (hasOtToday ? '·加' : '');
@@ -5212,19 +5220,20 @@
         if (hasOtSwap) cntOtSwapPeople++;
         if (onDutyNow) cntOnDuty++;
 
-        if (effective !== 'NONE') todayAbsentList.push({ emp, period: effective, isStaged, previewDays });
+        const isLongLeave = Boolean(getOpenLeaveForEmp(emp.id, patrolDate) && effective === 'FULL');
+        if (effective !== 'NONE') todayAbsentList.push({ emp, period: effective, isStaged, previewDays, isLongLeave });
         for (const ot of otToday) todayOtList.push({ emp, entry: ot });
         for (const sw of swapToday) todaySwapList.push({ emp, entry: sw });
 
         return {
           emp, idx, committed, effective, isStaged, previewDays, effQuota,
           isOver, isFullQuota, hasOtSwap, hasOtToday: otToday.length > 0, hasSwapToday: swapToday.length > 0,
-          onDutyNow, shiftIdle, hasSeenToday
+          onDutyNow, shiftIdle, hasSeenToday, isLongLeave
         };
       });
 
       const pOrder = { FULL: 0, AM: 1, PM: 2 };
-      todayAbsentList.sort((a, b) => pOrder[a.period] - pOrder[b.period]);
+      todayAbsentList.sort((a, b) => (a.isLongLeave ? 1 : 0) - (b.isLongLeave ? 1 : 0) || (pOrder[a.period] - pOrder[b.period]));
 
       return {
         ym, isViewingToday, dutyInfo, activeStaff, empStates,
@@ -5248,37 +5257,48 @@
         ? `<button type="button" class="sr-clear-filt" data-ribbon-filter="all">✕ 恢复全部</button>`
         : '';
 
-      if (snap.todayAbsentList.length) {
-        const fullCnt = snap.todayAbsentList.filter((x) => x.period === 'FULL').length;
-        const halfCnt = snap.todayAbsentList.length - fullCnt;
-        const splitHint = (fullCnt && halfCnt)
-          ? `全天${fullCnt} · 半天${halfCnt}`
-          : (fullCnt ? `全天${fullCnt}` : `半天${halfCnt}`);
+      const tempAbsent = snap.todayAbsentList.filter((x) => !x.isLongLeave);
+      const longAbsent = snap.todayAbsentList.filter((x) => x.isLongLeave);
+
+      if (tempAbsent.length) {
+        const fullCnt = tempAbsent.filter((x) => x.period === 'FULL').length;
+        const halfCnt = tempAbsent.length - fullCnt;
+        const parts = [];
+        if (fullCnt) parts.push(`全天${fullCnt}`);
+        if (halfCnt) parts.push(`半天${halfCnt}`);
+        if (longAbsent.length) parts.push(`另长假${longAbsent.length}`);
         $('#srTitleGroup').innerHTML = `
           <span class="sr-title-click" data-ribbon-filter="absent" title="点击仅看今日休假人员">
             <span class="sr-title">今日休假</span>
-            <span class="sr-count">${snap.todayAbsentList.length}</span>
-            <span class="sr-count-unit">人（${splitHint}）</span>
+            <span class="sr-count">${tempAbsent.length}</span>
+            <span class="sr-count-unit">人（${parts.join(' · ')}）</span>
+          </span>${clearFiltBtn}`;
+      } else if (longAbsent.length) {
+        $('#srTitleGroup').innerHTML = `
+          <span class="sr-title-click" data-ribbon-filter="absent" title="点击查看长假人员">
+            <span class="sr-all-ok">今日全员在岗 <small>· 另长假 ${longAbsent.length}人</small></span>
           </span>${clearFiltBtn}`;
       } else {
         $('#srTitleGroup').innerHTML = `
           <span class="sr-all-ok">今日全员在岗 <small>· ${snap.activeStaff.length}人满编</small></span>${clearFiltBtn}`;
       }
 
-      // Tier 2: Hero Resting People Grid (Only shown when someone rests today)
+      // Tier 2: Resting People Grid (Long-leave items rendered quietly in muted gray, never screaming red)
       if (snap.todayAbsentList.length) {
         $('#srHeroList').innerHTML = snap.todayAbsentList.map((x) => {
           const avInner = x.emp.avatar
             ? `<img src="${x.emp.avatar}" alt="" />`
             : esc(getAvatarChar(x.emp));
           const cat = getEmpCategory(x.emp);
+          const pCls = x.isLongLeave ? 'p-LONG' : `p-${x.period}`;
+          const pLbl = x.isLongLeave ? '长假' : PERIOD_SHORT[x.period];
           return `
-            <div class="sr-person p-${x.period}" data-open-drawer="${x.emp.id}" title="查看 ${esc(x.emp.name)} 个人考勤档案">
+            <div class="sr-person ${pCls}" data-open-drawer="${x.emp.id}" title="查看 ${esc(x.emp.name)} 个人考勤档案">
               <span class="sr-av">${avInner}</span>
               <span class="sr-p-info">
                 <span class="sr-p-name">${esc(x.emp.name)}</span>
                 <span class="sr-p-sub">
-                  <span class="sr-p-period">${PERIOD_SHORT[x.period]}</span>
+                  <span class="sr-p-period">${pLbl}</span>
                   ${cat ? `<span class="sr-p-cat">·${esc(cat)}</span>` : ''}
                 </span>
               </span>
@@ -5765,7 +5785,8 @@
     }
 
     function renderEmpCardHtml(d, showCatMini) {
-      const statusClass = d.effective === 'AM' ? 'has-am'
+      const statusClass = d.isLongLeave ? 'is-long-leave'
+        : d.effective === 'AM' ? 'has-am'
         : d.effective === 'PM' ? 'has-pm'
         : d.effective === 'FULL' ? 'has-full'
         : d.hasOtToday ? 'has-ot'
@@ -5794,7 +5815,7 @@
             </div>
             <div class="emp-side">
               <span class="emp-tag-slot">${buildCardStatusHtml(d.effective, d.emp.id)}</span>
-              <div class="quota-right">${buildCardRingSlotHtml(d.previewDays, d.effQuota, d.isOver)}</div>
+              <div class="quota-right">${buildCardRingSlotHtml(d.previewDays, d.effQuota, d.isOver, d.isLongLeave)}</div>
             </div>
           </div>
           ${ctrlHtml}
@@ -5818,9 +5839,11 @@
       const hasOtToday = Boolean(cachedActiveExtras.otByEmp[empId]?.length);
       const hasSwapToday = Boolean(cachedActiveExtras.swapByEmp[empId]?.length);
 
+      const isLongLeave = Boolean(getOpenLeaveForEmp(empId, patrolDate) && effective === 'FULL');
+      card.classList.toggle('is-long-leave', isLongLeave);
       card.classList.toggle('has-am', effective === 'AM');
       card.classList.toggle('has-pm', effective === 'PM');
-      card.classList.toggle('has-full', effective === 'FULL');
+      card.classList.toggle('has-full', effective === 'FULL' && !isLongLeave);
       card.classList.toggle('has-ot', effective === 'NONE' && hasOtToday);
       card.classList.toggle('has-swap', effective === 'NONE' && !hasOtToday && hasSwapToday);
       const seenInfo = getEmpWalkSeenInfo(empId, patrolDate);
@@ -5846,7 +5869,7 @@
       const datesLine = card.querySelector('.card-dates-line');
       if (datesLine) datesLine.innerHTML = buildCardDatesHtml(emp, effective);
       const qRight = card.querySelector('.quota-right');
-      if (qRight) qRight.innerHTML = buildCardRingSlotHtml(previewDays, effQuota, isOver);
+      if (qRight) qRight.innerHTML = buildCardRingSlotHtml(previewDays, effQuota, isOver, isLongLeave);
 
       card.querySelectorAll('.ic-btn').forEach((btn) => {
         const p = btn.dataset.period;
@@ -5859,7 +5882,11 @@
         const offCntEl = sec.querySelector('.cat-sec-off-cnt');
         if (offCntEl) {
           const offCount = sec.querySelectorAll('.emp-card.has-am, .emp-card.has-pm, .emp-card.has-full').length;
-          offCntEl.textContent = offCount > 0 ? `今日休 ${offCount}人` : '';
+          const longCount = sec.querySelectorAll('.emp-card.is-long-leave').length;
+          offCntEl.innerHTML = [
+            offCount > 0 ? `今日休 ${offCount}人` : '',
+            longCount > 0 ? `<span style="color:var(--text-3);font-weight:400;">长假 ${longCount}人</span>` : ''
+          ].filter(Boolean).join(' · ');
         }
       }
 
@@ -5960,7 +5987,9 @@
         return true;
       });
       if (patrolFilter === 'quota') {
-        cardsData.sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0));
+        cardsData.sort((a, b) => (a.isLongLeave ? 1 : 0) - (b.isLongLeave ? 1 : 0) || ((b.isOver ? 1 : 0) - (a.isOver ? 1 : 0)));
+      } else {
+        cardsData.sort((a, b) => (a.isLongLeave ? 1 : 0) - (b.isLongLeave ? 1 : 0));
       }
 
       const container = $('#patrolGrid');
@@ -5971,7 +6000,12 @@
         const groups = groupItemsByCategory(cardsData, (d) => d.emp);
         container.className = 'roster-groups';
         container.innerHTML = groups.map((g) => {
-          const offCnt = g.items.filter((d) => d.effective !== 'NONE').length;
+          const tempOffCnt = g.items.filter((d) => d.effective !== 'NONE' && !d.isLongLeave).length;
+          const longOffCnt = g.items.filter((d) => d.isLongLeave).length;
+          const offLabel = [
+            tempOffCnt > 0 ? `今日休 ${tempOffCnt}人` : '',
+            longOffCnt > 0 ? `<span style="color:var(--text-3);font-weight:400;">长假 ${longOffCnt}人</span>` : ''
+          ].filter(Boolean).join(' · ');
           return `
             <div class="cat-section">
               <div class="cat-sec-head">
@@ -5980,7 +6014,7 @@
                   <span class="cat-sec-name">${esc(g.name)}</span>
                   <span class="cat-sec-cnt">${g.items.length}人</span>
                 </div>
-                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo ? (snap.dutyInfo.emp ? (snap.todayAbsentList.some((x) => x.emp.id === snap.dutyInfo.emp.id && (x.period === 'FULL' || x.period === 'PM')) ? `<button type="button" class="cat-sec-duty warn" data-open-duty-picker title="今日晚值班人已休，点此指定替值">晚值：${esc(snap.dutyInfo.emp.name)}(已休·替)</button>` : `<button type="button" class="cat-sec-duty" data-open-duty-picker title="点击调整职工打饭晚值班">晚值：${esc(snap.dutyInfo.emp.name)}</button>`) : `<button type="button" class="cat-sec-duty muted" data-open-duty-picker title="设置职工打饭每周一轮晚值班">设晚值</button>`) : ''}<span class="cat-sec-off-cnt">${offCnt > 0 ? `今日休 ${offCnt}人` : ''}</span></span>
+                <span class="cat-sec-off">${g.name === '职工打饭' && snap.dutyInfo ? (snap.dutyInfo.emp ? (snap.todayAbsentList.some((x) => x.emp.id === snap.dutyInfo.emp.id && (x.period === 'FULL' || x.period === 'PM')) ? `<button type="button" class="cat-sec-duty warn" data-open-duty-picker title="今日晚值班人已休，点此指定替值">晚值：${esc(snap.dutyInfo.emp.name)}(已休·替)</button>` : `<button type="button" class="cat-sec-duty" data-open-duty-picker title="点击调整职工打饭晚值班">晚值：${esc(snap.dutyInfo.emp.name)}</button>`) : `<button type="button" class="cat-sec-duty muted" data-open-duty-picker title="设置职工打饭每周一轮晚值班">设晚值</button>`) : ''}<span class="cat-sec-off-cnt">${offLabel}</span></span>
               </div>
               <div class="staff-grid">
                 ${g.items.map((d) => renderEmpCardHtml(d, false)).join('')}
@@ -6252,8 +6286,8 @@
       } else if (x.bucket === 'leave') {
         const olInfo = getOpenLeaveForEmp(x.emp.id, patrolDate);
         if (olInfo) {
-          subText = x.gate.canCheck ? `连休第${olInfo.dayNum}天 · 点此返岗结算` : `连休第${olInfo.dayNum}天`;
-          subCls = 's-lv-FULL';
+          subText = x.gate.canCheck ? `长假中 · 点此返岗` : `长假中`;
+          subCls = '';
         } else {
           subText = x.gate.canCheck ? `${PERIOD_LABEL[x.lvPeriod]} · 点此销假` : PERIOD_LABEL[x.lvPeriod];
           subCls = `s-lv-${x.lvPeriod}`;
