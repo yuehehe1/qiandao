@@ -579,11 +579,70 @@
     .settle-person {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      min-width: 0;
     }
-    .settle-name { font-size: 13.5px; font-weight: 650; color: var(--text); }
-    .settle-cat { font-size: 11px; color: var(--text-3); }
+    .settle-av {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 3px;
+      padding: 1.5px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(29, 27, 24, 0.12);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .settle-av {
+      background: #272A32;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.48);
+    }
+    .settle-av img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1.5px; }
+    .settle-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .settle-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+    .settle-name {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .settle-cat { font-size: 11.5px; color: var(--text-3); white-space: nowrap; flex-shrink: 0; }
+    .settle-sub {
+      font-size: 11px;
+      color: var(--text-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .settle-quota {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-3);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .settle-quota.over { color: var(--danger); font-weight: 600; }
     .settle-opts {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -2826,6 +2885,21 @@
     }
     .walk-text-btn:hover { color: var(--text); }
 
+    /* Compact Frameless Unseen Mini-Card Strip inside Patrol Hero (Only shown when patrol started & 1..6 unseen) */
+    .walk-unseen-strip {
+      flex-basis: 100%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      grid-auto-rows: max-content;
+      gap: 6px 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .walk-unseen-strip:empty { display: none; }
+    .sr-person.p-UNSEEN { border-left-color: var(--warn); }
+    .sr-person.p-UNSEEN .sr-p-period { color: var(--warn); }
+
     /* Minimalist Underline Status Tabs */
     .walk-tabs {
       display: flex;
@@ -3252,13 +3326,13 @@
     /* ===== iPhone Duo Precision Responsive Matrix (Inner / Outer / Split Screen) ===== */
     /* 1. Inner Landscape (951x669pt): 5-col resting strip + 4-col open hairline staff ledger */
     @media (min-width: 860px) and (max-width: 1140px) {
-      .sr-hero { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 12px; }
+      .sr-hero, .walk-unseen-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 12px; }
       .staff-grid, .walk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; }
     }
 
     /* 2. Inner Portrait (669x951pt): 4-col resting strip + 3-col open hairline staff ledger */
     @media (min-width: 541px) and (max-width: 859px) {
-      .sr-hero { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; }
+      .sr-hero, .walk-unseen-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; }
       .staff-grid, .walk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
       .emp-card { padding: 9px 4px; }
       .emp-avatar { width: 28px; height: 28px; font-size: 11.5px; }
@@ -3279,6 +3353,7 @@
       .sr-head { padding: 2px 0 8px; }
       .sr-count { font-size: 16px; }
       .sr-hero { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; padding: 4px 0 8px; }
+      .walk-unseen-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
       .sr-av { width: 24px; height: 24px; font-size: 11px; }
       .sr-p-name { font-size: 13.5px; }
       .sr-p-sub { font-size: 10px; gap: 2px; }
@@ -3318,7 +3393,7 @@
 
     /* 4. Portrait 1/2 Split & Landscape 1/3 Split (301..409pt): tight 2-col hairline ledger */
     @media (max-width: 409px) {
-      .sr-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+      .sr-hero, .walk-unseen-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
       .content { padding: 8px 10px 16px; }
       .staff-grid, .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
       .walk-card { padding: 8px 2px; gap: 7px; }
@@ -3337,7 +3412,7 @@
 
     /* 5. Ultra-Narrow Split (<= 300pt): 1-col crisp ledger */
     @media (max-width: 300px) {
-      .sr-hero, .staff-grid, .walk-grid { grid-template-columns: 1fr; }
+      .sr-hero, .walk-unseen-strip, .staff-grid, .walk-grid { grid-template-columns: 1fr; }
       html.is-standalone .topbar, html.is-standalone .sr-head, html.is-standalone .walk-hero { padding-right: 12px; }
     }
   </style>
@@ -3400,7 +3475,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.5</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.6</button>
         </div>
       </aside>
 
@@ -3455,6 +3530,7 @@
                   <button type="button" class="walk-text-btn" id="walkResetBtn">重设</button>
                   <button type="button" class="btn btn-sm btn-primary" id="walkStampBtn">完成签章</button>
                 </div>
+                <div class="walk-unseen-strip" id="walkUnseenStrip"></div>
               </div>
               <div class="walk-tabs" id="walkFilterGroup">
                 <button type="button" class="walk-tab active" data-walk-filter="expected">应到 <span class="walk-tab-num" id="cntWalkExpected">0</span></button>
@@ -3757,7 +3833,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.5 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.6 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -3972,7 +4048,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v4.5';
+    const APP_VERSION = 'v4.6';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -6583,6 +6659,30 @@
           </div>
         </div>`;
 
+      // Show compact frameless unseen mini-cards inside patrol hero once patrol started and <= 6 unseen remain
+      const unseenStripEl = $('#walkUnseenStrip');
+      if (isToday && seenCnt > 0 && remCnt > 0 && remCnt <= 6) {
+        unseenStripEl.innerHTML = snap.unseenExpected.map((x) => {
+          const avInner = x.emp.avatar
+            ? `<img src="${x.emp.avatar}" alt="" />`
+            : esc(getAvatarChar(x.emp));
+          const cat = getEmpCategory(x.emp);
+          return `
+            <div class="sr-person p-UNSEEN" data-walk-settle-emp="${x.emp.id}" title="点此处理 ${esc(x.emp.name)}（记休 / 不知去向 / 补签）">
+              <span class="sr-av">${avInner}</span>
+              <span class="sr-p-info">
+                <span class="sr-p-name">${esc(x.emp.name)}</span>
+                <span class="sr-p-sub">
+                  <span class="sr-p-period">未见</span>
+                  ${cat ? `<span class="sr-p-cat">·${esc(cat)}</span>` : ''}
+                </span>
+              </span>
+            </div>`;
+        }).join('');
+      } else {
+        unseenStripEl.innerHTML = '';
+      }
+
       // "应到" strictly reflects people whose shift has ALREADY started (including on-leave); upcoming shifts sit in "未到班"
       $('#cntWalkExpected').textContent = dueSchedTotal;
       $('#cntWalkUnseen').textContent = remCnt;
@@ -8026,11 +8126,15 @@
           </div>`;
       } else if (mode === 'WALK_SETTLE') {
         const snap = getWalkSnapshot();
-        const unseen = snap.unseenExpected;
+        const unseen = [...snap.unseenExpected];
         if (!unseen.length) {
           stampCurrentDay(true);
           return;
         }
+        if (targetEmpId) {
+          unseen.sort((a, b) => (a.emp.id === targetEmpId ? -1 : b.emp.id === targetEmpId ? 1 : 0));
+        }
+        const monthStats = getMonthLeaveStats(patrolDate.slice(0, 7));
         const defChoice = walkRound === 'AM' ? 'AM' : 'PM';
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
         walkSettleMap = {};
@@ -8050,11 +8154,32 @@
         const rowsHtml = unseen.map((x) => {
           const cat = getEmpCategory(x.emp);
           const cur = walkSettleMap[x.emp.id];
+          const avInner = x.emp.avatar
+            ? `<img src="${x.emp.avatar}" alt="" />`
+            : esc(getAvatarChar(x.emp));
+          const sh = getShiftPreset(x.emp);
+          const shTxt = x.isDuty && walkRound === 'PM'
+            ? `晚值班 · ${x.gate.label}`
+            : (sh ? `${sh.label} · ${x.gate.label}` : x.gate.label);
+          const mInfo = monthStats.byEmp[x.emp.id] || { days: 0, compDays: 0 };
+          const effQ = roundHalf(MONTHLY_QUOTA + (mInfo.compDays || 0));
+          const isOver = mInfo.days > effQ;
+          const qTxt = mInfo.days > 0 ? `本月休${fmtCnDays(mInfo.days)}` : '满勤';
           return `
             <div class="settle-row" data-settle-emp="${x.emp.id}">
               <div class="settle-person">
-                <span class="settle-name">${esc(x.emp.name)}</span>
-                ${cat ? `<span class="settle-cat">${esc(cat)}</span>` : ''}
+                <span class="settle-av" data-open-drawer="${x.emp.id}" title="点头像查看 ${esc(x.emp.name)} 档案">${avInner}</span>
+                <div class="settle-meta">
+                  <div class="settle-name-row">
+                    <span class="settle-name">${esc(x.emp.name)}</span>
+                    ${cat ? `<span class="settle-cat">${esc(cat)}</span>` : ''}
+                  </div>
+                  <div class="settle-sub">${esc(shTxt)}</div>
+                </div>
+                <div class="settle-quota ${isOver ? 'over' : ''}">
+                  <span>${qTxt}</span>
+                  ${buildQuotaRingHtml(mInfo.days, effQ, isOver)}
+                </div>
               </div>
               <div class="settle-opts">
                 <button type="button" class="st-opt ${cur === 'AM' ? 'sel-AM' : ''}" data-settle-pick="AM">上午休</button>
@@ -9080,6 +9205,10 @@
         toggleWalkCheck(empId, { x: e.clientX, y: e.clientY });
       });
       $('#walkStampBtn').addEventListener('click', () => stampCurrentDay(true));
+      $('#walkUnseenStrip').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-walk-settle-emp]');
+        if (card) openQuickActionModal('WALK_SETTLE', card.dataset.walkSettleEmp);
+      });
       $('#allPresentStampBtn').addEventListener('click', () => stampCurrentDay(false));
       $('#walkResetBtn').addEventListener('click', () => {
         const map = getWalkRoundMap(patrolDate, walkRound);
