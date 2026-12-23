@@ -2894,9 +2894,11 @@
     .walk-card.is-seen .walk-sub.s-seen {
       color: var(--accent);
       font-weight: 600;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* Living Breathing Champagne-Gold Star-Dot */
@@ -3293,7 +3295,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.40</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v3.41</button>
         </div>
       </aside>
 
@@ -3304,7 +3306,7 @@
           <header class="topbar">
             <div class="topbar-left">
               <span class="page-title">每日签到</span>
-              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.40</button>
+              <button type="button" class="ver-reset-btn version-force-btn" id="topVersionBtn" title="单击界面归位 · 双击强制拉新">v3.41</button>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启签到录入</button>
             </div>
             <div class="topbar-right">
@@ -3540,7 +3542,7 @@
             </div>
             <div class="topbar-right">
               <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换明暗</button>
-              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.40 · 归位/拉新</button>
+              <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击归位 · 双击强制拉新">v3.41 · 归位/拉新</button>
             </div>
           </header>
 
@@ -3859,7 +3861,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v3.40';
+    const APP_VERSION = 'v3.41';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4720,7 +4722,7 @@
       const ol = db.openLeaves && db.openLeaves[empId];
       if (!emp || !ol) return null;
       const retDate = returnDate || todayStr();
-      const prevDay = shiftDate(retDate, -1);
+      const prevDay = addDays(retDate, -1);
       const fullDates = ol.startDate <= prevDay ? enumerateDatesUTC(ol.startDate, prevDay) : [];
       const baseNote = `连休返岗结算（${ol.startDate.slice(5)}起）${ol.note ? ' · ' + ol.note : ''}`;
       let totalAbsent = 0;
@@ -4848,9 +4850,8 @@
       }
       // Reflect ongoing open-ended leaves up to today (without double-counting formal ledger entries)
       if (db.openLeaves) {
-        const [yNum, mNum] = ym.split('-').map(Number);
         const ymStart = `${ym}-01`;
-        const ymEnd = `${ym}-${pad2(daysInMonth(yNum, mNum))}`;
+        const ymEnd = `${ym}-${pad2(daysInMonth(ym))}`;
         const today = todayStr();
         const capEnd = ymEnd < today ? ymEnd : today;
         if (ymStart <= capEnd) {
@@ -6057,7 +6058,7 @@
       }
       if (nowMin >= endMin) {
         const eTxt = fmtMinHHMM(endMin);
-        return { code: 'ENDED', canCheck: false, label: `${eTxt} 已下班`, toast: `「${emp.name}」${eTxt} 已下班，下班时间不可点到`, startMin, endMin };
+        return { code: 'ENDED', canCheck: true, label: `${eTxt}下班 · 可补点`, toast: '', startMin, endMin };
       }
       return { code: 'OPEN', canCheck: true, label: `${fmtMinHHMM(startMin)}-${fmtMinHHMM(endMin)}`, toast: '', startMin, endMin };
     }
@@ -6139,8 +6140,7 @@
       let subHtml = '';
       let subCls = baseCls;
       if (x.isSeen) {
-        const endHint = x.gate.code === 'ENDED' ? ' · 已下班' : '';
-        subHtml = `<span class="walk-lit-dot"></span><span>已到 ${esc(x.seenTime)}${endHint}</span>`;
+        subHtml = `<span class="walk-lit-dot"></span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">已到 ${esc(x.seenTime)}</span>`;
         subCls = 's-seen';
       } else if (x.bucket === 'leave') {
         const olInfo = getOpenLeaveForEmp(x.emp.id, patrolDate);
@@ -6160,7 +6160,7 @@
       } else if (x.gate.code === 'BEFORE') {
         subText = `${baseText} · ${fmtMinHHMM(x.gate.startMin)}上班`;
       } else if (x.gate.code === 'ENDED') {
-        subText = `${baseText} · ${fmtMinHHMM(x.gate.endMin)}下班`;
+        subText = `${fmtMinHHMM(x.gate.endMin)}下班 · 点此补签`;
       } else if (x.gate.code === 'PAST' || x.gate.code === 'FUTURE') {
         subText = `${baseText} · ${fmtMinHHMM(x.gate.startMin)}-${fmtMinHHMM(x.gate.endMin)}`;
       } else {
