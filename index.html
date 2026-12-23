@@ -670,6 +670,9 @@
     .st-opt.sel-UNKNOWN { background: var(--warn); color: #FFF; font-weight: 600; }
     .st-opt.sel-SEEN { background: var(--accent); color: #FFF; font-weight: 600; }
     .st-opt.sel-SKIP { background: var(--text-2); color: var(--bg); font-weight: 600; }
+    .st-opt.sel-RETURN_PM { background: var(--am); color: #FFF; font-weight: 600; }
+    .st-opt.sel-RETURN_FULL { background: var(--ok); color: #FFF; font-weight: 600; }
+    .st-opt-full { grid-column: 1 / -1; }
 
     .view {
       display: none;
@@ -2268,7 +2271,6 @@
     .dp-seg.sel-OT { background: var(--ok); color: #FFF; font-weight: 600; }
     .dp-seg.sel-SWAP { background: var(--swap); color: #FFF; font-weight: 600; }
     .drawer-period-ctrl.cols-2 { grid-template-columns: repeat(2, 1fr); }
-    .drawer-period-ctrl.cols-4 { grid-template-columns: repeat(4, 1fr); }
     .drawer-open-leave {
       padding: 10px 12px;
       border-radius: var(--radius-sm);
@@ -3101,6 +3103,28 @@
     }
 
     /* Borderless Self-Drawing Champagne-Gold Checkmark (Appears ONLY on Checked-In Items) */
+    .walk-card-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .walk-more-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      color: var(--text-3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.62;
+      transition: background-color 0.12s, color 0.12s, opacity 0.12s;
+    }
+    .walk-more-btn:hover { background: var(--surface-hover); color: var(--text); opacity: 1; }
+    .walk-more-btn svg { width: 15px; height: 15px; }
     .walk-chk-fx {
       width: 18px;
       height: 18px;
@@ -3475,7 +3499,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.6</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.7</button>
         </div>
       </aside>
 
@@ -3534,7 +3558,7 @@
               </div>
               <div class="walk-tabs" id="walkFilterGroup">
                 <button type="button" class="walk-tab active" data-walk-filter="expected">应到 <span class="walk-tab-num" id="cntWalkExpected">0</span></button>
-                <button type="button" class="walk-tab" data-walk-filter="unseen">未见 <span class="walk-tab-num" id="cntWalkUnseen">0</span></button>
+                <button type="button" class="walk-tab" data-walk-filter="unseen">待核 <span class="walk-tab-num" id="cntWalkUnseen">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="seen">已到 <span class="walk-tab-num" id="cntWalkSeen">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="leave">请假 <span class="walk-tab-num" id="cntWalkLeave">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="unknown" id="walkUnknownFilterBtn" style="display:none;">不知去向 <span class="walk-tab-num" id="cntWalkUnknown">0</span></button>
@@ -3833,7 +3857,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.6 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.7 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -3937,7 +3961,7 @@
       <span id="commitDetail"></span>
     </div>
     <div class="commit-actions">
-      <input type="text" class="commit-input" id="commitNoteInput" placeholder="可选备注（如早巡未见）" />
+      <input type="text" class="commit-input" id="commitNoteInput" placeholder="可选备注（如临时请假）" />
       <button type="button" class="btn btn-sm" style="background:transparent;color:#D7D4CC;border-color:rgba(255,255,255,0.22);" id="discardStagedBtn">清空</button>
       <button type="button" class="btn btn-accent btn-sm" id="confirmCommitBtn">确认落账并锁定</button>
     </div>
@@ -3952,7 +3976,8 @@
         <div style="font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="drawerEmpMeta">个人考勤档案</div>
       </div>
       <div class="drawer-head-acts">
-        <button type="button" class="drawer-lock-btn" id="drawerLockBtn" title="点击开锁后才能修改休假与资料">🔒 开锁</button>
+        <button type="button" class="btn btn-sm" id="drawerQuickDayBtn" title="快捷调整当前日期考勤状态">改当日状态</button>
+        <button type="button" class="drawer-lock-btn" id="drawerLockBtn" title="点击开锁后才能修改历史记录与资料">🔒 开锁</button>
         <button type="button" class="btn btn-sm btn-ghost" id="closeDrawerBtn" style="padding:4px 7px;" title="关闭">✕</button>
       </div>
     </div>
@@ -4048,7 +4073,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v4.6';
+    const APP_VERSION = 'v4.7';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -5185,24 +5210,24 @@
     }
 
     function stampCurrentDay(fromWalk = false) {
-      const isToday = patrolDate === todayStr();
-      const snap = isToday ? getWalkSnapshot() : null;
-      const hasWalkStarted = Boolean(snap && snap.seenExpected.length > 0);
-      const unseenCnt = snap ? snap.unseenExpected.length : 0;
+      const isFuture = patrolDate > todayStr();
+      const snap = !isFuture ? getWalkSnapshot() : null;
+      const hasWalkStarted = Boolean(snap && (snap.seenExpected.length > 0 || snap.unknownExpected.length > 0));
+      const pendingCnt = snap ? snap.unseenExpected.length : 0;
 
-      // If patrol has started today and unseen people remain, open 1-step settlement modal from EITHER view!
-      if (isToday && hasWalkStarted && unseenCnt > 0) {
+      // If roll-call has started and pending staff remain, open 1-step settlement modal from EITHER view!
+      if (!isFuture && hasWalkStarted && pendingCnt > 0) {
         openQuickActionModal('WALK_SETTLE');
         return;
       }
 
       if (fromWalk) {
-        if (!isToday) {
-          toast('仅支持在当日巡查中签章');
+        if (isFuture) {
+          toast('未到该日期，暂不可签章');
           return;
         }
-        if (snap.expectedItems.length > 0 && snap.seenExpected.length === 0) {
-          toast('请先点选已见在岗人员，再完成签章');
+        if (snap.dueExpected.length > 0 && snap.seenExpected.length === 0 && snap.unknownExpected.length === 0) {
+          toast('请先点选已到人员，再完成签章');
           return;
         }
         const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
@@ -5211,7 +5236,7 @@
         const unkNames = snap.unknownExpected.map((x) => x.emp.name);
         const unkTail = unkNames.length ? `，不知去向 ${unkNames.length} 人（${unkNames.join('、')}）` : '';
         const upTail = snap.upcomingItems.length ? `，未到班 ${snap.upcomingItems.length} 人` : '';
-        const note = `${rName}完成：应到 ${snap.dueScheduled.length} 人，已到 ${seenCnt} 人，请假 ${lvCnt} 人${unkTail}${upTail}`;
+        const note = `${rName}核对完成：应到 ${snap.dueScheduled.length} 人，已到 ${seenCnt} 人，请假 ${lvCnt} 人${unkTail}${upTail}`;
         appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note });
         saveDB(true);
         renderAll();
@@ -5220,7 +5245,7 @@
       }
 
       if (isDatePatrolled(patrolDate)) {
-        toast(`${patrolDate} 今日已签章留痕`);
+        toast(`${patrolDate} 已签章留痕`);
         return;
       }
       appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note: '现场确认全员在岗' });
@@ -5321,11 +5346,14 @@
       const hasOtToday = Boolean(cachedActiveExtras.otByEmp[empId]?.length);
       const hasSwapToday = Boolean(cachedActiveExtras.swapByEmp[empId]?.length);
       const ol = getOpenLeaveForEmp(empId, patrolDate);
+      const seenInfo = getEmpWalkSeenInfo(empId, patrolDate);
       if (ol && effectivePeriod === 'FULL') {
         return `<span class="emp-status-txt st-IDLE">长假中</span>`;
       }
       if (effectivePeriod !== 'NONE') {
-        const suffix = hasSwapToday ? '·调' : (hasOtToday ? '·加' : '');
+        const halfArr = (effectivePeriod === 'AM' && seenInfo.pm) ? '·晚到'
+          : (effectivePeriod === 'PM' && seenInfo.am) ? '·早到' : '';
+        const suffix = halfArr || (hasSwapToday ? '·调' : (hasOtToday ? '·加' : ''));
         return `<span class="emp-status-txt st-${effectivePeriod}">${PERIOD_LABEL[effectivePeriod]}${suffix}</span>`;
       }
       if (hasOtToday) {
@@ -5337,15 +5365,14 @@
         return `<span class="emp-status-txt st-SWAP">调班</span>`;
       }
       const emp = getStaffById(empId);
-      // Mirror active patrol round status identically so Overview and Walk never contradict each other
+      // Mirror active patrol round status strictly & clearly
       if (walkCtx && walkCtx.isUnknown) {
         return `<span class="emp-status-txt st-UNSEEN">不知去向</span>`;
       }
       if (walkCtx && walkCtx.started) {
         if (walkCtx.seenTime) return `<span class="emp-status-txt st-ON">◆ 已到 ${esc(walkCtx.seenTime)}</span>`;
-        if (walkCtx.isUnseen) return `<span class="emp-status-txt st-UNSEEN">未见</span>`;
+        if (walkCtx.isUnseen) return `<span class="emp-status-txt st-IDLE">待核</span>`;
       }
-      const seenInfo = getEmpWalkSeenInfo(empId, patrolDate);
       const liveShift = getLiveShiftState(emp, patrolDate);
       if (seenInfo.any) {
         return `<span class="emp-status-txt st-ON">◆ 已到 ${seenInfo.latest}</span>`;
@@ -5445,7 +5472,7 @@
       const stampBtn = $('#allPresentStampBtn');
       if (snap.isViewingToday && wStarted && wUnseen > 0) {
         stampBtn.className = 'btn btn-sm btn-ok';
-        stampBtn.textContent = `结算未见(${wUnseen})并签章`;
+        stampBtn.textContent = `处理待核(${wUnseen})并签章`;
       } else {
         stampBtn.className = patrolled ? 'btn btn-sm btn-ghost' : 'btn btn-sm btn-ok';
         stampBtn.textContent = patrolled ? '✓ 已签章' : '今日签章';
@@ -5538,10 +5565,10 @@
         ? '点击查看全员'
         : (wStarted
             ? (wUnseen > 0
-                ? `<span class="sr-kpi-walk-link" data-go-walk="unseen">未见 ${wUnseen} · 请假 ${wDueLv}${wUnkCnt > 0 ? ` · 不知去向${wUnkCnt}` : ''}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}` : ''} ›</span>`
+                ? `<span class="sr-kpi-walk-link" data-go-walk="unseen">待核 ${wUnseen} · 本班请假 ${wDueLv}${wUnkCnt > 0 ? ` · 不知去向${wUnkCnt}` : ''}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}` : ''} ›</span>`
                 : (wUnkCnt > 0
-                    ? `<span class="sr-kpi-walk-link" data-go-walk="unknown">不知去向 ${wUnkCnt}人 · 请假 ${wDueLv} ›</span>`
-                    : `<span class="sr-kpi-walk-link" data-go-walk="expected">请假 ${wDueLv}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}人` : ' · 已齐 ✓'}</span>`))
+                    ? `<span class="sr-kpi-walk-link" data-go-walk="unknown">不知去向 ${wUnkCnt}人 · 本班请假 ${wDueLv} ›</span>`
+                    : `<span class="sr-kpi-walk-link" data-go-walk="expected">本班请假 ${wDueLv}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}人` : ' · 已核齐 ✓'}</span>`))
             : (wUpCnt > 0
                 ? `<span class="sr-kpi-walk-link" data-go-walk="expected">${wNextTxt}再来${wUpCnt}人 · 去巡查 ›</span>`
                 : (wDueLv > 0
@@ -6417,18 +6444,18 @@
 
       const [startMin, endMin] = win;
       if (dateStr > tStr) {
-        return { code: 'FUTURE', canCheck: false, label: '未到日期', toast: '未到该巡查日期，不可提前点到', startMin, endMin };
+        return { code: 'FUTURE', canCheck: false, label: '未到日期', toast: '未到该日期，可点右侧「···」提前登记休假', startMin, endMin };
       }
       if (dateStr < tStr) {
-        return { code: 'PAST', canCheck: false, label: '历史只读', toast: '历史巡查已结束，仅支持查看或补记休假', startMin, endMin };
+        return { code: 'PAST', canCheck: true, label: `${fmtMinHHMM(startMin)}-${fmtMinHHMM(endMin)}`, toast: '', startMin, endMin };
       }
       if (nowMin < startMin) {
         const sTxt = fmtMinHHMM(startMin);
-        return { code: 'BEFORE', canCheck: false, label: `${sTxt} 上班`, toast: `「${emp.name}」${sTxt} 才上班，未到时间不可点到`, startMin, endMin };
+        return { code: 'BEFORE', canCheck: true, label: `${sTxt}上班`, toast: '', startMin, endMin };
       }
       if (nowMin >= endMin) {
         const eTxt = fmtMinHHMM(endMin);
-        return { code: 'ENDED', canCheck: true, label: `${eTxt}下班 · 可补点`, toast: '', startMin, endMin };
+        return { code: 'ENDED', canCheck: true, label: `${eTxt}下班 · 可补改`, toast: '', startMin, endMin };
       }
       return { code: 'OPEN', canCheck: true, label: `${fmtMinHHMM(startMin)}-${fmtMinHHMM(endMin)}`, toast: '', startMin, endMin };
     }
@@ -6491,8 +6518,7 @@
 
     function renderWalkCardHtml(x) {
       const avInner = x.emp.avatar ? `<img src="${x.emp.avatar}" alt="" />` : esc(getAvatarChar(x.emp));
-      const isPastUnseen = x.gate.code === 'PAST' && x.bucket === 'expected' && !x.isSeen;
-      const isTimeLocked = !isPastUnseen && !x.gate.canCheck;
+      const isTimeLocked = !x.gate.canCheck;
 
       const clsList = ['walk-card'];
       if (x.isSeen) clsList.push('is-seen');
@@ -6507,7 +6533,6 @@
       else if (x.bucket === 'off') clsList.push('is-off');
       else if (isTimeLocked) clsList.push('is-locked');
 
-      // Preserve rich context (shift / duty / OT / swap / half-day leave) even when locked or viewing history
       const sh = getShiftPreset(x.emp);
       let baseText = sh ? sh.label : (getEmpCategory(x.emp) || '未排班');
       let baseCls = '';
@@ -6531,31 +6556,33 @@
       let subHtml = '';
       let subCls = baseCls;
       if (x.isSeen) {
-        subHtml = `<span class="walk-lit-dot"></span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">已到 ${esc(x.seenTime)}</span>`;
+        const halfPrefix = (x.lvPeriod === 'AM' && walkRound === 'PM') ? '上午休 · '
+          : (x.lvPeriod === 'PM' && walkRound === 'AM') ? '下午休 · ' : '';
+        subHtml = `<span class="walk-lit-dot"></span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${halfPrefix}已到 ${esc(x.seenTime)}</span>`;
         subCls = 's-seen';
       } else if (x.isUnknown) {
-        subText = x.gate.canCheck ? `不知去向 ${x.unknownTime} · 点此补签` : `不知去向 ${x.unknownTime}`;
+        subText = `不知去向 ${x.unknownTime} · 点此调状态`;
         subCls = 's-unk';
       } else if (x.bucket === 'leave') {
         const olInfo = getOpenLeaveForEmp(x.emp.id, patrolDate);
         if (olInfo) {
-          subText = x.gate.canCheck ? `长假中 · 点此返岗` : `长假中`;
+          subText = `长假中 · 点此调状态`;
           subCls = '';
         } else {
-          subText = x.gate.canCheck ? `${PERIOD_LABEL[x.lvPeriod]} · 点此销假` : PERIOD_LABEL[x.lvPeriod];
+          subText = `${PERIOD_LABEL[x.lvPeriod]} · 点此调状态`;
           subCls = `s-lv-${x.lvPeriod}`;
         }
       } else if (x.bucket === 'off') {
         subText = x.gate.label;
         subCls = '';
-      } else if (isPastUnseen) {
-        subText = `${baseText} · 点此补记休假`;
       } else if (x.gate.code === 'BEFORE') {
         subText = `${baseText} · ${fmtMinHHMM(x.gate.startMin)}上班`;
       } else if (x.gate.code === 'ENDED') {
-        subText = `${fmtMinHHMM(x.gate.endMin)}下班 · 点此补签`;
-      } else if (x.gate.code === 'PAST' || x.gate.code === 'FUTURE') {
-        subText = `${baseText} · ${fmtMinHHMM(x.gate.startMin)}-${fmtMinHHMM(x.gate.endMin)}`;
+        subText = `${fmtMinHHMM(x.gate.endMin)}下班 · 可补点/记休`;
+      } else if (x.gate.code === 'PAST') {
+        subText = `${baseText} · 点此补录`;
+      } else if (x.gate.code === 'FUTURE') {
+        subText = `${baseText} · 未到日期`;
       } else {
         subText = `${baseText} · ${x.gate.label}`;
       }
@@ -6564,6 +6591,7 @@
       const chkFxHtml = x.isSeen
         ? `<span class="walk-chk-fx" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7.5"/></svg></span>`
         : '';
+      const moreBtnHtml = `<button type="button" class="walk-more-btn" data-walk-edit="${x.emp.id}" title="调整状态（请假 / 长假 / 返岗 / 不知去向）" aria-label="调整状态"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>`;
       return `
         <div class="${clsList.join(' ')}" data-walk-emp="${x.emp.id}"${litStyle}>
           <div class="walk-av-wrap" data-open-drawer="${x.emp.id}" title="点头像查看个人档案">
@@ -6573,7 +6601,7 @@
             <div class="walk-name">${esc(x.emp.name)}</div>
             <div class="walk-sub ${subCls}">${subHtml || esc(subText)}</div>
           </div>
-          ${chkFxHtml}
+          <div class="walk-card-right">${chkFxHtml}${moreBtnHtml}</div>
         </div>`;
     }
 
@@ -6584,7 +6612,6 @@
       const roundLabel = walkRound === 'AM' ? '早中巡查' : '晚班巡查';
       const dueSchedTotal = snap.dueScheduled.length;
       const dueExpTotal = snap.dueExpected.length;
-      const openCnt = snap.openExpected.length;
       const seenCnt = snap.seenExpected.length;
       const remCnt = snap.unseenExpected.length;
       const unkCnt = snap.unknownExpected.length;
@@ -6598,24 +6625,27 @@
       const isToday = patrolDate === tStr;
 
       const stampBtn = $('#walkStampBtn');
-      stampBtn.style.display = isToday ? '' : 'none';
-      stampBtn.textContent = (seenCnt > 0 && remCnt > 0) ? `结算未见(${remCnt})并签章` : '完成签章';
-      $('#walkResetBtn').style.display = (isToday && (seenCnt > 0 || unkCnt > 0) && openCnt > 0) ? '' : 'none';
+      stampBtn.style.display = !isFuture ? '' : 'none';
+      stampBtn.textContent = (seenCnt > 0 && remCnt > 0) ? `处理待核(${remCnt})并签章` : '完成签章';
+      $('#walkResetBtn').style.display = (!isFuture && (seenCnt > 0 || unkCnt > 0)) ? '' : 'none';
 
       const r = 18;
       const circ = 2 * Math.PI * r;
       const dashOff = circ * (1 - pct / 100);
+      const allEndedNow = isToday && dueSchedTotal > 0 && upCnt === 0 && snap.dueScheduled.every((x) => x.gate.code === 'ENDED');
       let statusNote = '';
       if (isFuture) {
-        statusNote = `<span class="walk-hero-closed">· 未到日期，暂不可点到</span>`;
+        statusNote = `<span class="walk-hero-closed">· 未到日期，可点右侧「···」提前记假</span>`;
       } else if (isPast) {
-        statusNote = `<span class="walk-hero-closed">· 历史记录，仅查看或补记假</span>`;
+        statusNote = `<span class="walk-hero-closed">· 历史考勤，随时可补录或调整</span>`;
       } else if (dueSchedTotal === 0 && upCnt > 0) {
         statusNote = `<span class="walk-hero-closed">· 未到班，${snap.nextStartLabel} 起陆续上班（${upCnt}人）</span>`;
       } else if (upCnt > 0) {
         statusNote = `<span>· ${snap.nextStartLabel} 再来 ${upCnt} 人（本班共 ${snap.scheduledItems.length} 人）</span>`;
+      } else if (allEndedNow) {
+        statusNote = `<span>· 本班已下班，随时可补录或改状态</span>`;
       } else {
-        statusNote = `<span>· 本班全员已到上班点</span>`;
+        statusNote = `<span>· 本班已到上班点，点「···」可随时改状态</span>`;
       }
 
       let headlineTail = '';
@@ -6624,15 +6654,13 @@
       } else if (dueSchedTotal === 0 && upCnt > 0) {
         headlineTail = `<span class="walk-hero-closed">· ${snap.nextStartLabel}开班</span>`;
       } else if (isAllDone) {
-        headlineTail = `<span class="walk-hero-rem done">· ${upCnt > 0 ? '当前已齐' : '已齐'}</span>`;
+        headlineTail = `<span class="walk-hero-rem done">· ${upCnt > 0 ? '当前已核齐' : '已核齐'}</span>`;
       } else if (remCnt === 0 && unkCnt > 0) {
         headlineTail = '';
-      } else if (isPast) {
-        headlineTail = seenCnt === 0
-          ? `<span class="walk-hero-closed">· 当日未巡查</span>`
-          : `<span class="walk-hero-rem">· 未见 ${remCnt}人</span>`;
+      } else if (isPast && seenCnt === 0) {
+        headlineTail = `<span class="walk-hero-closed">· 待核 ${remCnt}人</span>`;
       } else {
-        headlineTail = `<span class="walk-hero-rem">· 未见 ${remCnt}人</span>`;
+        headlineTail = `<span class="walk-hero-rem">· 待核 ${remCnt}人</span>`;
       }
 
       $('#walkHeroLeft').innerHTML = `
@@ -6659,21 +6687,21 @@
           </div>
         </div>`;
 
-      // Show compact frameless unseen mini-cards inside patrol hero once patrol started and <= 6 unseen remain
+      // Show compact frameless pending mini-cards inside patrol hero once roll-call started and <= 6 pending remain
       const unseenStripEl = $('#walkUnseenStrip');
-      if (isToday && seenCnt > 0 && remCnt > 0 && remCnt <= 6) {
+      if (!isFuture && seenCnt > 0 && remCnt > 0 && remCnt <= 6) {
         unseenStripEl.innerHTML = snap.unseenExpected.map((x) => {
           const avInner = x.emp.avatar
             ? `<img src="${x.emp.avatar}" alt="" />`
             : esc(getAvatarChar(x.emp));
           const cat = getEmpCategory(x.emp);
           return `
-            <div class="sr-person p-UNSEEN" data-walk-settle-emp="${x.emp.id}" title="点此处理 ${esc(x.emp.name)}（记休 / 不知去向 / 补签）">
+            <div class="sr-person p-UNSEEN" data-walk-settle-emp="${x.emp.id}" title="点此核对 ${esc(x.emp.name)}（记休 / 不知去向 / 补签）">
               <span class="sr-av">${avInner}</span>
               <span class="sr-p-info">
                 <span class="sr-p-name">${esc(x.emp.name)}</span>
                 <span class="sr-p-sub">
-                  <span class="sr-p-period">未见</span>
+                  <span class="sr-p-period">待核</span>
                   ${cat ? `<span class="sr-p-cat">·${esc(cat)}</span>` : ''}
                 </span>
               </span>
@@ -6857,26 +6885,15 @@
         || (walkRound === 'AM' && lvEntry.period === 'AM')
         || (walkRound === 'PM' && lvEntry.period === 'PM')
       );
-      let settledOpenRes = null;
-      if (conflictsRound) {
-        if (lvEntry.isOpenLeave) {
-          const estDays = Math.max(0, diffDaysUTC(lvEntry.openStart, patrolDate));
-          if (!confirm(`「${emp.name}」自 ${lvEntry.openStart.slice(5)} 起连休（中途缺勤 ${estDays} 天），确认今日已返岗并自动补记缺勤天数？`)) return;
-          settledOpenRes = endOpenLeaveAndSettle(emp.id, patrolDate, false);
-        } else {
-          if (!confirm(`「${emp.name}」今日已登记「${PERIOD_LABEL[lvEntry.period]}」，确认本人已到岗并自动撤销该休假？`)) return;
-          appendLedgerEntry({
-            type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
-            period: lvEntry.period, delta: -PERIOD_DAYS[lvEntry.period],
-            refSeq: lvEntry.seq, note: '现场巡查见本人到岗，撤销休假'
-          });
-          if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
-        }
-      }
-
       const unkMap = getWalkUnknownMap(patrolDate, walkRound);
       const wasUnknown = Boolean(unkMap[empId]);
-      if (wasUnknown) delete unkMap[empId];
+
+      // If currently on leave, long leave, or unknown whereabouts, open the clean 1-tap Status Editor (preserves half-day leave when returning in PM!)
+      if (conflictsRound || wasUnknown) {
+        openQuickActionModal('WALK_LEAVE', empId);
+        return;
+      }
+
       const now = new Date();
       map[empId] = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
       lastLitWalkDelayMap = { [empId]: 0 };
@@ -6885,21 +6902,13 @@
       if (scrollBox) scrollBox.scrollTop = savedScroll;
       triggerWalkCardRipple(empId, tapPt);
 
-      // Check if this tap just completed the entire room or the whole canteen
       const afterSnap = getWalkSnapshot();
       const empCat = getEmpCategory(emp);
       const roomExp = afterSnap.dueExpected.filter((x) => getEmpCategory(x.emp) === empCat);
-      if (afterSnap.dueExpected.length > 0 && afterSnap.unseenExpected.length === 0) {
+      if (afterSnap.dueExpected.length > 0 && afterSnap.unseenExpected.length === 0 && afterSnap.unknownExpected.length === 0) {
         celebrateWalkCompletion('全食堂');
       } else if (roomExp.length > 1 && roomExp.every((x) => x.isSeen)) {
         celebrateWalkCompletion(empCat || '本组');
-      }
-      if (settledOpenRes) {
-        toast(`「${emp.name}」已返岗！自 ${settledOpenRes.startDate.slice(5)} 起中途共缺勤 ${fmtCnDays(settledOpenRes.totalAbsent, '0天')}，已自动入账 ✓`);
-      } else if (conflictsRound) {
-        toast(`已撤销「${emp.name}」休假并同步为到岗 ✓`);
-      } else if (wasUnknown) {
-        toast(`「${emp.name}」已到岗，已解除不知去向 ✓`);
       }
     }
 
@@ -7214,12 +7223,12 @@
           typeTag = `<span class="tag tag-danger">红字冲销</span>`;
           detail = `<span style="color:var(--danger);font-weight:500;">冲销 #${String(e.refSeq).padStart(4,'0')}${dVal !== 0 ? ` (${fmtSignedCnDays(dVal)})` : ''}</span>`;
         } else if (e.type === 'PATROL') {
-          const hasUnseen = (e.note || '').includes('未见');
-          const isWalkStamp = (e.note || '').includes('查岗');
-          typeTag = hasUnseen ? `<span class="tag tag-warn">巡查查岗</span>` : `<span class="tag tag-ok">${isWalkStamp ? '巡查签章' : '在岗签章'}</span>`;
-          detail = hasUnseen
-            ? `<span style="color:var(--warn);font-weight:500;">存在未见人员</span>`
-            : `<span style="color:var(--ok);font-weight:500;">${isWalkStamp ? '巡查全员到齐' : '全员在岗确认'}</span>`;
+          const hasUnknown = (e.note || '').includes('不知去向');
+          const isWalkStamp = (e.note || '').includes('巡') || (e.note || '').includes('查岗');
+          typeTag = hasUnknown ? `<span class="tag tag-warn">巡查异常</span>` : `<span class="tag tag-ok">${isWalkStamp ? '巡查签章' : '在岗签章'}</span>`;
+          detail = hasUnknown
+            ? `<span style="color:var(--warn);font-weight:500;">含不知去向</span>`
+            : `<span style="color:var(--ok);font-weight:500;">${isWalkStamp ? '巡查核对签章' : '全员在岗确认'}</span>`;
         } else if (e.type === 'CARRYOVER') {
           typeTag = `<span class="tag tag-warn">遗留假调整</span>`;
           detail = `<span>${fmtSignedCnDays(dVal)}</span>`;
@@ -8142,7 +8151,7 @@
 
         const batchHtml = unseen.length > 1 ? `
           <div class="settle-batch">
-            <span>共 ${unseen.length} 人未见 · 批量设为：</span>
+            <span>共 ${unseen.length} 人待核 · 批量设为：</span>
             <span class="settle-batch-btns">
               <button type="button" class="btn btn-sm" data-settle-all="${defChoice}" style="height:24px;padding:0 7px;font-size:11px;">全部${defChoice === 'AM' ? '上午休' : '下午休'}</button>
               <button type="button" class="btn btn-sm" data-settle-all="FULL" style="height:24px;padding:0 7px;font-size:11px;">全部全天休</button>
@@ -8193,7 +8202,7 @@
             </div>`;
         }).join('');
 
-        $('#quickModalTitle').textContent = `${rName}收尾 · 处理未见（${unseen.length}人）`;
+        $('#quickModalTitle').textContent = `${rName}收尾 · 处理待核（${unseen.length}人）`;
         $('#quickModalSaveBtn').className = 'btn btn-sm btn-primary';
         $('#quickModalSaveBtn').textContent = '确认结算并签章';
         $('#quickModalBody').innerHTML = `
@@ -8203,30 +8212,91 @@
         const emp = getStaffById(targetEmpId);
         if (!emp) return;
         quickWalkLeaveEmpId = emp.id;
-        quickWalkLeavePeriod = walkRound === 'AM' ? 'AM' : 'PM';
+
+        const lvEntry = getActiveLeavesForDate(patrolDate)[emp.id];
+        const isLong = Boolean(lvEntry && lvEntry.isOpenLeave);
+        const curLv = lvEntry ? lvEntry.period : 'NONE';
+        const seenMap = getWalkRoundMap(patrolDate, walkRound);
+        const unkMap = getWalkUnknownMap(patrolDate, walkRound);
+        const isSeenRound = Boolean(seenMap[emp.id]);
+        const isUnkRound = Boolean(unkMap[emp.id]);
+        const rName = walkRound === 'AM' ? '早中班' : '晚班';
+
+        // Smart default selection based on current state!
+        if (isLong) {
+          quickWalkLeavePeriod = walkRound === 'PM' ? 'RETURN_PM' : 'RETURN_FULL';
+        } else if (curLv === 'FULL' && walkRound === 'PM') {
+          quickWalkLeavePeriod = 'RETURN_PM';
+        } else if (curLv !== 'NONE' || isUnkRound) {
+          quickWalkLeavePeriod = 'SEEN';
+        } else {
+          quickWalkLeavePeriod = walkRound === 'AM' ? 'AM' : 'PM';
+        }
+
         const stats = getMonthLeaveStats(patrolDate.slice(0, 7));
         const info = stats.byEmp[emp.id] || { days: 0, compDays: 0 };
         const effQ = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
-        const rem = Math.max(0, roundHalf(effQ - info.days));
-        $('#quickModalTitle').textContent = `未见到 · 记休假（${emp.name}）`;
-        $('#quickModalSaveBtn').className = 'btn btn-sm btn-accent';
-        $('#quickModalSaveBtn').textContent = '确认记休并同步';
+        const isOver = info.days > effQ;
+        const avInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
+        const cat = getEmpCategory(emp);
+        const curStatusTxt = isLong
+          ? `当前：长假中（${lvEntry.openStart.slice(5)}起）`
+          : (curLv !== 'NONE'
+              ? `当前：${PERIOD_LABEL[curLv]}`
+              : (isUnkRound
+                  ? `当前：不知去向`
+                  : (isSeenRound ? `当前：${rName}已到 ${seenMap[emp.id]}` : `当前：${rName}待核`)));
+
+        let returnRowHtml = '';
+        if (isLong) {
+          returnRowHtml = `
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'RETURN_PM' ? 'sel-RETURN_PM' : ''}" data-qm-val="RETURN_PM">下午返岗(记上午休)</button>
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'RETURN_FULL' ? 'sel-RETURN_FULL' : ''}" data-qm-val="RETURN_FULL">今日全天返岗</button>`;
+        } else if (curLv === 'FULL' && walkRound === 'PM') {
+          returnRowHtml = `
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'RETURN_PM' ? 'sel-RETURN_PM' : ''}" data-qm-val="RETURN_PM">仅上午休 · 晚班已到</button>
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'SEEN' ? 'sel-SEEN' : ''}" data-qm-val="SEEN">全天在岗(撤全天休)</button>`;
+        } else {
+          returnRowHtml = `
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'SEEN' ? 'sel-SEEN' : ''}" data-qm-val="SEEN">${rName}已到 / 在岗</button>
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'UNKNOWN' ? 'sel-UNKNOWN' : ''}" data-qm-val="UNKNOWN">不知去向</button>`;
+        }
+
+        const extraUnkHtml = (isLong || (curLv === 'FULL' && walkRound === 'PM'))
+          ? `<button type="button" class="st-opt st-opt-full ${quickWalkLeavePeriod === 'UNKNOWN' ? 'sel-UNKNOWN' : ''}" data-qm-val="UNKNOWN">不知去向</button>`
+          : '';
+
+        $('#quickModalTitle').textContent = `调整考勤状态（${patrolDate.slice(5)}）`;
+        $('#quickModalSaveBtn').className = 'btn btn-sm btn-primary';
+        $('#quickModalSaveBtn').textContent = '确认保存';
         $('#quickModalBody').innerHTML = `
-          <div style="font-size:12.5px;color:var(--text-2);background:var(--surface-2);padding:8px 10px;border-radius:var(--radius-xs);border:1px solid var(--border);">
-            日期：<strong class="mono">${patrolDate}</strong> · 本月已休 <strong>${fmtCnDays(info.days, '满勤')}</strong> · 余 <strong>${fmtCnDays(rem, '0天')}</strong>
-          </div>
-          <div class="field">
-            <label>休假时段</label>
-            <div class="drawer-period-ctrl cols-4" data-qm-group="walkleave">
-              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'AM' ? 'sel-AM' : ''}" data-qm-val="AM">上午休</button>
-              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'PM' ? 'sel-PM' : ''}" data-qm-val="PM">下午休</button>
-              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'FULL' ? 'sel-FULL' : ''}" data-qm-val="FULL">全天休</button>
-              <button type="button" class="dp-seg ${quickWalkLeavePeriod === 'OPEN' ? 'sel-FULL' : ''}" data-qm-val="OPEN">归期未定</button>
+          <div class="settle-row">
+            <div class="settle-person">
+              <span class="settle-av" data-open-drawer="${emp.id}" title="点头像查看档案">${avInner}</span>
+              <div class="settle-meta">
+                <div class="settle-name-row">
+                  <span class="settle-name">${esc(emp.name)}</span>
+                  ${cat ? `<span class="settle-cat">${esc(cat)}</span>` : ''}
+                </div>
+                <div class="settle-sub">${esc(curStatusTxt)}</div>
+              </div>
+              <div class="settle-quota ${isOver ? 'over' : ''}">
+                <span>${info.days > 0 ? `本月休${fmtCnDays(info.days)}` : '满勤'}</span>
+                ${buildQuotaRingHtml(info.days, effQ, isOver)}
+              </div>
+            </div>
+            <div class="settle-opts" data-qm-group="walkleave">
+              ${returnRowHtml}
+              <button type="button" class="st-opt ${quickWalkLeavePeriod === 'AM' ? 'sel-AM' : ''}" data-qm-val="AM">上午休</button>
+              <button type="button" class="st-opt ${quickWalkLeavePeriod === 'PM' ? 'sel-PM' : ''}" data-qm-val="PM">下午休</button>
+              <button type="button" class="st-opt ${quickWalkLeavePeriod === 'FULL' ? 'sel-FULL' : ''}" data-qm-val="FULL">全天休</button>
+              <button type="button" class="st-opt ${quickWalkLeavePeriod === 'OPEN' ? 'sel-OPEN' : ''}" data-qm-val="OPEN">长假</button>
+              ${extraUnkHtml}
             </div>
           </div>
           <div class="field">
             <label>备注（选填）</label>
-            <input type="text" class="input" id="qmNoteInput" placeholder="默认：现场巡查未见记休" />
+            <input type="text" class="input" id="qmNoteInput" placeholder="如：下午突然到岗 / 下午临时请假" />
           </div>`;
       } else if (mode === 'DUTY') {
         const di = getDutyInfoForDate(patrolDate);
@@ -8337,13 +8407,13 @@
             }
             appendLedgerEntry({
               type: 'LEAVE', date: patrolDate, empId: emp.id, empName: emp.name,
-              period: choice, delta: PERIOD_DAYS[choice], note: '巡查未见自动记休'
+              period: choice, delta: PERIOD_DAYS[choice], note: '巡查核对记休'
             });
             clearEmpWalkConflict(emp.id, patrolDate, choice);
             if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
             lvCnt++;
           } else if (choice === 'OPEN') {
-            startOpenLeave(emp.id, patrolDate, '巡查未见开启长假');
+            startOpenLeave(emp.id, patrolDate, '巡查核对开启长假');
             olCnt++;
           } else if (choice === 'UNKNOWN') {
             if (map[emp.id]) delete map[emp.id];
@@ -8379,32 +8449,150 @@
       if (quickModalMode === 'WALK_LEAVE') {
         const emp = getStaffById(quickWalkLeaveEmpId);
         if (!emp) return;
-        const note = ($('#qmNoteInput')?.value || '').trim() || (quickWalkLeavePeriod === 'OPEN' ? '归期未定连休' : '现场巡查未见记休');
-        if (quickWalkLeavePeriod === 'OPEN') {
-          startOpenLeave(emp.id, patrolDate, note);
+        const choice = quickWalkLeavePeriod;
+        const note = ($('#qmNoteInput')?.value || '').trim();
+        const existing = getActiveLeavesForDate(patrolDate)[emp.id];
+        const map = getWalkRoundMap(patrolDate, walkRound);
+        const unkMap = getWalkUnknownMap(patrolDate, walkRound);
+        const now = new Date();
+        const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+
+        if (choice === 'OPEN') {
+          startOpenLeave(emp.id, patrolDate, note || '归期未定长假');
           closeQuickActionModal();
           renderAll();
-          toast(`已开启「${emp.name}」连休（${patrolDate.slice(5)}起，返岗时自动结算缺勤天数）✓`);
+          toast(`已开启「${emp.name}」长假（${patrolDate.slice(5)}起，返岗时自动结算）✓`);
           return;
         }
-        const existing = getActiveLeavesForDate(patrolDate)[emp.id];
-        if (existing && !existing.isOpenLeave) {
+
+        if (choice === 'RETURN_PM' || choice === 'RETURN_FULL') {
+          const isPmOnly = (choice === 'RETURN_PM');
+          if (existing && existing.isOpenLeave) {
+            const res = endOpenLeaveAndSettle(emp.id, patrolDate, isPmOnly);
+            if (unkMap[emp.id]) delete unkMap[emp.id];
+            map[emp.id] = hhmm;
+            saveDB(true);
+            closeQuickActionModal();
+            renderAll();
+            if (res) toast(`「${emp.name}」已${isPmOnly ? '下午返岗(记上午休)' : '全天返岗'}，共结算缺勤 ${fmtCnDays(res.totalAbsent, '0天')} ✓`);
+            return;
+          }
+          if (existing && !existing.isOpenLeave) {
+            appendLedgerEntry({
+              type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
+              period: existing.period, delta: -PERIOD_DAYS[existing.period],
+              refSeq: existing.seq, note: note || (isPmOnly ? '下午到岗，全天休改为上午休' : '到岗撤销休假')
+            });
+          }
+          if (isPmOnly) {
+            appendLedgerEntry({
+              type: 'LEAVE', date: patrolDate, empId: emp.id, empName: emp.name,
+              period: 'AM', delta: 0.5, note: note || '上午休，下午到岗'
+            });
+            clearEmpWalkConflict(emp.id, patrolDate, 'AM');
+          }
+          if (unkMap[emp.id]) delete unkMap[emp.id];
+          map[emp.id] = hhmm;
+          if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+          saveDB(true);
+          closeQuickActionModal();
+          renderAll();
+          toast(`「${emp.name}」已改为上午休·晚班已到 ✓`);
+          return;
+        }
+
+        if (choice === 'SEEN') {
+          if (existing && existing.isOpenLeave) {
+            const res = endOpenLeaveAndSettle(emp.id, patrolDate, false);
+            if (unkMap[emp.id]) delete unkMap[emp.id];
+            map[emp.id] = hhmm;
+            saveDB(true);
+            closeQuickActionModal();
+            renderAll();
+            if (res) toast(`「${emp.name}」已返岗，共结算缺勤 ${fmtCnDays(res.totalAbsent, '0天')} ✓`);
+            return;
+          }
+          const conflictsRound = existing && (
+            existing.period === 'FULL'
+            || (walkRound === 'AM' && existing.period === 'AM')
+            || (walkRound === 'PM' && existing.period === 'PM')
+          );
+          if (conflictsRound) {
+            appendLedgerEntry({
+              type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
+              period: existing.period, delta: -PERIOD_DAYS[existing.period],
+              refSeq: existing.seq, note: note || '核对确认已到岗，撤销休假'
+            });
+          }
+          if (unkMap[emp.id]) delete unkMap[emp.id];
+          map[emp.id] = hhmm;
+          if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+          saveDB(true);
+          closeQuickActionModal();
+          renderAll();
+          toast(`已更新「${emp.name}」为在岗已到 ✓`);
+          return;
+        }
+
+        if (choice === 'UNKNOWN') {
+          if (existing && existing.isOpenLeave) {
+            endOpenLeaveAndSettle(emp.id, patrolDate, false);
+          } else if (existing) {
+            const conflictsRound = existing.period === 'FULL'
+              || (walkRound === 'AM' && existing.period === 'AM')
+              || (walkRound === 'PM' && existing.period === 'PM');
+            if (conflictsRound) {
+              appendLedgerEntry({
+                type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
+                period: existing.period, delta: -PERIOD_DAYS[existing.period],
+                refSeq: existing.seq, note: note || '改标为不知去向'
+              });
+            }
+          }
+          if (map[emp.id]) delete map[emp.id];
+          unkMap[emp.id] = hhmm;
+          if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
+          saveDB(true);
+          closeQuickActionModal();
+          renderAll();
+          toast(`已标记「${emp.name}」不知去向 ✓`);
+          return;
+        }
+
+        // AM / PM / FULL leave
+        if (existing && existing.isOpenLeave) {
+          endOpenLeaveAndSettle(emp.id, patrolDate, choice === 'AM');
+          if (choice === 'PM' || choice === 'FULL') {
+            appendLedgerEntry({
+              type: 'LEAVE', date: patrolDate, empId: emp.id, empName: emp.name,
+              period: choice, delta: PERIOD_DAYS[choice], note: note || '调整为正式休假'
+            });
+          }
+          clearEmpWalkConflict(emp.id, patrolDate, choice);
+          saveDB(true);
+          closeQuickActionModal();
+          renderAll();
+          toast(`已更新「${emp.name}」为 ${PERIOD_LABEL[choice]} ✓`);
+          return;
+        }
+
+        if (existing) {
           appendLedgerEntry({
             type: 'REVERSAL', date: patrolDate, empId: emp.id, empName: emp.name,
             period: existing.period, delta: -PERIOD_DAYS[existing.period],
-            refSeq: existing.seq, note: `巡查改记为「${PERIOD_LABEL[quickWalkLeavePeriod]}」`
+            refSeq: existing.seq, note: note || `改记为「${PERIOD_LABEL[choice]}」`
           });
         }
         appendLedgerEntry({
           type: 'LEAVE', date: patrolDate, empId: emp.id, empName: emp.name,
-          period: quickWalkLeavePeriod, delta: PERIOD_DAYS[quickWalkLeavePeriod], note
+          period: choice, delta: PERIOD_DAYS[choice], note: note || '考勤状态调整'
         });
-        clearEmpWalkConflict(emp.id, patrolDate, quickWalkLeavePeriod);
+        clearEmpWalkConflict(emp.id, patrolDate, choice);
         if (stagedChanges[emp.id] !== undefined) delete stagedChanges[emp.id];
         saveDB(true);
         closeQuickActionModal();
         renderAll();
-        toast(`已记「${emp.name}」${PERIOD_LABEL[quickWalkLeavePeriod]}，已同步台账 ✓`);
+        toast(`已更新「${emp.name}」为 ${PERIOD_LABEL[choice]}，已双向同步 ✓`);
         return;
       }
 
@@ -9194,15 +9382,16 @@
           markWalkRoomAllSeen(roomAll.dataset.walkRoomAll);
           return;
         }
+        const editBtn = e.target.closest('[data-walk-edit]');
+        if (editBtn) {
+          e.stopPropagation();
+          openQuickActionModal('WALK_LEAVE', editBtn.dataset.walkEdit);
+          return;
+        }
         if (e.target.closest('[data-open-drawer]')) return;
         const card = e.target.closest('[data-walk-emp]');
         if (!card) return;
-        const empId = card.dataset.walkEmp;
-        if (patrolDate < todayStr() && !card.classList.contains('is-seen') && !card.classList.contains('is-leave') && !card.classList.contains('is-off')) {
-          openQuickActionModal('WALK_LEAVE', empId);
-          return;
-        }
-        toggleWalkCheck(empId, { x: e.clientX, y: e.clientY });
+        toggleWalkCheck(card.dataset.walkEmp, { x: e.clientX, y: e.clientY });
       });
       $('#walkStampBtn').addEventListener('click', () => stampCurrentDay(true));
       $('#walkUnseenStrip').addEventListener('click', (e) => {
@@ -9426,11 +9615,20 @@
           grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? ' sel-PM' : ''); });
         } else if (grp.dataset.qmGroup === 'walkleave') {
           quickWalkLeavePeriod = val;
-          const selCls = val === 'OPEN' ? ' sel-FULL' : ' sel-' + val;
-          grp.querySelectorAll('.dp-seg').forEach((b) => { b.className = 'dp-seg' + (b.dataset.qmVal === val ? selCls : ''); });
+          grp.querySelectorAll('.st-opt').forEach((b) => {
+            const v = b.dataset.qmVal;
+            const spanCls = b.classList.contains('st-opt-full') ? ' st-opt-full' : (b.classList.contains('st-opt-wide') ? ' st-opt-wide' : '');
+            b.className = 'st-opt' + spanCls + (v === val ? ' sel-' + val : '');
+          });
         }
       });
 
+      $('#drawerQuickDayBtn').addEventListener('click', () => {
+        if (!openDrawerEmpId) return;
+        const targetId = openDrawerEmpId;
+        closeEmpDrawer();
+        openQuickActionModal('WALK_LEAVE', targetId);
+      });
       $('#drawerLockBtn').addEventListener('click', () => {
         if (!openDrawerEmpId) return;
         drawerUnlocked = !drawerUnlocked;
