@@ -401,7 +401,8 @@
     /* Global right clearance for iPhone Duo top-right floating status badge (Inner Landscape, Inner Portrait & Outer) */
     html.is-standalone .topbar,
     html.is-standalone .sr-head,
-    html.is-standalone .walk-hero {
+    html.is-standalone .walk-hero,
+    html.is-standalone .cat-bar-row {
       padding-right: 84px;
     }
 
@@ -3373,7 +3374,8 @@
       .topbar { padding: 8px 12px; gap: 6px; }
       html.is-standalone .topbar,
       html.is-standalone .sr-head,
-      html.is-standalone .walk-hero { padding-right: 76px; }
+      html.is-standalone .walk-hero,
+      html.is-standalone .cat-bar-row { padding-right: 76px; }
       .sr-head { padding: 2px 0 8px; }
       .sr-count { font-size: 16px; }
       .sr-hero { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; padding: 4px 0 8px; }
@@ -3437,7 +3439,7 @@
     /* 5. Ultra-Narrow Split (<= 300pt): 1-col crisp ledger */
     @media (max-width: 300px) {
       .sr-hero, .walk-unseen-strip, .staff-grid, .walk-grid { grid-template-columns: 1fr; }
-      html.is-standalone .topbar, html.is-standalone .sr-head, html.is-standalone .walk-hero { padding-right: 12px; }
+      html.is-standalone .topbar, html.is-standalone .sr-head, html.is-standalone .walk-hero, html.is-standalone .cat-bar-row { padding-right: 12px; }
     }
   </style>
 </head>
@@ -3499,7 +3501,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.7</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.8</button>
         </div>
       </aside>
 
@@ -3558,11 +3560,11 @@
               </div>
               <div class="walk-tabs" id="walkFilterGroup">
                 <button type="button" class="walk-tab active" data-walk-filter="expected">应到 <span class="walk-tab-num" id="cntWalkExpected">0</span></button>
-                <button type="button" class="walk-tab" data-walk-filter="unseen">待核 <span class="walk-tab-num" id="cntWalkUnseen">0</span></button>
-                <button type="button" class="walk-tab" data-walk-filter="seen">已到 <span class="walk-tab-num" id="cntWalkSeen">0</span></button>
+                <button type="button" class="walk-tab" data-walk-filter="unseen">未点 <span class="walk-tab-num" id="cntWalkUnseen">0</span></button>
+                <button type="button" class="walk-tab" data-walk-filter="seen">实到 <span class="walk-tab-num" id="cntWalkSeen">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="leave">请假 <span class="walk-tab-num" id="cntWalkLeave">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="unknown" id="walkUnknownFilterBtn" style="display:none;">不知去向 <span class="walk-tab-num" id="cntWalkUnknown">0</span></button>
-                <button type="button" class="walk-tab" data-walk-filter="upcoming" id="walkUpcomingFilterBtn" style="display:none;">未到班 <span class="walk-tab-num" id="cntWalkUpcoming">0</span></button>
+                <button type="button" class="walk-tab" data-walk-filter="upcoming" id="walkUpcomingFilterBtn" style="display:none;">未开班 <span class="walk-tab-num" id="cntWalkUpcoming">0</span></button>
                 <button type="button" class="walk-tab" data-walk-filter="off" id="walkOffFilterBtn" style="display:none;">无班 <span class="walk-tab-num" id="cntWalkOff">0</span></button>
               </div>
             </div>
@@ -3857,7 +3859,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.7 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.8 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -4073,7 +4075,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v4.7';
+    const APP_VERSION = 'v4.8';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -5236,7 +5238,7 @@
         const unkNames = snap.unknownExpected.map((x) => x.emp.name);
         const unkTail = unkNames.length ? `，不知去向 ${unkNames.length} 人（${unkNames.join('、')}）` : '';
         const upTail = snap.upcomingItems.length ? `，未到班 ${snap.upcomingItems.length} 人` : '';
-        const note = `${rName}核对完成：应到 ${snap.dueScheduled.length} 人，已到 ${seenCnt} 人，请假 ${lvCnt} 人${unkTail}${upTail}`;
+        const note = `${rName}核对完成：应到 ${snap.dueScheduled.length} 人，实到 ${seenCnt} 人，请假 ${lvCnt} 人${unkTail}${upTail}`;
         appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note });
         saveDB(true);
         renderAll();
@@ -5371,7 +5373,7 @@
       }
       if (walkCtx && walkCtx.started) {
         if (walkCtx.seenTime) return `<span class="emp-status-txt st-ON">◆ 已到 ${esc(walkCtx.seenTime)}</span>`;
-        if (walkCtx.isUnseen) return `<span class="emp-status-txt st-IDLE">待核</span>`;
+        if (walkCtx.isUnseen) return `<span class="emp-status-txt st-IDLE">未点</span>`;
       }
       const liveShift = getLiveShiftState(emp, patrolDate);
       if (seenInfo.any) {
@@ -5470,9 +5472,9 @@
       const wStarted = Boolean(wSnap && (wSnap.seenExpected.length > 0 || wSnap.unknownExpected.length > 0));
       const wUnseen = wSnap ? wSnap.unseenExpected.length : 0;
       const stampBtn = $('#allPresentStampBtn');
-      if (snap.isViewingToday && wStarted && wUnseen > 0) {
+      if (patrolDate <= todayStr() && wStarted && wUnseen > 0) {
         stampBtn.className = 'btn btn-sm btn-ok';
-        stampBtn.textContent = `处理待核(${wUnseen})并签章`;
+        stampBtn.textContent = `处理未点(${wUnseen})并签章`;
       } else {
         stampBtn.className = patrolled ? 'btn btn-sm btn-ghost' : 'btn btn-sm btn-ok';
         stampBtn.textContent = patrolled ? '✓ 已签章' : '今日签章';
@@ -5547,25 +5549,28 @@
       $('#srExtraList').innerHTML = exItems.join('');
 
       // Tier 3: 4 Interactive KPI Filter Cards (Zero Repetition — Click Directly to Filter Roster)
-      const dutyFilterKey = snap.isViewingToday ? (wStarted && wUnseen > 0 ? 'unseen' : 'onduty') : 'all';
-      const dutyActive = snap.isViewingToday && (patrolFilter === 'onduty' || patrolFilter === 'unseen');
+      const isNotFuture = patrolDate <= todayStr();
+      const dutyFilterKey = isNotFuture ? (wStarted && wUnseen > 0 ? 'unseen' : (snap.isViewingToday ? 'onduty' : 'all')) : 'all';
+      const dutyActive = isNotFuture && (patrolFilter === 'onduty' || patrolFilter === 'unseen');
       const rName = walkRound === 'AM' ? '早中巡' : '晚班巡';
-      const dutyLbl = !snap.isViewingToday ? '全员在职' : (wStarted ? `${rName}进度` : '此刻应在岗');
+      const dutyLbl = !isNotFuture ? '全员在职' : (wStarted ? `${rName}实到` : (snap.isViewingToday ? '此刻应在岗' : '历史巡查'));
       const wDueLv = wSnap ? wSnap.dueLeave.length : 0;
       const wUnkCnt = wSnap ? wSnap.unknownExpected.length : 0;
       const wDueSched = wSnap ? wSnap.dueScheduled.length : snap.cntOnDuty;
       const wUpCnt = wSnap ? wSnap.upcomingItems.length : 0;
       const wNextTxt = wSnap && wSnap.nextStartLabel ? wSnap.nextStartLabel : '';
-      const dutyNumHtml = !snap.isViewingToday
+      const dutyNumHtml = !isNotFuture
         ? `${snap.activeStaff.length}<span class="sr-kpi-unit">人</span>`
         : (wStarted
             ? `${wSnap.seenExpected.length}<span class="sr-kpi-unit">/ ${wDueSched}应到</span>`
-            : `${snap.cntOnDuty}<span class="sr-kpi-unit">人</span>`);
-      const dutySub = !snap.isViewingToday
+            : (snap.isViewingToday
+                ? `${snap.cntOnDuty}<span class="sr-kpi-unit">人</span>`
+                : `${wDueSched}<span class="sr-kpi-unit">人应到</span>`));
+      const dutySub = !isNotFuture
         ? '点击查看全员'
         : (wStarted
             ? (wUnseen > 0
-                ? `<span class="sr-kpi-walk-link" data-go-walk="unseen">待核 ${wUnseen} · 本班请假 ${wDueLv}${wUnkCnt > 0 ? ` · 不知去向${wUnkCnt}` : ''}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}` : ''} ›</span>`
+                ? `<span class="sr-kpi-walk-link" data-go-walk="unseen">未点 ${wUnseen} · 本班请假 ${wDueLv}${wUnkCnt > 0 ? ` · 不知去向${wUnkCnt}` : ''}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}` : ''} ›</span>`
                 : (wUnkCnt > 0
                     ? `<span class="sr-kpi-walk-link" data-go-walk="unknown">不知去向 ${wUnkCnt}人 · 本班请假 ${wDueLv} ›</span>`
                     : `<span class="sr-kpi-walk-link" data-go-walk="expected">本班请假 ${wDueLv}${wUpCnt > 0 ? ` · ${wNextTxt}再来${wUpCnt}人` : ' · 已核齐 ✓'}</span>`))
@@ -6216,7 +6221,7 @@
 
       renderLetterSearchUI(snap.activeStaff);
 
-      if ((patrolFilter === 'onduty' || patrolFilter === 'unseen') && !snap.isViewingToday) {
+      if ((patrolFilter === 'onduty' && !snap.isViewingToday) || (patrolFilter === 'unseen' && patrolDate > todayStr())) {
         patrolFilter = 'all';
       }
 
@@ -6547,9 +6552,9 @@
         baseText = '调班';
         baseCls = 's-swap';
       } else if (x.lvPeriod === 'AM' && walkRound === 'PM') {
-        baseText = '上午休·晚在岗';
+        baseText = '上午休·晚班应到';
       } else if (x.lvPeriod === 'PM' && walkRound === 'AM') {
-        baseText = '下午休·早在岗';
+        baseText = '下午休·早班应到';
       }
 
       let subText = '';
@@ -6626,7 +6631,7 @@
 
       const stampBtn = $('#walkStampBtn');
       stampBtn.style.display = !isFuture ? '' : 'none';
-      stampBtn.textContent = (seenCnt > 0 && remCnt > 0) ? `处理待核(${remCnt})并签章` : '完成签章';
+      stampBtn.textContent = (seenCnt > 0 && remCnt > 0) ? `处理未点(${remCnt})并签章` : '完成签章';
       $('#walkResetBtn').style.display = (!isFuture && (seenCnt > 0 || unkCnt > 0)) ? '' : 'none';
 
       const r = 18;
@@ -6643,7 +6648,7 @@
       } else if (upCnt > 0) {
         statusNote = `<span>· ${snap.nextStartLabel} 再来 ${upCnt} 人（本班共 ${snap.scheduledItems.length} 人）</span>`;
       } else if (allEndedNow) {
-        statusNote = `<span>· 本班已下班，随时可补录或改状态</span>`;
+        statusNote = `<span>· 已过下班时间，随时可补录或修改状态</span>`;
       } else {
         statusNote = `<span>· 本班已到上班点，点「···」可随时改状态</span>`;
       }
@@ -6658,9 +6663,9 @@
       } else if (remCnt === 0 && unkCnt > 0) {
         headlineTail = '';
       } else if (isPast && seenCnt === 0) {
-        headlineTail = `<span class="walk-hero-closed">· 待核 ${remCnt}人</span>`;
+        headlineTail = `<span class="walk-hero-closed">· 未点 ${remCnt}人</span>`;
       } else {
-        headlineTail = `<span class="walk-hero-rem">· 待核 ${remCnt}人</span>`;
+        headlineTail = `<span class="walk-hero-rem">· 未点 ${remCnt}人</span>`;
       }
 
       $('#walkHeroLeft').innerHTML = `
@@ -6675,7 +6680,7 @@
           <div class="walk-hero-stat">
             <span class="wh-m">应到 <strong class="walk-hero-num">${dueSchedTotal}</strong></span>
             <span class="wh-sep">·</span>
-            <span class="wh-m">已到 <strong class="walk-hero-num ${isAllDone ? 'done' : ''}">${seenCnt}</strong></span>
+            <span class="wh-m">实到 <strong class="walk-hero-num ${isAllDone ? 'done' : ''}">${seenCnt}</strong></span>
             <span class="wh-sep">·</span>
             <span class="wh-m ${dueLvCnt > 0 ? 'is-lv' : ''}">请假 <strong class="walk-hero-num">${dueLvCnt}</strong></span>
             ${unkCnt > 0 ? `<span class="wh-sep">·</span><span class="wh-m is-unk">不知去向 <strong class="walk-hero-num">${unkCnt}</strong></span>` : ''}
@@ -6701,7 +6706,7 @@
               <span class="sr-p-info">
                 <span class="sr-p-name">${esc(x.emp.name)}</span>
                 <span class="sr-p-sub">
-                  <span class="sr-p-period">待核</span>
+                  <span class="sr-p-period">未点</span>
                   ${cat ? `<span class="sr-p-cat">·${esc(cat)}</span>` : ''}
                 </span>
               </span>
@@ -6754,7 +6759,7 @@
         const emptyMsg = walkFilter === 'unseen'
           ? '✓ 当前已到班人员均已点到'
           : (walkFilter === 'expected' && upCnt > 0
-              ? `尚未到本班上班时间，${snap.nextStartLabel} 起陆续上班（可点上方「未到班 ${upCnt}」查看）`
+              ? `尚未到本班上班时间，${snap.nextStartLabel} 起陆续上班（可点上方「未开班 ${upCnt}」查看）`
               : '当前筛选下暂无人员');
         container.innerHTML = `<div class="notice-box" style="text-align:center;padding:28px;">${emptyMsg}</div>`;
         lastLitWalkDelayMap = {};
@@ -6774,7 +6779,7 @@
             && g.items.some((x) => x.bucket === 'expected' && !x.isSeen && !x.isUnknown && x.gate.canCheck);
           const roomDone = walkFilter === 'expected' && gTotal > 0 && gSeen === gExpected && gUnk === 0;
           const fracText = walkFilter === 'expected'
-            ? `应到 ${gTotal} · 已到 ${gSeen}${gLeave > 0 ? ` · 请假 ${gLeave}` : ''}${gUnk > 0 ? ` · 不知去向 ${gUnk}` : ''}`
+            ? `应到 ${gTotal} · 实到 ${gSeen}${gLeave > 0 ? ` · 请假 ${gLeave}` : ''}${gUnk > 0 ? ` · 不知去向 ${gUnk}` : ''}`
             : `${gTotal}人`;
           const rightAction = hasOpenUnseen
             ? `<button type="button" class="walk-room-all" data-walk-room-all="${esc(g.key)}">本组全到</button>`
@@ -8151,7 +8156,7 @@
 
         const batchHtml = unseen.length > 1 ? `
           <div class="settle-batch">
-            <span>共 ${unseen.length} 人待核 · 批量设为：</span>
+            <span>共 ${unseen.length} 人未点 · 批量设为：</span>
             <span class="settle-batch-btns">
               <button type="button" class="btn btn-sm" data-settle-all="${defChoice}" style="height:24px;padding:0 7px;font-size:11px;">全部${defChoice === 'AM' ? '上午休' : '下午休'}</button>
               <button type="button" class="btn btn-sm" data-settle-all="FULL" style="height:24px;padding:0 7px;font-size:11px;">全部全天休</button>
@@ -8202,7 +8207,7 @@
             </div>`;
         }).join('');
 
-        $('#quickModalTitle').textContent = `${rName}收尾 · 处理待核（${unseen.length}人）`;
+        $('#quickModalTitle').textContent = `${rName}收尾 · 处理未点（${unseen.length}人）`;
         $('#quickModalSaveBtn').className = 'btn btn-sm btn-primary';
         $('#quickModalSaveBtn').textContent = '确认结算并签章';
         $('#quickModalBody').innerHTML = `
@@ -8239,13 +8244,14 @@
         const isOver = info.days > effQ;
         const avInner = emp.avatar ? `<img src="${emp.avatar}" alt="" />` : esc(getAvatarChar(emp));
         const cat = getEmpCategory(emp);
+        const isOppositeHalf = (curLv === 'AM' && walkRound === 'PM') || (curLv === 'PM' && walkRound === 'AM');
         const curStatusTxt = isLong
           ? `当前：长假中（${lvEntry.openStart.slice(5)}起）`
           : (curLv !== 'NONE'
-              ? `当前：${PERIOD_LABEL[curLv]}`
+              ? `当前：${PERIOD_LABEL[curLv]}${isOppositeHalf ? (isSeenRound ? ` · ${rName}已到 ${seenMap[emp.id]}` : `（若${rName}也未到请选全天休）`) : ''}`
               : (isUnkRound
                   ? `当前：不知去向`
-                  : (isSeenRound ? `当前：${rName}已到 ${seenMap[emp.id]}` : `当前：${rName}待核`)));
+                  : (isSeenRound ? `当前：${rName}已到 ${seenMap[emp.id]}` : `当前：${rName}未点`)));
 
         let returnRowHtml = '';
         if (isLong) {
@@ -8254,11 +8260,15 @@
             <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'RETURN_FULL' ? 'sel-RETURN_FULL' : ''}" data-qm-val="RETURN_FULL">今日全天返岗</button>`;
         } else if (curLv === 'FULL' && walkRound === 'PM') {
           returnRowHtml = `
-            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'RETURN_PM' ? 'sel-RETURN_PM' : ''}" data-qm-val="RETURN_PM">仅上午休 · 晚班已到</button>
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'RETURN_PM' ? 'sel-RETURN_PM' : ''}" data-qm-val="RETURN_PM">仅上午休 · 晚班实到</button>
             <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'SEEN' ? 'sel-SEEN' : ''}" data-qm-val="SEEN">全天在岗(撤全天休)</button>`;
+        } else if (curLv === 'AM' && walkRound === 'PM') {
+          returnRowHtml = `
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'SEEN' ? 'sel-SEEN' : ''}" data-qm-val="SEEN">晚班实到(留上午休)</button>
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'UNKNOWN' ? 'sel-UNKNOWN' : ''}" data-qm-val="UNKNOWN">不知去向</button>`;
         } else {
           returnRowHtml = `
-            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'SEEN' ? 'sel-SEEN' : ''}" data-qm-val="SEEN">${rName}已到 / 在岗</button>
+            <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'SEEN' ? 'sel-SEEN' : ''}" data-qm-val="SEEN">${rName}实到 / 在岗</button>
             <button type="button" class="st-opt st-opt-wide ${quickWalkLeavePeriod === 'UNKNOWN' ? 'sel-UNKNOWN' : ''}" data-qm-val="UNKNOWN">不知去向</button>`;
         }
 
@@ -8431,7 +8441,7 @@
         const unkNames = afterSnap.unknownExpected.map((x) => x.emp.name);
         const unkTail = unkNames.length ? `，不知去向 ${unkNames.length} 人（${unkNames.join('、')}）` : '';
         const upTail = afterSnap.upcomingItems.length ? `，未到班 ${afterSnap.upcomingItems.length} 人` : '';
-        const note = `${rName}完成：应到 ${afterSnap.dueScheduled.length} 人，已到 ${afterSnap.seenExpected.length} 人，请假 ${afterSnap.dueLeave.length} 人${unkTail}${upTail}`;
+        const note = `${rName}完成：应到 ${afterSnap.dueScheduled.length} 人，实到 ${afterSnap.seenExpected.length} 人，请假 ${afterSnap.dueLeave.length} 人${unkTail}${upTail}`;
         appendLedgerEntry({ type: 'PATROL', date: patrolDate, empName: '全体员工', note });
         saveDB(true);
         closeQuickActionModal();
