@@ -1735,6 +1735,135 @@
     }
     .cd-rem.over { color: var(--danger); font-weight: 600; opacity: 1; font-size: 10.5px; }
 
+    /* Dedicated Frameless Monthly-Leave Duration View (本月已休 / 满假超额 — Zero Capsules, Instant Duration Clarity) */
+    .used-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
+      column-gap: 24px;
+      row-gap: 0;
+    }
+    .emp-card.used-row {
+      padding: 11px 6px;
+    }
+    .emp-card.used-row.is-over-row {
+      border-left: 2px solid var(--danger);
+      padding-left: 10px;
+    }
+    .emp-card.used-row.is-full-row {
+      border-left: 2px solid var(--text-2);
+      padding-left: 10px;
+    }
+    .used-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .used-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .used-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+    .used-today-dot {
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .used-today-dot.t-AM { color: var(--am); }
+    .used-today-dot.t-PM { color: var(--pm); }
+    .used-today-dot.t-FULL { color: var(--full); }
+    .used-dates {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      line-height: 1.3;
+    }
+    .ud-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 1px;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-2);
+    }
+    .ud-item.is-cur { font-weight: 650; }
+    .ud-item.m-AM .ud-p { color: var(--am); font-family: var(--font-sans); font-weight: 500; }
+    .ud-item.m-PM .ud-p { color: var(--pm); font-family: var(--font-sans); font-weight: 500; }
+    .ud-item.m-FULL .ud-p { color: var(--full); font-family: var(--font-sans); font-weight: 500; }
+    .ud-sep { color: var(--border-strong); user-select: none; }
+    .ud-note { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+    .used-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      min-width: 78px;
+    }
+    .used-dur-row {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .used-dur {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .used-dur.is-half { color: var(--text-2); font-weight: 650; }
+    .used-dur.is-over { color: var(--danger); }
+    .used-flag {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .used-flag.is-over { color: var(--danger); }
+    .used-flag.is-full { color: var(--text-3); font-weight: 500; }
+
+    /* Minimalist 4-Segment Half-Day Quota Ruler (1 segment = 半天, 4 segments = 月休两天整) */
+    .used-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .ub-seg {
+      width: 14px;
+      height: 4px;
+      border-radius: 1px;
+      background: var(--border-strong);
+      opacity: 0.42;
+      transition: background-color 0.16s, opacity 0.16s;
+    }
+    .ub-seg.is-used { background: var(--accent); opacity: 0.95; }
+    .ub-seg.is-full { background: var(--text-2); opacity: 0.88; }
+    [data-theme="dark"] .ub-seg.is-full { background: var(--accent); opacity: 1; }
+    .ub-seg.is-over { background: var(--danger); opacity: 1; }
+    .cat-sec-bar.is-over { background: var(--danger); }
+    .cat-sec-off.is-over { color: var(--danger); }
+
     /* Inline Segmented Patrol Controls */
     .inline-ctrl {
       display: grid;
@@ -3359,6 +3488,7 @@
     @media (min-width: 541px) and (max-width: 859px) {
       .sr-hero, .walk-unseen-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; }
       .staff-grid, .walk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+      .used-grid { grid-template-columns: 1fr; }
       .emp-card { padding: 9px 4px; }
       .emp-avatar { width: 28px; height: 28px; font-size: 11.5px; }
       .emp-name { font-size: 14px; }
@@ -3395,6 +3525,10 @@
       .content { padding: 9px 12px 16px; }
       .content.has-commit { padding-bottom: 108px; }
       .staff-grid, .walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+      .used-grid { grid-template-columns: 1fr; }
+      .emp-card.used-row { padding: 10px 4px; }
+      .used-dur { font-size: 14.5px; }
+      .ub-seg { width: 12px; }
       .walk-hero { padding: 4px 0 10px; gap: 10px; }
       .walk-ring-box, .walk-ring-svg { width: 38px; height: 38px; }
       .walk-hero-num { font-size: 20px; }
@@ -3501,7 +3635,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.8</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v4.9</button>
         </div>
       </aside>
 
@@ -3859,7 +3993,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.8 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v4.9 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -4075,7 +4209,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v4.8';
+    const APP_VERSION = 'v4.9';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -6035,6 +6169,141 @@
       $('#quickRecordBtn').style.display = (patrolMode === 'overview' && patrolUnlocked) ? 'inline-flex' : 'none';
     }
 
+    function buildQuotaSegmentsHtml(previewDays, effQuota) {
+      const quota = effQuota || MONTHLY_QUOTA;
+      const quotaSlots = Math.max(1, Math.round(quota * 2));
+      const usedSlots = Math.max(0, Math.round(previewDays * 2));
+      const isOver = usedSlots > quotaSlots;
+      const isFull = usedSlots === quotaSlots;
+      const overflowSlots = isOver ? Math.min(usedSlots - quotaSlots, 4) : 0;
+      const segs = [];
+      for (let i = 0; i < quotaSlots; i++) {
+        let cls = 'ub-seg';
+        if (i < usedSlots) {
+          cls += isOver ? ' is-over' : (isFull ? ' is-full' : ' is-used');
+        }
+        segs.push(`<span class="${cls}"></span>`);
+      }
+      for (let i = 0; i < overflowSlots; i++) {
+        segs.push('<span class="ub-seg is-over"></span>');
+      }
+      return `<div class="used-bar" title="本月已休 ${fmtCnDays(previewDays)} / 额度 ${fmtCnDays(quota)}（每格代表半天）">${segs.join('')}</div>`;
+    }
+
+    function buildLeaveDetailHtml(emp, effectivePeriod, isLongLeave) {
+      const ol = getOpenLeaveForEmp(emp.id, patrolDate);
+      if (isLongLeave && ol) {
+        return `<span class="ud-note">长假中 · ${ol.startDate.slice(5).replace('-', '/')}起（归期未定）</span>`;
+      }
+      const empStat = cachedPatrolMonthStats.byEmp[emp.id];
+      const rawItems = (empStat && empStat.items) || [];
+      const items = [];
+      for (const it of rawItems) {
+        if (it.date !== patrolDate) {
+          items.push({ date: it.date, period: it.period, isCur: false });
+        }
+      }
+      if (effectivePeriod !== 'NONE') {
+        items.push({ date: patrolDate, period: effectivePeriod, isCur: true });
+      }
+      items.sort((a, b) => a.date.localeCompare(b.date));
+
+      const compact = items.length >= 3;
+      const pText = (p) => compact
+        ? (p === 'AM' ? '上' : p === 'PM' ? '下' : '全')
+        : (p === 'AM' ? '上午' : p === 'PM' ? '下午' : '全天');
+
+      const parts = items.map((it) => {
+        const dayNum = parseInt(it.date.slice(8, 10), 10);
+        const dayLbl = compact ? `${dayNum}` : `${dayNum}日`;
+        return `<span class="ud-item m-${it.period}${it.isCur ? ' is-cur' : ''}">${dayLbl}<span class="ud-p">${pText(it.period)}</span></span>`;
+      });
+
+      const compDays = (empStat && empStat.compDays) || 0;
+      const compHtml = compDays > 0 ? `<span class="ud-sep">·</span><span class="ud-note">调休+${fmtCnDays(compDays)}</span>` : '';
+      return parts.join('<span class="ud-sep">·</span>') + compHtml;
+    }
+
+    function renderUsedLeaveRowHtml(d, showCatMini) {
+      const catName = getEmpCategory(d.emp);
+      const rowCls = d.isLongLeave ? 'is-long-leave'
+        : d.isOver ? 'is-over-row'
+        : d.isFullQuota ? 'is-full-row'
+        : d.effective === 'AM' ? 'has-am'
+        : d.effective === 'PM' ? 'has-pm'
+        : d.effective === 'FULL' ? 'has-full' : '';
+
+      const todayCue = (!d.isLongLeave && d.effective !== 'NONE')
+        ? `<span class="used-today-dot t-${d.effective}">· 今日${PERIOD_SHORT[d.effective]}休</span>`
+        : '';
+
+      const durCls = d.isOver ? 'is-over' : (d.previewDays <= 0.5 ? 'is-half' : '');
+      const flagHtml = d.isOver
+        ? `<span class="used-flag is-over">超${fmtCnDays(d.previewDays - d.effQuota)}</span>`
+        : (d.isFullQuota ? `<span class="used-flag is-full">满额</span>` : '');
+
+      const ctrlHtml = patrolUnlocked ? `
+        <div class="inline-ctrl">
+          <button type="button" class="ic-btn ${d.effective === 'NONE' ? 'sel-NONE' : ''}" data-emp="${d.emp.id}" data-period="NONE">在岗</button>
+          <button type="button" class="ic-btn ${d.effective === 'AM' ? 'sel-AM' : ''}" data-emp="${d.emp.id}" data-period="AM">上午</button>
+          <button type="button" class="ic-btn ${d.effective === 'PM' ? 'sel-PM' : ''}" data-emp="${d.emp.id}" data-period="PM">下午</button>
+          <button type="button" class="ic-btn ${d.effective === 'FULL' ? 'sel-FULL' : ''}" data-emp="${d.emp.id}" data-period="FULL">全天</button>
+        </div>` : '';
+
+      return `
+        <div class="emp-card used-row ${rowCls} ${d.isStaged ? 'staged' : ''} ${!patrolUnlocked ? 'clickable' : ''}" data-card-emp="${d.emp.id}">
+          ${d.isStaged ? '<span class="staged-badge">待落账</span>' : ''}
+          <div class="used-main">
+            ${buildEmpAvatarHtml(d.emp)}
+            <div class="used-info">
+              <div class="used-name-row">
+                <span class="emp-name">${esc(d.emp.name)}</span>
+                ${showCatMini && catName ? `<span class="emp-cat-mini">${esc(catName)}</span>` : ''}
+                ${todayCue}
+              </div>
+              <div class="used-dates">${buildLeaveDetailHtml(d.emp, d.effective, d.isLongLeave)}</div>
+            </div>
+            <div class="used-stat">
+              <div class="used-dur-row">
+                ${flagHtml}
+                <span class="used-dur ${durCls}">${fmtCnDays(d.previewDays, '0天')}</span>
+              </div>
+              ${buildQuotaSegmentsHtml(d.previewDays, d.effQuota)}
+            </div>
+          </div>
+          ${ctrlHtml}
+        </div>`;
+    }
+
+    function groupUsedByTier(list) {
+      const overItems = list.filter((d) => d.isOver).sort((a, b) => b.previewDays - a.previewDays);
+      const fullItems = list.filter((d) => !d.isOver && d.isFullQuota).sort((a, b) => b.previewDays - a.previewDays);
+      const partialItems = list.filter((d) => !d.isOver && !d.isFullQuota);
+
+      const groups = [];
+      if (overItems.length) {
+        const overSum = roundHalf(overItems.reduce((s, d) => s + (d.previewDays - d.effQuota), 0));
+        groups.push({ name: '已超额', isOver: true, rightTxt: `累计超出 ${fmtCnDays(overSum)}`, items: overItems });
+      }
+      if (fullItems.length) {
+        const totalD = roundHalf(fullItems.reduce((s, d) => s + d.previewDays, 0));
+        groups.push({ name: '已满两天', isOver: false, rightTxt: `合计 ${fmtCnDays(totalD)}`, items: fullItems });
+      }
+      const byDur = new Map();
+      for (const d of partialItems) {
+        const key = d.previewDays;
+        if (!byDur.has(key)) byDur.set(key, []);
+        byDur.get(key).push(d);
+      }
+      const durKeys = Array.from(byDur.keys()).sort((a, b) => b - a);
+      for (const k of durKeys) {
+        const items = byDur.get(k);
+        const totalD = roundHalf(items.reduce((s, d) => s + d.previewDays, 0));
+        groups.push({ name: `休 ${fmtCnDays(k)}`, isOver: false, rightTxt: `合计 ${fmtCnDays(totalD)}`, items });
+      }
+      return groups;
+    }
+
     function renderEmpCardHtml(d, showCatMini) {
       const statusClass = d.isLongLeave ? 'is-long-leave'
         : d.effective === 'AM' ? 'has-am'
@@ -6213,23 +6482,12 @@
       cachedActiveExtras = getActiveExtrasForDate(patrolDate);
 
       const snap = getPatrolSnapshot();
-      renderSummaryRibbon(snap);
-      renderSharedCatBar(snap.activeStaff, (s) => s);
-
-      $('#lockToggleBtn').textContent = patrolUnlocked ? '退出并锁定' : '开启录入';
-      $('#lockToggleBtn').className = patrolUnlocked ? 'btn btn-sm' : 'btn btn-primary btn-sm';
-
-      renderLetterSearchUI(snap.activeStaff);
 
       if ((patrolFilter === 'onduty' && !snap.isViewingToday) || (patrolFilter === 'unseen' && patrolDate > todayStr())) {
         patrolFilter = 'all';
       }
 
-      const cardsData = snap.empStates.filter((d) => {
-        const c = getEmpCategory(d.emp);
-        if (patrolCategory === '__NONE__' && c) return false;
-        if (patrolCategory && patrolCategory !== '__NONE__' && c !== patrolCategory) return false;
-        if (!matchesStaffSearch(d.emp, patrolSearch, patrolLetter)) return false;
+      const matchesFilter = (d) => {
         if (patrolFilter === 'onduty') return d.onDutyNow;
         if (patrolFilter === 'unseen') return d.walkCtx && d.walkCtx.isUnseen;
         if (patrolFilter === 'absent') return d.effective !== 'NONE';
@@ -6237,9 +6495,36 @@
         if (patrolFilter === 'quota') return d.isOver || d.isFullQuota;
         if (patrolFilter === 'otswap') return d.hasOtSwap;
         return true;
+      };
+
+      const filterPool = snap.empStates.filter(matchesFilter);
+      if (patrolCategory) {
+        const hasInCat = filterPool.some((d) => {
+          const c = getEmpCategory(d.emp);
+          return patrolCategory === '__NONE__' ? !c : c === patrolCategory;
+        });
+        if (!hasInCat) patrolCategory = '';
+      }
+
+      renderSummaryRibbon(snap);
+      renderSharedCatBar(filterPool, (d) => d.emp);
+
+      $('#lockToggleBtn').textContent = patrolUnlocked ? '退出并锁定' : '开启录入';
+      $('#lockToggleBtn').className = patrolUnlocked ? 'btn btn-sm' : 'btn btn-primary btn-sm';
+
+      renderLetterSearchUI(filterPool.map((d) => d.emp));
+
+      const cardsData = filterPool.filter((d) => {
+        const c = getEmpCategory(d.emp);
+        if (patrolCategory === '__NONE__' && c) return false;
+        if (patrolCategory && patrolCategory !== '__NONE__' && c !== patrolCategory) return false;
+        if (!matchesStaffSearch(d.emp, patrolSearch, patrolLetter)) return false;
+        return true;
       });
-      if (patrolFilter === 'quota') {
-        cardsData.sort((a, b) => (a.isLongLeave ? 1 : 0) - (b.isLongLeave ? 1 : 0) || ((b.isOver ? 1 : 0) - (a.isOver ? 1 : 0)));
+
+      const isDurationView = (patrolFilter === 'used' || patrolFilter === 'quota');
+      if (isDurationView) {
+        cardsData.sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0) || (b.previewDays - a.previewDays) || (a.idx - b.idx));
       } else {
         cardsData.sort((a, b) => (a.isLongLeave ? 1 : 0) - (b.isLongLeave ? 1 : 0));
       }
@@ -6248,6 +6533,29 @@
       if (!cardsData.length) {
         container.className = '';
         container.innerHTML = `<div class="notice-box" style="text-align:center;padding:24px;">当前筛选下暂无人员。</div>`;
+      } else if (isDurationView) {
+        const showCatMini = !patrolCategory;
+        if (patrolGrouped && !patrolSearch.trim() && !patrolLetter) {
+          const tiers = groupUsedByTier(cardsData);
+          container.className = 'roster-groups';
+          container.innerHTML = tiers.map((t) => `
+            <div class="cat-section">
+              <div class="cat-sec-head">
+                <div class="cat-sec-left">
+                  <span class="cat-sec-bar ${t.isOver ? 'is-over' : ''}"></span>
+                  <span class="cat-sec-name">${esc(t.name)}</span>
+                  <span class="cat-sec-cnt">${t.items.length}人</span>
+                </div>
+                <span class="cat-sec-off ${t.isOver ? 'is-over' : ''}">${esc(t.rightTxt)}</span>
+              </div>
+              <div class="used-grid">
+                ${t.items.map((d) => renderUsedLeaveRowHtml(d, showCatMini)).join('')}
+              </div>
+            </div>`).join('');
+        } else {
+          container.className = 'used-grid';
+          container.innerHTML = cardsData.map((d) => renderUsedLeaveRowHtml(d, showCatMini)).join('');
+        }
       } else if (patrolGrouped && !patrolCategory && !patrolSearch.trim() && !patrolLetter) {
         const groups = groupItemsByCategory(cardsData, (d) => d.emp);
         container.className = 'roster-groups';
@@ -9454,8 +9762,8 @@
         if (!tab) return;
         const picked = tab.dataset.catPick;
         if (picked === '') {
-          patrolCategory = '';
-          patrolFilter = 'all';
+          if (patrolCategory) patrolCategory = '';
+          else patrolFilter = 'all';
         } else {
           patrolCategory = (patrolCategory === picked) ? '' : picked;
         }
