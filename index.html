@@ -1865,6 +1865,129 @@
     .cat-sec-bar.is-over { background: var(--danger); }
     .cat-sec-off.is-over { color: var(--danger); }
 
+    /* Interactive Monthly Report KPI Strip & Instant Drill-Down Panel (Zero Boxy Cards, Zero Capsules) */
+    .report-kpi-wrap {
+      border-bottom: 1px solid var(--border);
+      padding: 2px 0 8px;
+      margin-bottom: 14px;
+    }
+    .report-drill {
+      margin-bottom: 16px;
+      padding: 2px 0 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .report-drill:empty { display: none; }
+    .rd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .rd-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .rd-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .rd-sub {
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+    .rd-acts {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .rd-link {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .rd-link:hover { opacity: 0.78; }
+    .rd-full-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      grid-auto-rows: max-content;
+      gap: 2px 14px;
+    }
+    .rd-full-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.12s;
+    }
+    .rd-full-item:hover { background: var(--surface-hover); }
+    .rd-full-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .rd-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 6px;
+      padding-top: 8px;
+    }
+    .rd-cal-day {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      background: transparent;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s;
+    }
+    .rd-cal-day:hover { background: var(--surface-hover); border-color: var(--accent-border); }
+    .rd-cal-day.is-patrolled {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .rd-cal-day.is-future { opacity: 0.42; }
+    .rd-cal-d {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .rd-cal-day.is-wknd .rd-cal-d { color: var(--accent); }
+    .rd-cal-st {
+      font-size: 10px;
+      color: var(--text-3);
+      line-height: 1.1;
+    }
+    .rd-cal-day.is-patrolled .rd-cal-st { color: var(--accent); font-weight: 650; }
+    .matrix-th-day { cursor: pointer; transition: color 0.12s, background-color 0.12s; }
+    .matrix-th-day:hover { color: var(--accent); background: var(--accent-soft); }
+    .matrix-cell.is-clickable { cursor: pointer; }
+    .matrix-cell.is-clickable:hover { opacity: 0.82; }
+    .chart-bar-hit { cursor: pointer; }
+    .chart-bar-hit:hover { opacity: 0.78; }
+
     /* Inline Segmented Patrol Controls */
     .inline-ctrl {
       display: grid;
@@ -3637,7 +3760,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v5.0</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v5.1</button>
         </div>
       </aside>
 
@@ -3762,13 +3885,19 @@
           </header>
 
           <div class="content scroll-y">
-            <div class="kpi-grid" id="reportKpiGrid"></div>
+            <div class="report-kpi-wrap">
+              <div class="sr-kpis" id="reportKpiGrid"></div>
+            </div>
+            <div class="report-drill" id="reportDrillBox"></div>
 
             <div class="card" style="margin-bottom:14px;">
               <div class="card-head">
                 <div>
-                  <div class="card-title">月度全景休假矩阵</div>
-                  <div class="card-desc">点任意姓名查看个人档案 · 清晰区分上午休 / 下午休 / 全天休</div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div class="card-title">月度全景休假矩阵</div>
+                    <span id="reportMatrixFilterCue"></span>
+                  </div>
+                  <div class="card-desc">点姓名或色块看个人档案 · 点日期数字直达当日考勤</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--text-2);flex-wrap:wrap;">
                   <span style="display:inline-flex;align-items:center;gap:4px;"><span class="matrix-cell c-AM" style="display:inline-block;width:13px;height:13px;"></span> 上午休</span>
@@ -3786,7 +3915,7 @@
                 <div class="card-head">
                   <div>
                     <div class="card-title">本月每日休假趋势</div>
-                    <div class="card-desc">一眼识别单日人手紧缺高峰</div>
+                    <div class="card-desc">一眼识别单日高峰 · 点任意日期柱条直达当日考勤</div>
                   </div>
                 </div>
                 <div class="card-body" id="dailyChartBox"></div>
@@ -3995,7 +4124,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v5.0 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v5.1 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -4211,7 +4340,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v5.0';
+    const APP_VERSION = 'v5.1';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -4854,6 +4983,7 @@
     let patrolMode = 'overview'; // 'overview' | 'walk'
     let settingsTab = 'roster';  // 'roster' | 'sync' | 'data'
     let reportCategory = '';
+    let reportFilter = 'all'; // 'all' | 'used' | 'full' | 'quota' | 'otswap' | 'patrolled'
     let staffManageMode = 'profile';
     let walkRound = (new Date().getHours() * 60 + new Date().getMinutes()) >= DAY_SPLIT_MIN ? 'PM' : 'AM';
     let walkFilter = 'expected'; // 'expected' | 'unseen' | 'seen' | 'leave' | 'off'
@@ -7270,6 +7400,202 @@
     }
 
     // ---------- Render: Monthly Report ----------
+    function jumpToPatrolDate(dateStr) {
+      if (!dateStr) return;
+      if (Object.keys(stagedChanges).length > 0) {
+        toast('当前有未落账的休假记录，请先确认落账或清空。');
+        return;
+      }
+      patrolDate = dateStr;
+      activeMonth = dateStr.slice(0, 7);
+      patrolFilter = 'all';
+      switchView('patrol', { patrolMode: 'overview' });
+    }
+
+    function renderReportDrillBox(ctx) {
+      const box = $('#reportDrillBox');
+      if (reportFilter === 'all') {
+        box.innerHTML = '';
+        return;
+      }
+
+      const fmtItemsHtml = (info) => {
+        const items = [...(info.items || [])].sort((a, b) => a.date.localeCompare(b.date));
+        const compact = items.length >= 3;
+        const pText = (p) => compact
+          ? (p === 'AM' ? '上' : p === 'PM' ? '下' : '全')
+          : (p === 'AM' ? '上午' : p === 'PM' ? '下午' : '全天');
+        const parts = items.map((it) => {
+          const dayNum = parseInt(it.date.slice(8, 10), 10);
+          return `<span class="ud-item m-${it.period}">${compact ? dayNum : dayNum + '日'}<span class="ud-p">${pText(it.period)}</span></span>`;
+        });
+        const compHtml = info.compDays > 0 ? `<span class="ud-sep">·</span><span class="ud-note">调休+${fmtCnDays(info.compDays)}</span>` : '';
+        return parts.join('<span class="ud-sep">·</span>') + compHtml;
+      };
+
+      const renderDurationCard = (row) => {
+        const cat = getEmpCategory(row.emp);
+        const rowCls = row.isOver ? 'is-over-row' : (row.isFullQuota ? 'is-full-row' : '');
+        const durCls = row.isOver ? 'is-over' : (row.days <= 0.5 ? 'is-half' : '');
+        const flagHtml = row.isOver
+          ? `<span class="used-flag is-over">超${fmtCnDays(row.over)}</span>`
+          : (row.isFullQuota ? `<span class="used-flag is-full">满额</span>` : '');
+        return `
+          <div class="emp-card used-row clickable ${rowCls}" data-open-drawer="${row.emp.id}">
+            <div class="used-main">
+              ${buildEmpAvatarHtml(row.emp)}
+              <div class="used-info">
+                <div class="used-name-row">
+                  <span class="emp-name">${esc(row.emp.name)}</span>
+                  ${cat ? `<span class="emp-cat-mini">${esc(cat)}</span>` : ''}
+                </div>
+                <div class="used-dates">${fmtItemsHtml(row.info)}</div>
+              </div>
+              <div class="used-stat">
+                <div class="used-dur-row">
+                  ${flagHtml}
+                  <span class="used-dur ${durCls}">${fmtCnDays(row.days, '0天')}</span>
+                </div>
+                ${buildQuotaSegmentsHtml(row.days, row.effQuota)}
+              </div>
+            </div>
+          </div>`;
+      };
+
+      if (reportFilter === 'used' || reportFilter === 'full') {
+        const isUsedTab = reportFilter === 'used';
+        const usedRows = [...ctx.usedRows].sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0) || (b.days - a.days));
+        const bodyHtml = isUsedTab
+          ? (usedRows.length
+              ? `<div class="used-grid">${usedRows.map(renderDurationCard).join('')}</div>`
+              : `<div class="notice-box" style="text-align:center;padding:18px;">本月全员满勤，暂无休假人员。</div>`)
+          : (ctx.fullAttendStaff.length
+              ? `<div class="rd-full-grid">${ctx.fullAttendStaff.map((emp) => {
+                  const cat = getEmpCategory(emp);
+                  return `
+                    <div class="rd-full-item" data-open-drawer="${emp.id}">
+                      ${buildEmpAvatarHtml(emp)}
+                      <div class="rd-full-meta">
+                        <span class="emp-name" style="font-size:13.5px;">${esc(emp.name)}</span>
+                        ${cat ? `<span class="emp-cat-mini">${esc(cat)}</span>` : ''}
+                      </div>
+                    </div>`;
+                }).join('')}</div>`
+              : `<div class="notice-box" style="text-align:center;padding:18px;">本月暂无全月满勤人员。</div>`);
+
+        box.innerHTML = `
+          <div class="rd-head">
+            <div class="rd-left">
+              <div class="mode-tabs" style="margin-left:0;">
+                <button type="button" class="mode-tab ${isUsedTab ? 'active' : ''}" data-report-filter="used">有休假 (${ctx.usedRows.length}人 · 共${fmtCnDays(ctx.totalDays, '0天')})</button>
+                <button type="button" class="mode-tab ${!isUsedTab ? 'active' : ''}" data-report-filter="full">全月满勤 (${ctx.fullAttendStaff.length}人)</button>
+              </div>
+            </div>
+            <div class="rd-acts">
+              <button type="button" class="sr-clear-filt" data-report-filter="all">✕ 收起</button>
+            </div>
+          </div>
+          ${bodyHtml}`;
+        return;
+      }
+
+      if (reportFilter === 'quota') {
+        const rows = [...ctx.overRows, ...ctx.fullQuotaRows].sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0) || (b.days - a.days));
+        box.innerHTML = `
+          <div class="rd-head">
+            <div class="rd-left">
+              <span class="rd-title">满两天 / 超额人员</span>
+              <span class="rd-sub">超额 ${ctx.overRows.length} 人 · 满额 ${ctx.fullQuotaRows.length} 人 · 点任意人查看档案</span>
+            </div>
+            <div class="rd-acts">
+              <button type="button" class="sr-clear-filt" data-report-filter="all">✕ 收起</button>
+            </div>
+          </div>
+          ${rows.length
+            ? `<div class="used-grid">${rows.map(renderDurationCard).join('')}</div>`
+            : `<div class="notice-box" style="text-align:center;padding:18px;">本月暂无满两天或超额人员。</div>`}`;
+        return;
+      }
+
+      if (reportFilter === 'otswap') {
+        const rows = ctx.otSwapRows;
+        const bodyHtml = rows.length
+          ? `<div class="used-grid">${rows.map((r) => {
+              const cat = getEmpCategory(r.emp);
+              const detailParts = [
+                ...(r.info.otItems || []).map((o) => `<span class="ud-item">${parseInt(o.date.slice(8, 10), 10)}日<span class="ud-p" style="color:var(--ok);">${(OT_LABEL[o.period] || '加班').replace('(转调休)', '(调)')}</span></span>`),
+                ...(r.info.swapItems || []).map((sw) => `<span class="ud-item">${parseInt(sw.date.slice(8, 10), 10)}日<span class="ud-p" style="color:var(--swap);">${SWAP_LABEL[sw.period] || '调班'}</span></span>`)
+              ];
+              const rightMain = r.info.otDays > 0 ? `加班${fmtCnDays(r.info.otDays)}` : `调班${r.info.swapItems.length}次`;
+              const rightSub = r.info.compDays > 0
+                ? `转调休 +${fmtCnDays(r.info.compDays)}`
+                : (r.info.otDays > 0 && r.info.swapItems.length ? `另调班 ${r.info.swapItems.length}次` : '点击查看档案');
+              return `
+                <div class="emp-card used-row clickable" data-open-drawer="${r.emp.id}">
+                  <div class="used-main">
+                    ${buildEmpAvatarHtml(r.emp)}
+                    <div class="used-info">
+                      <div class="used-name-row">
+                        <span class="emp-name">${esc(r.emp.name)}</span>
+                        ${cat ? `<span class="emp-cat-mini">${esc(cat)}</span>` : ''}
+                      </div>
+                      <div class="used-dates">${detailParts.join('<span class="ud-sep">·</span>')}</div>
+                    </div>
+                    <div class="used-stat">
+                      <span class="used-dur" style="font-size:14px;color:var(--ok);">${rightMain}</span>
+                      <span class="ud-note">${rightSub}</span>
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}</div>`
+          : `<div class="notice-box" style="text-align:center;padding:18px;">本月暂无加班或调班人员。</div>`;
+
+        box.innerHTML = `
+          <div class="rd-head">
+            <div class="rd-left">
+              <span class="rd-title">本月加班 / 调班人员</span>
+              <span class="rd-sub">共 ${rows.length} 人 · 加班 ${fmtCnDays(ctx.totalOtDays, '0天')} · 调班 ${ctx.swapCount} 次</span>
+            </div>
+            <div class="rd-acts">
+              <button type="button" class="sr-clear-filt" data-report-filter="all">✕ 收起</button>
+            </div>
+          </div>
+          ${bodyHtml}`;
+        return;
+      }
+
+      if (reportFilter === 'patrolled') {
+        const tStr = todayStr();
+        const wkChars = ['日', '一', '二', '三', '四', '五', '六'];
+        const cells = [];
+        for (let d = 1; d <= ctx.days; d++) {
+          const ds = `${activeMonth}-${pad2(d)}`;
+          const wk = getWeekday(ds);
+          const isWknd = (wk === 0 || wk === 6);
+          const isPat = ctx.patrolledDays.has(ds);
+          const isFut = ds > tStr;
+          const stTxt = isPat ? '✓ 已巡' : (isFut ? `周${wkChars[wk]}` : '未巡');
+          cells.push(`
+            <button type="button" class="rd-cal-day ${isPat ? 'is-patrolled' : ''} ${isWknd ? 'is-wknd' : ''} ${isFut ? 'is-future' : ''}" data-jump-date="${ds}" title="点击跳转至 ${ds} 考勤">
+              <span class="rd-cal-d">${d}日</span>
+              <span class="rd-cal-st">${stTxt}</span>
+            </button>`);
+        }
+        box.innerHTML = `
+          <div class="rd-head">
+            <div class="rd-left">
+              <span class="rd-title">本月巡查留痕日历</span>
+              <span class="rd-sub">已巡查 ${ctx.patrolledDays.size} / ${ctx.elapsedDays} 天 · 点任意日期直达当日考勤</span>
+            </div>
+            <div class="rd-acts">
+              <button type="button" class="rd-link" data-report-goto-ledger>查看本月流水 ›</button>
+              <button type="button" class="sr-clear-filt" data-report-filter="all">✕ 收起</button>
+            </div>
+          </div>
+          <div class="rd-cal-grid">${cells.join('')}</div>`;
+      }
+    }
+
     function renderReport() {
       $('#reportMonthInput').value = activeMonth;
       const days = daysInMonth(activeMonth);
@@ -7296,18 +7622,27 @@
       });
       const staff = sortStaffByCategory(filteredStaff);
 
-      let totalDays = 0, usedPeople = 0, fullAttend = 0, fullQuotaList = [], overList = [];
+      let totalDays = 0, usedPeople = 0, fullAttend = 0;
       let totalOtDays = 0, totalCompDays = 0, otRecords = [], swapRecords = [];
+      const usedRows = [], fullAttendStaff = [], overRows = [], fullQuotaRows = [], otSwapRows = [];
+
       for (const s of staff) {
         const info = stats.byEmp[s.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
         const d = info.days;
         const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
+        const isOver = d > effQuota;
+        const isFullQuota = d === effQuota;
+        const over = isOver ? roundHalf(d - effQuota) : 0;
+        const rowObj = { emp: s, days: d, effQuota, isOver, isFullQuota, over, info };
+
         totalDays = roundHalf(totalDays + d);
         totalOtDays = roundHalf(totalOtDays + info.otDays);
         totalCompDays = roundHalf(totalCompDays + info.compDays);
-        if (d > 0) usedPeople++; else fullAttend++;
-        if (d > effQuota) overList.push({ emp: s, days: d, over: roundHalf(d - effQuota), effQuota });
-        else if (d === effQuota) fullQuotaList.push({ emp: s, days: d, effQuota });
+        if (d > 0) { usedPeople++; usedRows.push(rowObj); }
+        else { fullAttend++; fullAttendStaff.push(s); }
+        if (isOver) overRows.push(rowObj);
+        else if (isFullQuota) fullQuotaRows.push(rowObj);
+        if (info.otItems.length || info.swapItems.length) otSwapRows.push(rowObj);
         for (const ot of info.otItems) otRecords.push({ emp: s, ...ot });
         for (const sw of info.swapItems) swapRecords.push({ emp: s, ...sw });
       }
@@ -7316,37 +7651,85 @@
       const elapsedDays = activeMonth === tStr.slice(0, 7) ? parseInt(tStr.slice(8, 10), 10) : days;
       const coveragePct = elapsedDays ? Math.min(100, Math.round((stats.patrolledDays.size / elapsedDays) * 100)) : 0;
 
+      const isUsedActive = (reportFilter === 'used' || reportFilter === 'full');
+      const isQuotaActive = (reportFilter === 'quota');
+      const isOtActive = (reportFilter === 'otswap');
+      const isPatActive = (reportFilter === 'patrolled');
+
       $('#reportKpiGrid').innerHTML = `
-        <div class="kpi-card">
-          <div class="kpi-label">本月休假总计</div>
-          <div class="kpi-value">${fmtCnDays(totalDays, '0天')}</div>
-          <div class="kpi-sub">${usedPeople} 人有休假 · 满勤 ${fullAttend} 人</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">满两天 / 超额</div>
-          <div class="kpi-value">${fullQuotaList.length} <span style="font-size:13px;font-weight:400;color:var(--text-3);">/</span> <span style="color:${overList.length ? 'var(--danger)' : 'var(--ok)'};">${overList.length}</span> <span style="font-size:13px;font-weight:400;color:var(--text-3);">人</span></div>
-          <div class="kpi-sub">${overList.length ? `超额 ${overList.length} 人需关注` : '全员均在月休额度以内'}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">本月加班 / 调班</div>
-          <div class="kpi-value" style="color:${totalOtDays > 0 ? 'var(--ok)' : 'var(--text)'};">${fmtCnDays(totalOtDays, '0天')} <span style="font-size:13px;font-weight:400;color:var(--text-3);">/ ${swapRecords.length}次</span></div>
-          <div class="kpi-sub">${totalCompDays > 0 ? `其中转调休 +${fmtCnDays(totalCompDays)}` : '加班天数 / 调班次数'}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">巡查留痕覆盖</div>
-          <div class="kpi-value" style="color:var(--ok);">${coveragePct}%</div>
-          <div class="kpi-sub">已巡查 ${stats.patrolledDays.size} / ${elapsedDays} 天</div>
-        </div>`;
+        <button type="button" class="sr-kpi ${isUsedActive ? 'active' : ''}" data-report-filter="used">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">本月休假总计</span>
+            ${isUsedActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val">${fmtCnDays(totalDays, '0天')}</div>
+          <div class="sr-kpi-sub">${usedPeople} 人有休假 · 满勤 ${fullAttend} 人 ›</div>
+        </button>
+
+        <button type="button" class="sr-kpi ${overRows.length ? 'k-danger' : ''} ${isQuotaActive ? 'active' : ''}" data-report-filter="quota">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">满两天 / 超额</span>
+            ${isQuotaActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val">${fullQuotaRows.length}<span class="sr-kpi-unit">/ ${overRows.length} 人</span></div>
+          <div class="sr-kpi-sub">${overRows.length ? `超额 ${overRows.length} 人需关注 ›` : '均在月休额度内 ›'}</div>
+        </button>
+
+        <button type="button" class="sr-kpi ${isOtActive ? 'active' : ''}" data-report-filter="otswap">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">本月加班 / 调班</span>
+            ${isOtActive ? '<span class="sr-kpi-tag">筛选中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val" style="${totalOtDays > 0 ? 'color:var(--ok);' : ''}">${fmtCnDays(totalOtDays, '0天')}<span class="sr-kpi-unit">/ ${swapRecords.length}次</span></div>
+          <div class="sr-kpi-sub">${totalCompDays > 0 ? `转调休 +${fmtCnDays(totalCompDays)} · ${otSwapRows.length}人 ›` : `共 ${otSwapRows.length} 人涉及 ›`}</div>
+        </button>
+
+        <button type="button" class="sr-kpi ${isPatActive ? 'active' : ''}" data-report-filter="patrolled">
+          <div class="sr-kpi-top">
+            <span class="sr-kpi-lbl">巡查留痕覆盖</span>
+            ${isPatActive ? '<span class="sr-kpi-tag">查看中</span>' : ''}
+          </div>
+          <div class="sr-kpi-val" style="color:var(--ok);">${coveragePct}<span class="sr-kpi-unit">%</span></div>
+          <div class="sr-kpi-sub">已巡查 ${stats.patrolledDays.size} / ${elapsedDays} 天 ›</div>
+        </button>`;
+
+      // Render instant drill-down panel right below KPIs when a KPI is clicked
+      renderReportDrillBox({
+        days, elapsedDays, totalDays, totalOtDays, swapCount: swapRecords.length,
+        patrolledDays: stats.patrolledDays, usedRows, fullAttendStaff, overRows, fullQuotaRows, otSwapRows
+      });
+
+      // Synchronously filter the panoramic matrix below when a person filter is active!
+      let matrixStaff = staff;
+      let matrixCueHtml = '';
+      if (reportFilter === 'used') {
+        matrixStaff = [...usedRows].sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0) || (b.days - a.days)).map((r) => r.emp);
+        matrixCueHtml = `<button type="button" class="sr-clear-filt" data-report-filter="all">仅看有休假 ${matrixStaff.length}人 · ✕ 恢复全部</button>`;
+      } else if (reportFilter === 'full') {
+        matrixStaff = fullAttendStaff;
+        matrixCueHtml = `<button type="button" class="sr-clear-filt" data-report-filter="all">仅看满勤 ${matrixStaff.length}人 · ✕ 恢复全部</button>`;
+      } else if (reportFilter === 'quota') {
+        matrixStaff = [...overRows, ...fullQuotaRows].sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0) || (b.days - a.days)).map((r) => r.emp);
+        matrixCueHtml = `<button type="button" class="sr-clear-filt" data-report-filter="all">仅看满假/超额 ${matrixStaff.length}人 · ✕ 恢复全部</button>`;
+      } else if (reportFilter === 'otswap') {
+        matrixStaff = otSwapRows.map((r) => r.emp);
+        matrixCueHtml = `<button type="button" class="sr-clear-filt" data-report-filter="all">仅看加班/调班 ${matrixStaff.length}人 · ✕ 恢复全部</button>`;
+      }
+      $('#reportMatrixFilterCue').innerHTML = matrixCueHtml;
 
       let thead = `<thead><tr><th>员工（已休 / 月休两天）</th>`;
       for (let d = 1; d <= days; d++) {
-        const wk = getWeekday(`${activeMonth}-${pad2(d)}`);
-        thead += `<th style="${(wk === 0 || wk === 6) ? 'color:var(--accent);' : ''}">${d}</th>`;
+        const ds = `${activeMonth}-${pad2(d)}`;
+        const wk = getWeekday(ds);
+        thead += `<th class="matrix-th-day" data-jump-date="${ds}" title="点此直达 ${ds} 考勤" style="${(wk === 0 || wk === 6) ? 'color:var(--accent);' : ''}">${d}</th>`;
       }
       thead += `</tr></thead>`;
 
       let tbody = '<tbody>';
-      for (const emp of staff) {
+      if (!matrixStaff.length) {
+        tbody += `<tr><td colspan="${days + 1}" style="text-align:center;padding:20px;color:var(--text-3);">当前筛选下暂无人员</td></tr>`;
+      }
+      for (const emp of matrixStaff) {
         const info = stats.byEmp[emp.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
         const dayMap = {}, otMap = {}, swMap = {};
         for (const it of info.items) dayMap[parseInt(it.date.slice(8, 10), 10)] = it;
@@ -7369,6 +7752,7 @@
           let cls = `matrix-cell ${(wk === 0 || wk === 6) ? 'wknd' : ''}`;
           let cellText = '';
           const parts = [];
+          const hasEvent = Boolean(it || ot || sw);
           if (it) {
             cls = `matrix-cell c-${it.period}${(ot || sw) ? ' has-ex-dot' : ''}`;
             parts.push(PERIOD_LABEL[it.period]);
@@ -7382,7 +7766,8 @@
           if (ot) parts.push(OT_LABEL[ot.period] || '加班');
           if (sw) parts.push(sw.note || SWAP_LABEL[sw.period] || '调班');
           const title = parts.length ? `${emp.name} ${ds} ${parts.join(' · ')}` : `${emp.name} ${ds} 在岗`;
-          tbody += `<td><div class="${cls}" title="${esc(title)}">${cellText}</div></td>`;
+          const clickAttr = hasEvent ? ` data-open-drawer="${emp.id}"` : '';
+          tbody += `<td><div class="${cls}${hasEvent ? ' is-clickable' : ''}"${clickAttr} title="${esc(title)}">${cellText}</div></td>`;
         }
         tbody += '</tr>';
       }
@@ -7411,8 +7796,7 @@
         const wk = getWeekday(ds);
         if (wk === 0 || wk === 6) svgBars += `<rect x="${padL + (d - 1) * step}" y="${padT}" width="${step}" height="${plotH}" fill="var(--accent-soft)" opacity="0.45" />`;
         const fill = val >= 2 ? 'var(--full)' : val > 0 ? 'var(--accent)' : 'var(--border)';
-        svgBars += `<rect x="${x}" y="${val ? y : padT + plotH - 2}" width="${barW}" height="${val ? bh : 2}" rx="2" fill="${fill}"><title>${ds}：${fmtCnDays(val, '无人休假')}</title></rect>`;
-        if (val > 0) svgBars += `<text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--text-2)">${fmtCnDays(val, '')}</text>`;
+        svgBars += `<g class="chart-bar-hit" data-jump-date="${ds}"><title>${ds}：${fmtCnDays(val, '无人休假')}（点此查看当日考勤）</title><rect x="${padL + (d - 1) * step}" y="${padT}" width="${step}" height="${plotH}" fill="transparent" /><rect x="${x}" y="${val ? y : padT + plotH - 2}" width="${barW}" height="${val ? bh : 2}" rx="2" fill="${fill}" />${val > 0 ? `<text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--text-2)">${fmtCnDays(val, '')}</text>` : ''}</g>`;
         if (d === 1 || d % 5 === 0 || d === days) svgBars += `<text x="${x + barW / 2}" y="${H - 7}" text-anchor="middle" font-size="10" fill="var(--text-3)" class="mono">${d}日</text>`;
       }
       svgBars += `</svg>`;
@@ -7438,14 +7822,14 @@
       }).join('') + `</div>`;
 
       const watchHtml = [];
-      overList.sort((a, b) => b.over - a.over).forEach((x) => {
+      [...overRows].sort((a, b) => b.over - a.over).forEach((x) => {
         watchHtml.push(`
           <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;" data-open-drawer="${x.emp.id}">
             <div><strong>${esc(x.emp.name)}</strong> ${x.emp.carryOver ? `<span style="font-size:11.5px;color:var(--text-3);">存假 ${fmtCnDays(x.emp.carryOver)}</span>` : ''}</div>
             <span class="tag tag-danger">已休${fmtCnDays(x.days)}（超${fmtCnDays(x.over)}）</span>
           </div>`);
       });
-      fullQuotaList.forEach((x) => {
+      fullQuotaRows.forEach((x) => {
         watchHtml.push(`
           <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;" data-open-drawer="${x.emp.id}">
             <strong>${esc(x.emp.name)}</strong>
@@ -10712,6 +11096,38 @@
 
       const syncMonth = (val) => { if (val) { activeMonth = val; renderAll(); } };
       $('#reportMonthInput').addEventListener('change', (e) => syncMonth(e.target.value));
+      $('#view-report').addEventListener('click', (e) => {
+        const rf = e.target.closest('[data-report-filter]');
+        if (rf) {
+          const target = rf.dataset.reportFilter;
+          const isSubTab = rf.classList.contains('mode-tab');
+          if (target === 'all') {
+            reportFilter = 'all';
+          } else if (isSubTab) {
+            reportFilter = target;
+          } else if (target === 'used' && (reportFilter === 'used' || reportFilter === 'full')) {
+            reportFilter = 'all';
+          } else {
+            reportFilter = (reportFilter === target) ? 'all' : target;
+          }
+          renderReport();
+          return;
+        }
+        const jumpEl = e.target.closest('[data-jump-date]');
+        if (jumpEl) {
+          jumpToPatrolDate(jumpEl.dataset.jumpDate);
+          return;
+        }
+        if (e.target.closest('[data-report-goto-ledger]')) {
+          switchView('ledger');
+          const mSel = $('#ledgerMonthFilter');
+          if (mSel && Array.from(mSel.options).some((o) => o.value === activeMonth)) {
+            mSel.value = activeMonth;
+            renderLedger();
+          }
+          return;
+        }
+      });
       $('#reconcileMonthInput').addEventListener('change', (e) => syncMonth(e.target.value));
       const closeReportExportMenu = () => $('#reportExportDropdown')?.classList.remove('open');
       $('#reportExportToggleBtn').addEventListener('click', (e) => {
