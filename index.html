@@ -3760,7 +3760,7 @@
           <button type="button" class="rail-foot-btn" id="themeToggleBtn" data-tip="切换明暗主题" aria-label="切换明暗主题">
             <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
-          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v5.1</button>
+          <button type="button" class="rail-version-btn version-force-btn" id="railVersionBtn" data-tip="单击界面归位 · 双击强制拉新" aria-label="版本号与归位">v5.2</button>
         </div>
       </aside>
 
@@ -3776,6 +3776,7 @@
                 <button type="button" class="mode-tab" data-patrol-mode="walk">巡查</button>
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="lockToggleBtn">开启录入</button>
+              <button type="button" class="btn btn-accent btn-sm" id="exportTieredImgBtn" style="display:none;" title="导出当前月度分档休假高清图，方便直接发微信汇报">导出休假图</button>
               <div class="seg-group" id="walkRoundGroup" style="display:none;">
                 <button type="button" class="seg-btn active" data-walk-round="AM">早中巡</button>
                 <button type="button" class="seg-btn" data-walk-round="PM">晚班巡</button>
@@ -3873,8 +3874,8 @@
               <div class="menu-wrap" id="reportExportMenuWrap">
                 <button type="button" class="btn btn-sm btn-primary" id="reportExportToggleBtn">导出 / 汇报 ▾</button>
                 <div class="menu-pop" id="reportExportDropdown">
-                  <button type="button" class="menu-item" id="reportExportMatrixImgBtn"><span>矩阵高清图</span><span style="font-size:10.5px;color:var(--text-3);">PNG</span></button>
-                  <button type="button" class="menu-item" id="reportExportBriefImgBtn"><span>简报高清图</span><span style="font-size:10.5px;color:var(--text-3);">PNG</span></button>
+                  <button type="button" class="menu-item" id="reportExportTieredImgBtn"><span>分档休假图</span><span style="font-size:10.5px;color:var(--accent);font-weight:600;">发老板</span></button>
+                  <button type="button" class="menu-item" id="reportExportMatrixImgBtn"><span>矩阵高清图</span><span style="font-size:10.5px;color:var(--text-3);">31天</span></button>
                   <button type="button" class="menu-item" id="reportCopyWechatBtn"><span>复制微信汇报</span><span style="font-size:10.5px;color:var(--text-3);">文本</span></button>
                   <div class="menu-sep"></div>
                   <button type="button" class="menu-item" id="reportExportCsvBtn"><span>导出 Excel 表格</span><span style="font-size:10.5px;color:var(--text-3);">CSV</span></button>
@@ -4124,7 +4125,7 @@
                 </div>
                 <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                   <button type="button" class="btn btn-sm" id="mobileThemeToggleBtn">切换日/夜主题</button>
-                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v5.1 · 归位/拉新</button>
+                  <button type="button" class="btn btn-sm mono version-force-btn" id="versionForceBtn" title="单击界面归位 · 双击强制拉新">v5.2 · 归位/拉新</button>
                 </div>
               </div>
 
@@ -4340,7 +4341,7 @@
   (function() {
     'use strict';
 
-    const APP_VERSION = 'v5.1';
+    const APP_VERSION = 'v5.2';
     const STORAGE_KEY = 'canteen_audit_ledger_v3';
     const GH_CFG_KEY = 'canteen_gh_sync_cfg_v3';
     const ROLLBACK_KEY = 'canteen_pre_pull_rollback_v3';
@@ -6603,6 +6604,7 @@
       $('#walkGrid').style.display = isOverview ? 'none' : '';
 
       if (!isOverview) {
+        $('#exportTieredImgBtn').style.display = 'none';
         renderWalk();
         renderCommitBar();
         return;
@@ -6655,6 +6657,11 @@
       });
 
       const isDurationView = (patrolFilter === 'used' || patrolFilter === 'quota');
+      const expTierBtn = $('#exportTieredImgBtn');
+      if (expTierBtn) {
+        expTierBtn.style.display = (isDurationView && cardsData.length > 0) ? 'inline-flex' : 'none';
+        expTierBtn.textContent = patrolFilter === 'quota' ? '导出满超图' : '导出休假图';
+      }
       if (isDurationView) {
         cardsData.sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0) || (b.previewDays - a.previewDays) || (a.idx - b.idx));
       } else {
@@ -7492,6 +7499,7 @@
               </div>
             </div>
             <div class="rd-acts">
+              <button type="button" class="rd-link" data-export-tiered="used">导出休假图 ›</button>
               <button type="button" class="sr-clear-filt" data-report-filter="all">✕ 收起</button>
             </div>
           </div>
@@ -7508,6 +7516,7 @@
               <span class="rd-sub">超额 ${ctx.overRows.length} 人 · 满额 ${ctx.fullQuotaRows.length} 人 · 点任意人查看档案</span>
             </div>
             <div class="rd-acts">
+              <button type="button" class="rd-link" data-export-tiered="quota">导出满超图 ›</button>
               <button type="button" class="sr-clear-filt" data-report-filter="all">✕ 收起</button>
             </div>
           </div>
@@ -9909,227 +9918,400 @@
       openImgPreview(canvas, `食堂月度休假矩阵_${ym}.png`, `月度休假矩阵高清图 (${ym})`);
     }
 
-    function exportBriefHDImage(ym) {
+    function loadCanvasAvatarImage(src) {
+      return new Promise((resolve) => {
+        if (!src) { resolve(null); return; }
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function drawPolaroidAvatarOnCanvas(ctx, img, fallbackChar, x, y, size) {
+      // Polaroid white matte frame with soft paper shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(29, 27, 24, 0.14)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 3;
+      drawRoundRect(ctx, x, y, size, size, 6);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.restore();
+
+      const inset = 3;
+      const ix = x + inset, iy = y + inset, isize = size - inset * 2;
+      ctx.save();
+      drawRoundRect(ctx, ix, iy, isize, isize, 4);
+      ctx.clip();
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        const scale = Math.max(isize / img.naturalWidth, isize / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx.drawImage(img, ix + (isize - dw) / 2, iy + (isize - dh) / 2, dw, dh);
+      } else {
+        ctx.fillStyle = '#EFE9DD';
+        ctx.fillRect(ix, iy, isize, isize);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#6C6459';
+        ctx.font = `650 ${Math.round(isize * 0.42)}px ${CANVAS_FONT}`;
+        ctx.fillText(fallbackChar || '员', ix + isize / 2, iy + isize * 0.65);
+      }
+      ctx.restore();
+    }
+
+    async function exportTieredLeaveHDImage(opts = {}) {
+      const ym = opts.ym || activeMonth;
+      const category = opts.category !== undefined ? opts.category : '';
+      const onlyQuota = Boolean(opts.onlyQuota);
       const stats = getMonthLeaveStats(ym);
       const allActive = getActiveStaff();
       const filteredStaff = allActive.filter((s) => {
         const c = getEmpCategory(s);
-        if (reportCategory === '__NONE__') return !c;
-        if (reportCategory) return c === reportCategory;
+        if (category === '__NONE__') return !c;
+        if (category) return c === category;
         return true;
       });
       const staff = sortStaffByCategory(filteredStaff);
-      const days = daysInMonth(ym);
 
-      let totalDays = 0, usedPeople = 0, fullAttend = 0, overList = [], fullQuotaList = [];
-      const restedRows = [];
-      const fullAttendNames = [];
+      let totalDays = 0, usedPeople = 0, fullAttend = 0, fullQuotaCnt = 0, overCnt = 0;
+      const rows = [];
+      const fullAttendStaff = [];
 
       for (const s of staff) {
         const info = stats.byEmp[s.id] || { days: 0, items: [], otDays: 0, compDays: 0, otItems: [], swapItems: [] };
-        const d = info.days;
-        const effQ = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
-        totalDays = roundHalf(totalDays + d);
-        if (d > 0) {
-          usedPeople++;
-          restedRows.push({ emp: s, cat: getEmpCategory(s) || '未分类', days: d, effQ, isOver: d > effQ, isFull: d === effQ, info });
-        } else {
-          fullAttend++;
-          fullAttendNames.push(s.name);
+        const days = info.days;
+        const effQuota = roundHalf(MONTHLY_QUOTA + (info.compDays || 0));
+        const isOver = days > effQuota;
+        const isFullQuota = days === effQuota;
+        const ol = db.openLeaves && db.openLeaves[s.id];
+        const isLongLeave = Boolean(ol && ol.startDate && ol.startDate <= `${ym}-${pad2(daysInMonth(ym))}`);
+        totalDays = roundHalf(totalDays + days);
+        if (days > 0) usedPeople++; else { fullAttend++; fullAttendStaff.push(s); }
+        if (isOver) overCnt++;
+        else if (isFullQuota) fullQuotaCnt++;
+
+        const include = onlyQuota ? (isOver || isFullQuota) : (days > 0);
+        if (include) {
+          rows.push({
+            emp: s,
+            cat: getEmpCategory(s),
+            previewDays: days,
+            effQuota,
+            isOver,
+            isFullQuota,
+            isLongLeave,
+            ol,
+            info
+          });
         }
-        if (d > effQ) overList.push({ emp: s, days: d, over: roundHalf(d - effQ) });
-        else if (d === effQ) fullQuotaList.push({ emp: s, days: d });
       }
 
-      // Sort resting staff strictly from highest leave duration to lowest!
-      restedRows.sort((a, b) => (b.isOver ? 1 : 0) - (a.isOver ? 1 : 0) || (b.days - a.days));
+      const tiers = groupUsedByTier(rows);
 
-      const W = 2100, pad = 72, innerW = W - pad * 2;
+      // Preload all needed staff avatars offline from base64 data URLs
+      const avatarMap = {};
+      await Promise.all(rows.map(async (r) => {
+        if (r.emp.avatar) {
+          avatarMap[r.emp.id] = await loadCanvasAvatarImage(r.emp.avatar);
+        }
+      }));
+
+      // Crisp Portrait-Friendly 2-Column Editorial Canvas (Reads razor-sharp in WeChat without zooming!)
+      const W = 1680, pad = 56, innerW = W - pad * 2;
+      const colGap = 44, colW = (innerW - colGap) / 2;
+      const headerH = 152, kpiH = 112, tierHeadH = 56, rowH = 114, tierGap = 28;
+
+      // Calculate full-attendance footer lines
       const mCtx = document.createElement('canvas').getContext('2d');
-      mCtx.font = `400 24px ${CANVAS_FONT}`;
+      mCtx.font = `400 22px ${CANVAS_FONT}`;
+      const fullText = fullAttendStaff.length
+        ? fullAttendStaff.map((s) => s.name).join(' · ')
+        : '本月暂无全月满勤人员';
+      const fullLines = wrapCanvasText(mCtx, fullText, innerW - 56);
+      const showFullFooter = !onlyQuota && fullAttendStaff.length > 0;
+      const fullBoxH = showFullFooter ? (62 + fullLines.length * 34 + 22) : 0;
 
-      const rowModels = restedRows.map((r, idx) => {
-        const detailStr = fmtMonthDetailCompact(r.info) || '—';
-        const wrapped = wrapCanvasText(mCtx, detailStr, innerW - 770);
-        return { ...r, idx: idx + 1, wrapped, rowH: Math.max(72, wrapped.length * 34 + 28) };
-      });
+      let tiersH = 0;
+      if (!tiers.length) {
+        tiersH = 140;
+      } else {
+        for (const t of tiers) {
+          const numRows = Math.ceil(t.items.length / 2);
+          tiersH += tierHeadH + numRows * rowH + tierGap;
+        }
+      }
 
-      const fullAttendLines = fullAttendNames.length
-        ? wrapCanvasText(mCtx, fullAttendNames.join('、'), innerW - 60)
-        : ['本月暂无全月满勤人员'];
-      const fullBoxH = 66 + fullAttendLines.length * 36 + 24;
-
-      const tableH = restedRows.length ? (60 + rowModels.reduce((a, r) => a + r.rowH, 0)) : 120;
-      const H = pad + 172 + 24 + 128 + 24 + tableH + 24 + fullBoxH + pad;
+      const H = pad + headerH + 20 + kpiH + 26 + tiersH + (showFullFooter ? fullBoxH + 10 : 0) + 36 + pad;
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
+      // Warm Museum-Paper Background
       ctx.fillStyle = '#F6F2EA';
       ctx.fillRect(0, 0, W, H);
 
-      // Header
-      drawRoundRect(ctx, pad, pad, innerW, 172, 14);
+      // 1. Sleek Obsidian Editorial Header
+      drawRoundRect(ctx, pad, pad, innerW, headerH, 14);
       ctx.fillStyle = '#15171A';
       ctx.fill();
       ctx.fillStyle = '#D2A862';
-      ctx.fillRect(pad + 40, pad + 32, 64, 5);
-      const catSuffix = reportCategory ? ` · ${reportCategory === '__NONE__' ? '未分类' : reportCategory}` : '';
+      ctx.fillRect(pad + 38, pad + 28, 56, 4);
+
+      const catTitle = category ? ` · ${category === '__NONE__' ? '未分类' : category}` : '';
+      const scopeTitle = onlyQuota ? '满假与超额休假汇总' : '月度休假分档汇总';
       ctx.textAlign = 'left';
       ctx.fillStyle = '#F6F2EA';
-      ctx.font = `700 44px ${CANVAS_FONT}`;
-      ctx.fillText(`食堂员工月度休假简报（${ym}${catSuffix}）`, pad + 40, pad + 98);
-      ctx.fillStyle = '#9E998F';
-      ctx.font = `400 22px ${CANVAS_FONT}`;
-      ctx.fillText(`按休假时长从多到少排序  ·  月休标准：两天整  ·  生成：${nowFmt()}`, pad + 40, pad + 142);
+      ctx.font = `700 40px ${CANVAS_FONT}`;
+      ctx.fillText(`食堂员工${scopeTitle}（${ym}${catTitle}）`, pad + 38, pad + 86);
 
-      // 4 KPI Strip
-      let y = pad + 172 + 24;
-      drawRoundRect(ctx, pad, y, innerW, 128, 12);
-      ctx.fillStyle = '#FAF7F1';
-      ctx.fill();
-      ctx.strokeStyle = '#E2DACB';
+      ctx.fillStyle = '#9E998F';
+      ctx.font = `400 21px ${CANVAS_FONT}`;
+      ctx.fillText(`月休标准：两天整  ·  按休假时长从多到少分档  ·  生成：${nowFmt()}`, pad + 38, pad + 126);
+
+      // Compact right-side quota legend in header (1格 = 半天)
+      const legRight = pad + innerW - 36;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#B8B0A3';
+      ctx.font = `500 18px ${CANVAS_FONT}`;
+      ctx.fillText('每格代表半天 · 满4格为两天整', legRight, pad + 72);
+      drawCanvasQuotaBar(ctx, legRight - 134, pad + 90, 1, 2, 28, 8, 6);
+
+      // 2. Frameless Hairline 4-Metric Summary Bar
+      let y = pad + headerH + 20;
+      ctx.strokeStyle = '#DFD7C8';
       ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad, y + kpiH);
+      ctx.lineTo(pad + innerW, y + kpiH);
       ctx.stroke();
 
-      const kColW = innerW / 4;
-      [
-        { label: '本月休假总计', val: fmtCnDays(totalDays, '0天'), sub: `休假 ${usedPeople}人 · 满勤 ${fullAttend}人`, color: '#1D1B18' },
-        { label: '已满两天人数', val: `${fullQuotaList.length} 人`, sub: '已用完本月两天整', color: '#9E6830' },
-        { label: '超两天预警', val: `${overList.length} 人`, sub: overList.length ? '超出月休标准' : '无超额人员', color: overList.length ? '#B53D30' : '#46785E' },
-        { label: '巡查留痕天数', val: `${stats.patrolledDays.size} 天`, sub: `当月共 ${days} 天`, color: '#46785E' }
-      ].forEach((k, i) => {
-        const kx = pad + i * kColW;
+      const kpiItems = [
+        { lbl: '本月已休', val: `${usedPeople} 人`, sub: `累计休假 ${fmtCnDays(totalDays, '0天')}`, col: '#1D1B18' },
+        { lbl: '全月满勤', val: `${fullAttend} 人`, sub: `在职统计共 ${staff.length} 人`, col: '#46785E' },
+        { lbl: '已满两天', val: `${fullQuotaCnt} 人`, sub: '已用完月休额度', col: '#9E6830' },
+        { lbl: '超出额度', val: `${overCnt} 人`, sub: overCnt > 0 ? '超出两天整需关注' : '全员均在额度内', col: overCnt > 0 ? '#B53D30' : '#46785E' }
+      ];
+      const kW = innerW / 4;
+      kpiItems.forEach((k, i) => {
+        const kx = pad + i * kW;
         if (i > 0) {
-          ctx.strokeStyle = '#E2DACB';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#DFD7C8';
+          ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.moveTo(kx, y + 20);
-          ctx.lineTo(kx, y + 108);
+          ctx.moveTo(kx, y + 14);
+          ctx.lineTo(kx, y + kpiH - 18);
           ctx.stroke();
         }
+        const tx = i === 0 ? kx + 4 : kx + 28;
+        ctx.textAlign = 'left';
         ctx.fillStyle = '#8A8174';
-        ctx.font = `500 21px ${CANVAS_FONT}`;
-        ctx.fillText(k.label, kx + 28, y + 36);
-        ctx.fillStyle = k.color;
-        ctx.font = `700 38px ${CANVAS_FONT}`;
-        ctx.fillText(k.val, kx + 28, y + 84);
+        ctx.font = `500 20px ${CANVAS_FONT}`;
+        ctx.fillText(k.lbl, tx, y + 28);
+        ctx.fillStyle = k.col;
+        ctx.font = `700 36px ${CANVAS_FONT}`;
+        ctx.fillText(k.val, tx, y + 72);
         ctx.fillStyle = '#8A8174';
-        ctx.font = `400 19px ${CANVAS_FONT}`;
-        ctx.fillText(k.sub, kx + 28, y + 112);
+        ctx.font = `400 18px ${CANVAS_FONT}`;
+        ctx.fillText(k.sub, tx, y + 100);
       });
 
-      // Resting Staff Leaderboard Table
-      y += 128 + 24;
-      drawRoundRect(ctx, pad, y, innerW, tableH, 12);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-      ctx.strokeStyle = '#D8CFC0';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      // 3. Tiered 2-Column Visual Sections (Mirrors On-Screen View 1:1!)
+      y += kpiH + 26;
 
-      if (!rowModels.length) {
+      if (!tiers.length) {
         ctx.textAlign = 'center';
         ctx.fillStyle = '#46785E';
         ctx.font = `600 26px ${CANVAS_FONT}`;
-        ctx.fillText('本月全员满勤，暂无休假记录', pad + innerW / 2, y + 70);
+        ctx.fillText(onlyQuota ? '本月暂无已满两天或超额人员' : '本月全员满勤，暂无休假记录', pad + innerW / 2, y + 70);
+        y += 140;
       } else {
-        ctx.save();
-        drawRoundRect(ctx, pad, y, innerW, tableH, 12);
-        ctx.clip();
-        ctx.fillStyle = '#EFEAE0';
-        ctx.fillRect(pad, y, innerW, 60);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#4B453C';
-        ctx.font = `600 22px ${CANVAS_FONT}`;
-        ctx.fillText('序', pad + 26, y + 38);
-        ctx.fillText('姓名 / 部门', pad + 88, y + 38);
-        ctx.fillText('休假时长与进度', pad + 350, y + 38);
-        ctx.fillText('休假日期明细', pad + 730, y + 38);
-
-        let ry = y + 60;
-        rowModels.forEach((r, idx) => {
-          if (r.isOver) {
-            ctx.fillStyle = '#FDF2F0';
-            ctx.fillRect(pad, ry, innerW, r.rowH);
-            ctx.fillStyle = '#B53D30';
-            ctx.fillRect(pad, ry, 5, r.rowH);
-          } else if (idx % 2 === 1) {
-            ctx.fillStyle = '#FAF8F4';
-            ctx.fillRect(pad, ry, innerW, r.rowH);
-          }
-          ctx.strokeStyle = '#ECE6DC';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(pad, ry);
-          ctx.lineTo(pad + innerW, ry);
-          ctx.stroke();
-
-          const midY = ry + r.rowH / 2 + 8;
-          ctx.fillStyle = '#8A8174';
-          ctx.font = `500 21px ${CANVAS_FONT}`;
-          ctx.fillText(String(r.idx), pad + 26, midY);
+        for (const t of tiers) {
+          // Tier section header
+          ctx.textAlign = 'left';
+          ctx.fillStyle = t.isOver ? '#B53D30' : '#B27B43';
+          ctx.font = `700 16px ${CANVAS_FONT}`;
+          ctx.fillText('◆', pad + 2, y + 32);
 
           ctx.fillStyle = '#1D1B18';
-          ctx.font = `700 25px ${CANVAS_FONT}`;
-          ctx.fillText(r.emp.name, pad + 88, midY);
+          ctx.font = `700 26px ${CANVAS_FONT}`;
+          ctx.fillText(t.name, pad + 26, y + 34);
+          const nameW = ctx.measureText(t.name).width;
+
           ctx.fillStyle = '#8A8174';
-          ctx.font = `400 20px ${CANVAS_FONT}`;
-          ctx.fillText(r.cat, pad + 88 + ctx.measureText(r.emp.name).width + 12, midY);
+          ctx.font = `500 21px ${CANVAS_FONT}`;
+          ctx.fillText(`${t.items.length}人`, pad + 26 + nameW + 12, y + 34);
 
-          // Duration + Status + 4-Segment Bar
-          ctx.fillStyle = r.isOver ? '#B53D30' : '#1D1B18';
-          ctx.font = `700 25px ${CANVAS_FONT}`;
-          const durTxt = fmtCnDays(r.days, '0天');
-          ctx.fillText(durTxt, pad + 350, ry + 34);
-          const flagTxt = r.isOver
-            ? `超${fmtCnDays(r.days - r.effQ)}`
-            : (r.isFull ? '已满额' : `余${fmtCnDays(r.effQ - r.days)}`);
-          ctx.fillStyle = r.isOver ? '#B53D30' : (r.isFull ? '#9E6830' : '#46785E');
-          ctx.font = `600 19px ${CANVAS_FONT}`;
-          ctx.fillText(flagTxt, pad + 350 + ctx.measureText(durTxt).width + 12, ry + 33);
-          drawCanvasQuotaBar(ctx, pad + 350, ry + 46, r.days, r.effQ, 30, 8, 6);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = t.isOver ? '#B53D30' : '#B27B43';
+          ctx.font = `600 21px ${CANVAS_FONT}`;
+          ctx.fillText(t.rightTxt, pad + innerW - 2, y + 34);
 
-          // Date details
-          ctx.fillStyle = r.isOver ? '#B53D30' : '#3A352E';
-          ctx.font = `500 23px ${CANVAS_FONT}`;
-          let tyTxt = ry + (r.rowH - r.wrapped.length * 34) / 2 + 25;
-          r.wrapped.forEach((ln) => {
-            ctx.fillText(ln, pad + 730, tyTxt);
-            tyTxt += 34;
-          });
-          ry += r.rowH;
-        });
-        ctx.restore();
+          // Section header hairline
+          ctx.strokeStyle = '#DFD7C8';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(pad, y + tierHeadH - 4);
+          ctx.lineTo(pad + innerW, y + tierHeadH - 4);
+          ctx.stroke();
+
+          y += tierHeadH;
+
+          // 2-Column Frameless Rows inside Tier
+          const numRows = Math.ceil(t.items.length / 2);
+          for (let rIdx = 0; rIdx < numRows; rIdx++) {
+            const ry = y + rIdx * rowH;
+            for (let cIdx = 0; cIdx < 2; cIdx++) {
+              const item = t.items[rIdx * 2 + cIdx];
+              if (!item) continue;
+              const rx = pad + cIdx * (colW + colGap);
+
+              // Bottom hairline
+              ctx.strokeStyle = '#E5DDD0';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(rx, ry + rowH);
+              ctx.lineTo(rx + colW, ry + rowH);
+              ctx.stroke();
+
+              // Crisp left accent bar
+              const barColor = item.isOver ? '#B53D30' : (item.isFullQuota ? '#5A5248' : '#D4CBB8');
+              ctx.fillStyle = barColor;
+              ctx.fillRect(rx, ry + 14, 4, rowH - 28);
+
+              // Polaroid Portrait Avatar
+              const avSize = 68;
+              const avX = rx + 18;
+              const avY = ry + Math.round((rowH - avSize) / 2);
+              drawPolaroidAvatarOnCanvas(ctx, avatarMap[item.emp.id], getAvatarChar(item.emp), avX, avY, avSize);
+
+              // Center Info: Line 1 (Name + Dept + Optional Comp Note)
+              const infoX = avX + avSize + 18;
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#1D1B18';
+              ctx.font = `700 27px ${CANVAS_FONT}`;
+              ctx.fillText(item.emp.name, infoX, ry + 48);
+              let cursorX = infoX + ctx.measureText(item.emp.name).width + 12;
+
+              if (item.cat) {
+                ctx.fillStyle = '#8A8174';
+                ctx.font = `400 20px ${CANVAS_FONT}`;
+                ctx.fillText(item.cat, cursorX, ry + 47);
+                cursorX += ctx.measureText(item.cat).width + 10;
+              }
+              if ((item.info.compDays || 0) > 0) {
+                ctx.fillStyle = '#46785E';
+                ctx.font = `500 18px ${CANVAS_FONT}`;
+                ctx.fillText(`· 调休+${fmtCnDays(item.info.compDays)}`, cursorX, ry + 47);
+              }
+
+              // Right Side: Bold Duration + Over/Full Flag + 4-Segment Quota Ruler (flush right!)
+              const rightEdge = rx + colW - 8;
+              const quotaSlots = Math.max(1, Math.round((item.effQuota || MONTHLY_QUOTA) * 2));
+              const usedSlots = Math.max(0, Math.round(item.previewDays * 2));
+              const overflowSlots = usedSlots > quotaSlots ? Math.min(usedSlots - quotaSlots, 4) : 0;
+              const totalSlots = quotaSlots + overflowSlots;
+              const segW = 28, segH = 8, segGap = 6;
+              const barTotalW = totalSlots * segW + (totalSlots - 1) * segGap;
+
+              const durTxt = fmtCnDays(item.previewDays, '0天');
+              ctx.textAlign = 'right';
+              ctx.fillStyle = item.isOver ? '#B53D30' : '#1D1B18';
+              ctx.font = `700 28px ${CANVAS_FONT}`;
+              ctx.fillText(durTxt, rightEdge, ry + 50);
+              const durW = ctx.measureText(durTxt).width;
+
+              if (item.isOver) {
+                ctx.fillStyle = '#B53D30';
+                ctx.font = `600 20px ${CANVAS_FONT}`;
+                ctx.fillText(`超${fmtCnDays(item.previewDays - item.effQuota)}`, rightEdge - durW - 10, ry + 49);
+              } else if (item.isFullQuota) {
+                ctx.fillStyle = '#8A8174';
+                ctx.font = `500 20px ${CANVAS_FONT}`;
+                ctx.fillText('满额', rightEdge - durW - 10, ry + 49);
+              }
+
+              drawCanvasQuotaBar(ctx, rightEdge - barTotalW, ry + 68, item.previewDays, item.effQuota, segW, segH, segGap);
+
+              // Center Info: Line 2 (Color-Coded Leave Dates — stops cleanly before right-side bar!)
+              const maxDateX = rightEdge - Math.max(barTotalW, durW + 64) - 18;
+              const sortedItems = [...(item.info.items || [])].sort((a, b) => a.date.localeCompare(b.date));
+              const compact = sortedItems.length >= 3;
+              const pLbl = (p) => compact
+                ? (p === 'AM' ? '上' : p === 'PM' ? '下' : '全')
+                : (p === 'AM' ? '上午' : p === 'PM' ? '下午' : '全天');
+              const pCol = (p) => p === 'AM' ? '#C48234' : p === 'PM' ? '#3F5D7D' : '#B94A3B';
+
+              ctx.textAlign = 'left';
+              let dx = infoX;
+              const dy = ry + 84;
+              if (item.isLongLeave && item.ol && sortedItems.length > 5) {
+                ctx.fillStyle = '#8A8174';
+                ctx.font = `500 20px ${CANVAS_FONT}`;
+                ctx.fillText(`${item.ol.startDate.slice(5).replace('-', '/')}起 · 长假中（本月${fmtCnDays(item.previewDays)}）`, dx, dy);
+              } else {
+                for (let k = 0; k < sortedItems.length; k++) {
+                  const it = sortedItems[k];
+                  const dStr = compact ? `${parseInt(it.date.slice(8, 10), 10)}` : `${parseInt(it.date.slice(8, 10), 10)}日`;
+                  const pStr = pLbl(it.period);
+                  ctx.font = `500 20px ${CANVAS_FONT}`;
+                  const sepW = k > 0 ? ctx.measureText(' · ').width : 0;
+                  const chunkW = sepW + ctx.measureText(dStr + pStr).width;
+                  if (dx + chunkW > maxDateX && k > 0) {
+                    ctx.fillStyle = '#9A9082';
+                    ctx.fillText(` 等${sortedItems.length}次`, dx, dy);
+                    break;
+                  }
+                  if (k > 0) {
+                    ctx.fillStyle = '#C6BEB0';
+                    ctx.fillText(' · ', dx, dy);
+                    dx += sepW;
+                  }
+                  ctx.fillStyle = '#5D554B';
+                  ctx.fillText(dStr, dx, dy);
+                  dx += ctx.measureText(dStr).width;
+                  ctx.fillStyle = pCol(it.period);
+                  ctx.fillText(pStr, dx, dy);
+                  dx += ctx.measureText(pStr).width;
+                }
+              }
+            }
+          }
+          y += numRows * rowH + tierGap;
+        }
       }
 
-      // Compact Full-Attendance Footer Block
-      y += tableH + 24;
-      drawRoundRect(ctx, pad, y, innerW, fullBoxH, 12);
-      ctx.fillStyle = '#FAF7F1';
-      ctx.fill();
-      ctx.strokeStyle = '#E2DACB';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      // 4. Compact Full-Attendance Footer Strip (Included when exporting full month)
+      if (showFullFooter) {
+        drawRoundRect(ctx, pad, y, innerW, fullBoxH, 10);
+        ctx.fillStyle = '#EFEAE0';
+        ctx.fill();
+        ctx.strokeStyle = '#DFD7C8';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
 
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#B27B43';
-      ctx.font = `700 16px ${CANVAS_FONT}`;
-      ctx.fillText('◆', pad + 28, y + 39);
-      ctx.fillStyle = '#1D1B18';
-      ctx.font = `700 22px ${CANVAS_FONT}`;
-      ctx.fillText(`本月全勤人员（${fullAttend} 人）`, pad + 52, y + 40);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#46785E';
+        ctx.font = `700 15px ${CANVAS_FONT}`;
+        ctx.fillText('◆', pad + 26, y + 36);
+        ctx.fillStyle = '#1D1B18';
+        ctx.font = `700 22px ${CANVAS_FONT}`;
+        ctx.fillText(`本月全月满勤（${fullAttendStaff.length} 人）`, pad + 48, y + 38);
 
-      ctx.fillStyle = '#625A4F';
-      ctx.font = `400 22px ${CANVAS_FONT}`;
-      let fy = y + 80;
-      fullAttendLines.forEach((ln) => {
-        ctx.fillText(ln, pad + 28, fy);
-        fy += 36;
-      });
+        ctx.fillStyle = '#5D554B';
+        ctx.font = `400 21px ${CANVAS_FONT}`;
+        let fy = y + 76;
+        for (const ln of fullLines) {
+          ctx.fillText(ln, pad + 26, fy);
+          fy += 34;
+        }
+      }
 
-      openImgPreview(canvas, `食堂月度统计简报_${ym}.png`, `月度统计简报高清图 (${ym})`);
+      const fileTag = onlyQuota ? '满假超额汇总' : '月度休假分档图';
+      const titleTag = onlyQuota ? `满假与超额休假图 (${ym})` : `月度休假分档高清图 (${ym})`;
+      openImgPreview(canvas, `食堂${fileTag}_${ym}.png`, titleTag);
     }
 
     function exportReconcileHDImage(ym) {
@@ -11113,6 +11295,15 @@
           renderReport();
           return;
         }
+        const expTier = e.target.closest('[data-export-tiered]');
+        if (expTier) {
+          exportTieredLeaveHDImage({
+            ym: activeMonth,
+            category: reportCategory,
+            onlyQuota: expTier.dataset.exportTiered === 'quota'
+          });
+          return;
+        }
         const jumpEl = e.target.closest('[data-jump-date]');
         if (jumpEl) {
           jumpToPatrolDate(jumpEl.dataset.jumpDate);
@@ -11138,7 +11329,21 @@
         if (!e.target.closest('#reportExportMenuWrap')) closeReportExportMenu();
       });
       $('#reportExportMatrixImgBtn').addEventListener('click', () => { closeReportExportMenu(); exportMatrixHDImage(activeMonth); });
-      $('#reportExportBriefImgBtn').addEventListener('click', () => { closeReportExportMenu(); exportBriefHDImage(activeMonth); });
+      $('#exportTieredImgBtn').addEventListener('click', () => {
+        exportTieredLeaveHDImage({
+          ym: patrolDate.slice(0, 7),
+          category: patrolCategory,
+          onlyQuota: patrolFilter === 'quota'
+        });
+      });
+      $('#reportExportTieredImgBtn').addEventListener('click', () => {
+        closeReportExportMenu();
+        exportTieredLeaveHDImage({
+          ym: activeMonth,
+          category: reportCategory,
+          onlyQuota: reportFilter === 'quota'
+        });
+      });
       $('#reportCopyWechatBtn').addEventListener('click', () => { closeReportExportMenu(); copyWechatReport(activeMonth); });
       $('#reportExportCsvBtn').addEventListener('click', () => { closeReportExportMenu(); exportMonthCsv(activeMonth, false); });
       $('#reportPrintBtn').addEventListener('click', () => { closeReportExportMenu(); printReport(activeMonth, false); });
